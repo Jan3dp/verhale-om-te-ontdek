@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "language": "af",
+  "working_app_title": "Verhale om te ontdek",
+  "audience": "Gr. R–3; saamlees waar nodig",
+  "duration_minutes": [
+    6,
+    10
+  ],
+  "story_id": "wolraad-woltemade",
+  "title": "Wolraad Woltemade",
+  "subtitle": "’n Man, ’n perd en ’n dapper redding",
+  "route": "/verhale/wolraad-woltemade/",
+  "badge_asset": "kenteken_wolraad.webp",
+  "completion_label": "Ontdek",
+  "caregiver_note": "Hierdie ware verhaal het ’n hartseer einde. Lees of luister gerus saam.",
+  "narration_status": "teks gereed; geen klankopnames ingesluit nie",
+  "historical_review_date": "2026-12-22",
+  "sources_file": "04_Redaksie/01_FEITE_EN_BRONNE.md",
+  "fact_ids": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+  ],
+  "assets": [
+    {
+      "id": "storm",
+      "source_filename": "01_storm.png",
+      "web_filename": "01_storm.webp",
+      "used_in": [
+        "storm",
+        "skip"
+      ],
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "note": "Dieselfde skerp beeld vir die wye baai en ’n nader uitsnit van die skip.",
+      "files": [
+        {
+          "file": "01_storm-640.webp",
+          "width": 640
+        },
+        {
+          "file": "01_storm-1024.webp",
+          "width": 1024
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "01_storm-masker.webp",
+        "horizon": 0.49,
+        "flow": [
+          -0.003,
+          0.01
+        ],
+        "pivot": [
+          0.44,
+          0.57
+        ],
+        "puppets": [
+          {
+            "c": [
+              0.15,
+              0.375
+            ],
+            "r": [
+              0.075,
+              0.085
+            ],
+            "pivot": [
+              0.195,
+              0.36
+            ],
+            "speed": 2,
+            "wave": 0.004
+          }
+        ]
+      }
+    },
+    {
+      "id": "wolraad-perd",
+      "source_filename": "02_wolraad_en_perd.png",
+      "web_filename": "02_wolraad_en_perd.webp",
+      "used_in": [
+        "wolraad",
+        "home-badge"
+      ],
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "note": "Goedgekeurde karakterverwysing en bron vir ’n aparte ronde kentekenuitsnit.",
+      "files": [
+        {
+          "file": "02_wolraad_en_perd-640.webp",
+          "width": 640
+        },
+        {
+          "file": "02_wolraad_en_perd-1024.webp",
+          "width": 1024
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "02_wolraad_en_perd-masker.webp",
+        "horizon": 0.375,
+        "flow": [
+          -0.008,
+          0.01
+        ],
+        "puppets": [
+          {
+            "c": [
+              0.366,
+              0.125
+            ],
+            "r": [
+              0.06,
+              0.075
+            ],
+            "pivot": [
+              0.364,
+              0.163
+            ],
+            "idle": 0.1,
+            "touch": 0.06,
+            "flick": 3.4
+          },
+          {
+            "c": [
+              0.425,
+              0.12
+            ],
+            "r": [
+              0.06,
+              0.065
+            ],
+            "pivot": [
+              0.42,
+              0.142
+            ],
+            "idle": -0.1,
+            "touch": -0.05,
+            "flick": 4.7,
+            "phase": 1.9
+          },
+          {
+            "c": [
+              0.06,
+              0.6
+            ],
+            "r": [
+              0.14,
+              0.32
+            ],
+            "pivot": [
+              0.074,
+              0.465
+            ],
+            "idle": 0.035,
+            "touch": 0.045,
+            "speed": 1.3
+          }
+        ],
+        "shaped": true
+      }
+    },
+    {
+      "id": "redding",
+      "source_filename": "03_redding.png",
+      "web_filename": "03_redding.webp",
+      "used_in": [
+        "volgorde"
+      ],
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.43
+      },
+      "note": "Twee tonele, een illustrasie. Reddingsbeweging is ’n visuele verduideliking, nie ’n gemete historiese roete nie.",
+      "files": [
+        {
+          "file": "03_redding-640.webp",
+          "width": 640
+        },
+        {
+          "file": "03_redding-1024.webp",
+          "width": 1024
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "strand-veilig",
+      "source_filename": "04_veilig_op_strand.png",
+      "web_filename": "04_veilig_op_strand.webp",
+      "used_in": [
+        "veertien",
+        "onthou"
+      ],
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "note": "Mense op die strand; moenie Wolraad en die perd lewend ná die tragiese slot hierin plaas nie.",
+      "files": [
+        {
+          "file": "04_veilig_op_strand-640.webp",
+          "width": 640
+        },
+        {
+          "file": "04_veilig_op_strand-1024.webp",
+          "width": 1024
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "04_veilig_op_strand-masker.webp",
+        "horizon": 0.275,
+        "flow": [
+          -0.008,
+          0.008
+        ]
+      }
+    },
+    {
+      "id": "stil-strand",
+      "source_filename": "05_stil_strand.png",
+      "web_filename": "05_stil_strand.webp",
+      "used_in": [
+        "hartseer"
+      ],
+      "focal_point": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "note": "Leë, rustige voorgrond, geen liggame, geen onderwatersterfte nie.",
+      "files": [
+        {
+          "file": "05_stil_strand-640.webp",
+          "width": 640
+        },
+        {
+          "file": "05_stil_strand-1024.webp",
+          "width": 1024
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "05_stil_strand-masker.webp",
+        "horizon": 0.375,
+        "flow": [
+          -0.008,
+          0.008
+        ],
+        "pace": 0.55
+      }
+    },
+    {
+      "id": "see-skip",
+      "source_filename": "06_see_en_skip.png",
+      "web_filename": "06_see_en_skip.webp",
+      "used_in": [
+        "redding",
+        "weer"
+      ],
+      "note": "Agtergrond van die reddingspeletjie: 03_redding.png met die figure uitgehaal.",
+      "files": [
+        {
+          "file": "06_see_en_skip-640.webp",
+          "width": 640
+        },
+        {
+          "file": "06_see_en_skip-1024.webp",
+          "width": 1024
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "06_see_en_skip-masker.webp",
+        "horizon": 0.31,
+        "flow": [
+          0.003,
+          0.01
+        ],
+        "pivot": [
+          0.18,
+          0.315
+        ]
+      }
+    },
+    {
+      "id": "ruiter-los",
+      "source_filename": "07_wolraad_te_perd_los.png",
+      "web_filename": "07_wolraad_te_perd_los.webp",
+      "used_in": [
+        "redding",
+        "weer"
+      ],
+      "note": "Los figuur, uit 03_redding.png gesny.",
+      "files": [
+        {
+          "file": "07_wolraad_te_perd_los-640.webp",
+          "width": 640,
+          "height": 425
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "matrose-los",
+      "source_filename": "08_twee_matrose_los.png",
+      "web_filename": "08_twee_matrose_los.webp",
+      "used_in": [
+        "redding",
+        "weer"
+      ],
+      "note": "Los figure met tou, uit 03_redding.png gesny.",
+      "files": [
+        {
+          "file": "08_twee_matrose_los-320.webp",
+          "width": 320,
+          "height": 220
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "paar-een",
+      "source_filename": "09_paar_een_los.png",
+      "web_filename": "09_paar_een_los.webp",
+      "used_in": [
+        "weer"
+      ],
+      "note": "Twee geredde mense, uit 04_veilig_op_strand.png gesny.",
+      "files": [
+        {
+          "file": "09_paar_een_los-110.webp",
+          "width": 110,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "paar-twee",
+      "source_filename": "10_paar_twee_los.png",
+      "web_filename": "10_paar_twee_los.webp",
+      "used_in": [
+        "weer"
+      ],
+      "note": "Twee geredde mense, uit 04_veilig_op_strand.png gesny.",
+      "files": [
+        {
+          "file": "10_paar_twee_los-231.webp",
+          "width": 231,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "storm",
+      "title": "Die wind waai!",
+      "screen_text": "Die see is wild. ’n Skip is in gevaar.",
+      "narration": "Lank, lank gelede, toe Kaapstad nog maar ’n klein dorpie was, kom daar ’n groot storm oor die see. Dit is winter. Dit is 1 Junie 1773.\n\n*Woeeee!* Hoor jy die wind? Dit ruk en pluk aan die skepe in Tafelbaai. Die golwe word al hoe hoër. Hulle rol nader en nader, en breek met ’n groot *plof* op die strand.\n\nTussen al die wit skuim lê ’n groot houtskip. Die skip se naam is De Jonge Thomas. ’n Anker hou die skip op sy plek. Maar hoe lank nog?",
+      "asset_id": "storm",
+      "interaction": "Die see, wolke en skip beweeg rustig. ’n Vee of tik laat die wind ’n rukkie harder waai. Die Beweging-knoppie stop alles.",
+      "hint": "Vee oor die lug. Laat die wind waai!",
+      "optional_text": "Sien jy die plat berg? Dit is Tafelberg.",
+      "fact_ids": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "tone": "Spanning sonder skrik.",
+      "audio_file": null,
+      "effect": "wind",
+      "view": {
+        "ratio": 0.8,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Houtskip met drie maste op ’n onstuimige see. Agter die skip lê Tafelberg onder donker wolke."
+    },
+    {
+      "id": "skip",
+      "title": "Mense het hulp nodig",
+      "screen_text": "Die skip sit vas. Die mense kan nie veilig wegkom nie.",
+      "narration": "Dit is nog vroeg en donker. Die kaptein laat die kanon skiet. *Boem!* So sê ’n skip: ons is in die moeilikheid!\n\nKort ná vyfuur die oggend breek die anker los. Die storm stoot die skip al nader aan die land. *Krrraak!* Nou sit die skip vas, en die hout begin breek.\n\nDie mense op die skip kan die strand sien. Dit lyk so naby! Maar die water is yskoud en die branders is sterk. Hulle kan nie alleen daar wegkom nie. Wie gaan hulle help?",
+      "asset_id": "storm",
+      "interaction": "Kyk en soek: die kind raak die vlag, die venstertjies en die groot seil. Enige volgorde werk en niks is verkeerd nie.",
+      "hint": "Soek die vlag.",
+      "optional_text": "’n Brander is ’n golf wat breek.",
+      "fact_ids": [
+        "F2",
+        "F3",
+        "F7"
+      ],
+      "tone": "Geen gillende gesigte of mense wat ondergaan nie.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.45,
+        "y": 0.36,
+        "zoom": 1.25
+      },
+      "alt": "Die houtskip van naby. Branders slaan teen die boeg.",
+      "find": {
+        "done": "Jy het alles gevind!",
+        "next": "Soek nou {}.",
+        "items": [
+          {
+            "id": "vlag",
+            "label": "die vlag",
+            "x": 15.3,
+            "y": 37.5,
+            "r": 6.5,
+            "text": "Daar is die vlag! Die skip kom van Nederland."
+          },
+          {
+            "id": "venster",
+            "label": "die klein venstertjies",
+            "x": 22.8,
+            "y": 50.8,
+            "r": 5.5,
+            "text": "Daar is die venstertjies van die skip!"
+          },
+          {
+            "id": "seil",
+            "label": "die groot seil",
+            "x": 57.5,
+            "y": 36.5,
+            "r": 8,
+            "text": "Daar is die groot seil. Die wind druk daarteen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wolraad",
+      "title": "Hier kom Wolraad",
+      "screen_text": "Wolraad Woltemade sien die gevaar. Hy wil help.",
+      "narration": "Baie mense staan op die strand en kyk. Daar is soldate ook. Hulle offisier waarsku die mense om weg te bly van die branders. Die see is te gevaarlik.\n\n*Klop-klop, klop-klop.* Daar kom ’n man op ’n perd aangery. Dit is Wolraad Woltemade. Hy is nie ’n koning nie. Hy is nie ’n kaptein nie. Hy is ’n melkboer.\n\nWolraad kyk na die skip. Hy sien dat die mense hulp nodig het. Toe draai hy die perd se kop na die see. Stap vir stap gaan hulle saam na die water toe.",
+      "asset_id": "wolraad-perd",
+      "interaction": "Die perd se ore ruk nou en dan en die stert swaai rustig. ’n Aanraking laat dit ’n rukkie meer gebeur. Geen vermenslikte spraak nie.",
+      "hint": "Streel die perd.",
+      "optional_text": "Ons weet nie seker wat die perd se naam was nie.",
+      "fact_ids": [
+        "F4",
+        "F7",
+        "F8"
+      ],
+      "tone": "Warmte en deernis; geen superheldpose nie.",
+      "audio_file": null,
+      "effect": "streel",
+      "view": {
+        "ratio": 0.8,
+        "x": 0.4,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Ouer man met ’n hoed en ’n bruin jas staan by ’n bruin perd op die strand en kyk na die see."
+    },
+    {
+      "id": "redding",
+      "title": "Terug na die strand",
+      "screen_text": "Die perd swem. Twee mense kom veilig terug.",
+      "narration": "*Plas! Plas!* Die water kom tot by die perd se knieë. Toe tot by die perd se maag. En toe is daar geen grond meer nie. Nou swem die perd!\n\nOp en af gaan hulle oor die branders, op en af, tot by die stukkende skip. Daar help Wolraad twee mense. Hou vas! Hou styf vas! Die perd draai om en swem terug.\n\nDit is harde werk. Die golwe trek en die golwe stoot. Maar die strand kom al hoe nader. En toe … sand! Twee mense staan weer op vaste grond.",
+      "asset_id": "see-skip",
+      "interaction": "’n Aanraking wys hoe Wolraad, die perd en twee mense van die skip af strand toe swem. Die kind stuur nie self nie; dit gebeur altyd dieselfde.",
+      "hint": "Raak die perd. Kyk hoe hulle swem.",
+      "optional_text": "Party mense vertel van ’n tou. Ander sê hulle het aan die perd vasgehou.",
+      "fact_ids": [
+        "F4",
+        "F5",
+        "F9"
+      ],
+      "tone": "Waarneem, nie self ’n gevaarlike missie uitvoer nie.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Die man ry op die swemmende perd. Twee mense word aan ’n tou agter hulle deur die water gehelp.",
+      "swim": {
+        "figure": "ruiter-los",
+        "people": "matrose-los"
+      }
+    },
+    {
+      "id": "weer",
+      "title": "Keer op keer",
+      "screen_text": "Wolraad en die perd gaan weer. En weer.",
+      "narration": "Is Wolraad nou klaar? Nee. Daar is nog mense op die skip.\n\nHy draai die perd om. Terug in die koue water. Terug deur die branders. Terug na die skip. En weer kom twee mense saam strand toe.\n\nToe nog ’n keer. En nog ’n keer! Die man is nat. Die perd is nat. Die wind waai en waai. Maar elke keer staan daar twee mense meer op die strand. Sewe keer, vertel die ou verhaal. Help jy tel?",
+      "asset_id": "see-skip",
+      "interaction": "Reddingspeletjie (op die eienaar se versoek, 23 Desember 2026): die kind skuif Wolraad en die perd sewe keer na die skip en terug, elke keer met twee mense. Dit kan nie misluk nie en die uitkoms bly altyd veertien. Geen tyd, punte of straf nie. ’n Knoppie doen dieselfde. Blaai kan dit enige tyd verbysteek. Die laaste, noodlottige poging is nie deel van die speletjie nie.",
+      "hint": "Skuif die perd na die skip.",
+      "optional_text": "Sewe groepies van twee is veertien.",
+      "fact_ids": [
+        "F5"
+      ],
+      "tone": "Geen tydhouer, druk of verpligte taak nie.",
+      "audio_file": null,
+      "effect": "reddingspel",
+      "view": {
+        "ratio": 1.12,
+        "x": 0.5,
+        "y": 0.56,
+        "zoom": 1
+      },
+      "alt": "Tafelbaai met die houtskip op die see en die strand reg voor.",
+      "game": {
+        "figure": "ruiter-los",
+        "people": "matrose-los",
+        "trips": 7,
+        "go": "Swem na die skip",
+        "back": "Swem strand toe",
+        "again": "Speel weer",
+        "at_ship": "Twee mense hou vas. Nou terug strand toe!",
+        "counts": [
+          "Twee mense is veilig.",
+          "Nou is vier mense veilig.",
+          "Nou is ses mense veilig.",
+          "Nou is agt mense veilig.",
+          "Nou is tien mense veilig.",
+          "Nou is twaalf mense veilig.",
+          "Veertien mense is veilig! Sewe groepies van twee is veertien."
+        ],
+        "safety": "Dit is net ’n speletjie. By regte water roep ons ’n grootmens.",
+        "ashore": [
+          "paar-een",
+          "paar-twee"
+        ]
+      }
+    },
+    {
+      "id": "veertien",
+      "title": "Veertien mense is gered",
+      "screen_text": "Veertien mense is veilig op die strand.",
+      "narration": "Twee, vier, ses, agt, tien, twaalf … *veertien!* Veertien mense is uit die see.\n\nHulle sit op die sand, koud en nat en bewerig. Een sit sy hand op ’n ander se skouer. Hulle hoef niks te sê nie. Hulle is veilig.\n\nDie storm raas nog. Maar veertien mense leef, want ’n man en ’n perd het keer op keer teruggegaan.",
+      "asset_id": "strand-veilig",
+      "interaction": "Raak die droë strand. ’n Klein warm lig beweeg oor die veilige grond; die vertelling hou die getal eenvoudig.",
+      "hint": "Raak die veilige strand.",
+      "optional_text": "Om iemand te help kan ’n groot verskil maak.",
+      "fact_ids": [
+        "F5"
+      ],
+      "tone": "Verligting sonder konfetti of kompetisie.",
+      "audio_file": null,
+      "effect": "lig",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Vier geredde mense rus op die droë sand. Een sit sy hand op ’n ander se skouer."
+    },
+    {
+      "id": "hartseer",
+      "title": "’n Hartseer einde",
+      "screen_text": "Wolraad en die perd het nie weer teruggekom nie.",
+      "narration": "Nou kom die hartseer deel. Kom sit nader, dan lees ons dit saam.\n\nDaar is nog mense op die skip. Wolraad en die perd gaan weer om te help. Maar hierdie keer is die see te sterk. Hulle kom nie weer terug strand toe nie. Wolraad en die perd het verdrink.\n\nDit word stil op die strand. Net die golwe kom en gaan. Kom en gaan.",
+      "asset_id": "stil-strand",
+      "interaction": "Geen speletjie of ontsluitvereiste nie. ’n Stil toneel met gewone blaai; voorlees kan gestop of herhaal word.",
+      "hint": "Lees of luister gerus saam.",
+      "optional_text": "Dit is reg om hartseer te voel en met ’n grootmens te praat.",
+      "fact_ids": [
+        "F6"
+      ],
+      "tone": "Sag, duidelik en eerlik; geen doodstoneel in die prent nie.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 0.8,
+        "x": 0.4,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Leë, stil strand. ’n Dowwe ry spore loop na die see."
+    },
+    {
+      "id": "onthou",
+      "title": "Ons onthou sy hulp",
+      "screen_text": "Ons kan ook omgee. Ons kan veilig hulp vra.",
+      "narration": "Die mense het Wolraad nie vergeet nie. ’n Skip het sy naam gekry: De Held Woltemade. Dit beteken “Die held Woltemade”. Jare later was daar ook ’n medalje vir dapper mense met sy naam, en ’n treinstasie in Kaapstad.\n\nJy hoef nie iets gevaarliks te doen om te help nie. Sukkel iemand in die water? Roep dadelik ’n grootmens, en bly self uit die water.\n\nJy kan iemand troos. Jy kan iets deel. Jy kan ’n handjie bysit. Elke keer as ons vir mekaar omgee, onthou ons vir Wolraad.",
+      "asset_id": "strand-veilig",
+      "interaction": "Opsioneel: raak een van drie groot illustrasietekens: Roep hulp, Troos iemand, Help tuis. Al drie is goeie maniere om om te gee. Geen puntetelling nie.",
+      "hint": "Hoe kan jy omgee?",
+      "optional_text": "Klein dade van omgee tel ook.",
+      "fact_ids": [
+        "F10"
+      ],
+      "tone": "Refleksie en huidige veiligheidsboodskap, nie ’n historiese aanhaling nie.",
+      "audio_file": null,
+      "effect": "keuses",
+      "view": {
+        "ratio": 1.25,
+        "x": 0.68,
+        "y": 0.38,
+        "zoom": 1.4
+      },
+      "alt": "Een mens troos ’n ander op die strand.",
+      "choices": [
+        {
+          "id": "roep",
+          "label": "Roep hulp",
+          "reply": "Roep dadelik ’n grootmens. Bly self weg van die water."
+        },
+        {
+          "id": "troos",
+          "label": "Troos iemand",
+          "reply": "’n Drukkie of ’n vriendelike woord help baie."
+        },
+        {
+          "id": "help",
+          "label": "Help tuis",
+          "reply": "Help dek die tafel of pak iets weg."
+        }
+      ]
+    }
+  ],
+  "source_names": [
+    "South African History Online",
+    "Rijksmuseum, Amsterdam (afdruk uit 1775)",
+    "Cape Town Museum",
+    "Loxton Heritage Park"
+  ],
+  "caregiver_info": [
+    "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
+    "Die woorde met klank, soos “Woeeee!” en “Boem!”, is daar om saam te maak. Die gebeure kom uit ons bronne; die klanke en die verteltrant is ons s’n.",
+    "Die bronne verskil oor party dinge: of die perd geleen was, en of die mense aan ’n tou of aan die perd vasgehou het. Een bron vertel dat te veel mense tydens die laaste poging gelyk aan die perd wou vashou.",
+    "Die speletjies is opsioneel. In die reddingspeletjie bring die kind altyd sewe keer twee mense terug, soos in die bekende verslag. ’n Kind kan nie verloor nie, en die hartseer slot kom nie in daardie speletjie voor nie.",
+    "Die prente is kunstenaarsindrukke wat met KI gemaak is. Ons weet nie presies hoe Wolraad, die perd of die skip gelyk het nie.",
+    "Baie mense noem die perd Vonk, maar die bronne wat ons gelees het, bevestig nie die naam nie."
+  ],
+  "order_game": {
+    "title": "Onthou jy die verhaal?",
+    "first": "Watter prent kom eerste?",
+    "next": "Watter prent kom nou?",
+    "later": "Daardie prent kom later. Kyk weer.",
+    "done": "Dit is Wolraad se verhaal. Vertel dit vir iemand.",
+    "again": "Speel weer",
+    "items": [
+      {
+        "asset_id": "storm",
+        "label": "’n Skip in die storm",
+        "text": "’n Storm waai. ’n Skip is in gevaar."
+      },
+      {
+        "asset_id": "wolraad-perd",
+        "label": "Wolraad staan by die perd",
+        "text": "Wolraad en die perd kom help."
+      },
+      {
+        "asset_id": "redding",
+        "label": "Twee mense word deur die water gehelp",
+        "text": "Hulle bring mense terug strand toe."
+      },
+      {
+        "asset_id": "strand-veilig",
+        "label": "Mense rus op die strand",
+        "text": "Veertien mense is veilig."
+      },
+      {
+        "asset_id": "stil-strand",
+        "label": "’n Leë, stil strand",
+        "text": "Dan word dit stil. Ons onthou Wolraad en die perd."
+      }
+    ]
+  }
+}

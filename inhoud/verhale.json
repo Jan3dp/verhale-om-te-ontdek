@@ -1,0 +1,14 @@
+{
+  "app_title": "Verhale om te ontdek",
+  "domain": "https://jan3dp.github.io/verhale-om-te-ontdek",
+  "stories": [
+    {
+      "id": "wolraad-woltemade",
+      "title": "Wolraad Woltemade",
+      "subtitle": "’n Man, ’n perd en ’n dapper redding",
+      "route": "/verhale/wolraad-woltemade/",
+      "badge": "beelde/wolraad-woltemade/kenteken_wolraad.webp",
+      "badge_alt": "Wolraad en die perd"
+    }
+  ]
+}
