@@ -27,7 +27,8 @@
     "F7",
     "F8",
     "F9",
-    "F10"
+    "F10",
+    "F11"
   ],
   "assets": [
     {
@@ -579,13 +580,14 @@
       "id": "hartseer",
       "title": "’n Hartseer einde",
       "screen_text": "Wolraad en die perd het nie weer teruggekom nie.",
-      "narration": "Nou kom die hartseer deel. Kom sit nader, dan lees ons dit saam.\n\nDaar is nog mense op die skip. Wolraad en die perd gaan weer om te help. Maar hierdie keer is die see te sterk. Hulle kom nie weer terug strand toe nie. Wolraad en die perd het verdrink.\n\nDit word stil op die strand. Net die golwe kom en gaan. Kom en gaan.",
+      "narration": "Nou kom die hartseer deel. Kom sit nader, dan lees ons dit saam.\n\nDaar is nog mense op die skip. Wolraad en die perd gaan weer om te help. Maar hierdie keer is almal bang, en te veel mense gryp gelyk aan die perd vas. Die perd is moeg, en die see is te sterk. Hulle kom nie weer terug strand toe nie. Wolraad en die perd het verdrink.\n\nDit word stil op die strand. Net die golwe kom en gaan. Kom en gaan.",
       "asset_id": "stil-strand",
       "interaction": "Geen speletjie of ontsluitvereiste nie. ’n Stil toneel met gewone blaai; voorlees kan gestop of herhaal word.",
       "hint": "Lees of luister gerus saam.",
       "optional_text": "Dit is reg om hartseer te voel en met ’n grootmens te praat.",
       "fact_ids": [
-        "F6"
+        "F6",
+        "F11"
       ],
       "tone": "Sag, duidelik en eerlik; geen doodstoneel in die prent nie.",
       "audio_file": null,
@@ -643,12 +645,14 @@
     "South African History Online",
     "Rijksmuseum, Amsterdam (afdruk uit 1775)",
     "Cape Town Museum",
-    "Loxton Heritage Park"
+    "Loxton Heritage Park",
+    "Wêreldwyd"
   ],
   "caregiver_info": [
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die woorde met klank, soos “Woeeee!” en “Boem!”, is daar om saam te maak. Die gebeure kom uit ons bronne; die klanke en die verteltrant is ons s’n.",
-    "Die bronne verskil oor party dinge: of die perd geleen was, en of die mense aan ’n tou of aan die perd vasgehou het. Een bron vertel dat te veel mense tydens die laaste poging gelyk aan die perd wou vashou.",
+    "Die bronne verskil oor party dinge: of die perd geleen was, en of die mense aan ’n tou of aan die perd vasgehou het.",
+    "By die laaste rit was die mense op die skip baie bang, en te veel van hulle het gelyk by die perd hulp gesoek. Dit was niemand se skuld nie. Sommige hervertellings noem ses mense, maar ons kon nie dié getal bevestig nie.",
     "Die speletjies is opsioneel. In die reddingspeletjie bring die kind altyd sewe keer twee mense terug, soos in die bekende verslag. ’n Kind kan nie verloor nie, en die hartseer slot kom nie in daardie speletjie voor nie.",
     "Die prente is kunstenaarsindrukke wat met KI gemaak is. Ons weet nie presies hoe Wolraad, die perd of die skip gelyk het nie.",
     "Baie mense noem die perd Vonk, maar die bronne wat ons gelees het, bevestig nie die naam nie."
