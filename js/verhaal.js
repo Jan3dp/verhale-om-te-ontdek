@@ -2,12 +2,11 @@
 import { el, laai, lees, stoor, wortel } from "./gedeel.js";
 import { effek } from "./effekte.js";
 import * as voorlees from "./voorlees.js";
-import { kyksoek, reddingspel, swemtoneel, volgordespel } from "./speletjies.js";
+import { beesspel, dekspel, kyksoek, reddingspel, swemtoneel, volgordespel } from "./speletjies.js";
 import { leef } from "./lewend.js";
 
-const id = document.body.dataset.verhaal;
-const main = document.getElementById("verhaal");
-const beeldgids = `${wortel}beelde/${id}/`;
+const SPELE = { kraal: beesspel, dek: dekspel };
+let id, main, beeldgids; // word deur bou() gestel
 const klem = (v, laag, hoog) => Math.min(hoog, Math.max(laag, v));
 
 /** Plaas ’n vierkantige prent in ’n raam: verhouding, fokuspunt en vergroting kom uit die JSON. */
@@ -22,7 +21,7 @@ function raamstyl(laag, { ratio, x, y, zoom }) {
   return sy;
 }
 
-function prent(toneel, bate, eerste) {
+function prent(toneel, bate, eerste, gids) {
   const laag = el("div", { class: "laag" });
   const raam = el("div", { class: "raam" }, laag);
   raam.style.aspectRatio = String(toneel.view.ratio);
@@ -39,18 +38,24 @@ function prent(toneel, bate, eerste) {
     loading: eerste ? "eager" : "lazy", fetchpriority: eerste ? "high" : null,
     sizes: `(min-width: 800px) ${Math.round(34 * sy)}rem, ${Math.round(100 * sy)}vw`,
     srcset: lêers.map((f) => `${beeldgids}${f.file} ${f.width}w`).join(", "),
+    src: beeldgids + lêers.at(-1).file,
   });
-  img.src = beeldgids + lêers.at(-1).file;
   laag.append(img);
   if (bate.living) raam.vlaag = leef(raam, img, bate.living, beeldgids + bate.living.mask);
-  const e = effek(toneel.effect);
+  const e = effek(toneel.effect, toneel, gids);
   if (e) laag.append(e);
+  raam.raakEffek = e?.raakEffek;
   return raam;
 }
 
 const KEUSE_IKONE = {
   roep: "M4 10v4h3l6 4V6L7 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11",
+  bymekaar: "M8 10a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM16 12a2.500 2.500 0 1 0 0-5a2.500 2.500 0 0 0 0 5zM3 20v-3a5 5 0 0 1 9.500-2M12 20v-2a4 4 0 0 1 8 0v2M12 20H3M20 20h-8",
+  plek: "M12 21s-7-6.500-7-11.500a7 7 0 0 1 14 0C19 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5a2.500 2.500 0 0 0 0 5z",
   troos: "M12 20S4 15 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20z",
+  skaap: "M7 16a3 3 0 0 1-1-5.500A3.500 3.500 0 0 1 11 7a3.500 3.500 0 0 1 6 1.500A3 3 0 0 1 17 16zM9 16v4M15 16v4M18 10h2.500c.5 2-.5 4-2.500 4",
+  skip: "M3 15h18l-3 5H6zM12 15V3M12 4l7 8h-7M12 6l-6 6h6",
+  olifant: "M4 19v-7a5 5 0 0 1 5-5h6a4 4 0 0 1 4 4v5a1.500 1.500 0 0 0 3 0M4 19h3v-3h4v3h3v-4M13 7c-2 2-2 6 1 7c2-1 2-5 0-7M17 10.500v.1",
   help: "M4 11l8-7 8 7M6 10v9h12v-9M10 19v-5h4v5",
 };
 
@@ -92,7 +97,8 @@ function luisterknop(toneel) {
 
 function maakToneel(toneel, bates, nommer) {
   const bate = bates.get(toneel.asset_id);
-  const raam = prent(toneel, bate, nommer === 0);
+  const gids = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
+  const raam = prent(toneel, bate, nommer === 0, gids);
   const kopId = `toneel-${toneel.id}`;
   const teks = el("div", { class: "teks" },
     el("h2", { id: kopId, tabindex: "-1", text: toneel.title }),
@@ -101,9 +107,8 @@ function maakToneel(toneel, bates, nommer) {
     luisterknop(toneel));
   const antwoord = el("p", { class: "ontdekking", "aria-live": "polite" });
 
-  const gids = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
   if (toneel.game) {
-    const spel = el("div", { class: "spel" }, raam, el("div", { class: "teks" }, ...reddingspel(toneel, raam, gids)));
+    const spel = el("div", { class: "spel" }, raam, el("div", { class: "teks" }, ...(SPELE[toneel.game.kind] ?? reddingspel)(toneel, raam, gids)));
     return el("section", { id: toneel.id, class: `toneel metspel ${toneel.id}`, "aria-labelledby": kopId }, teks, spel);
   }
   if (toneel.effect === "keuses") {
@@ -120,15 +125,16 @@ function maakToneel(toneel, bates, nommer) {
     const raak = el("button", { class: "raak", type: "button", "aria-label": toneel.hint });
     raam.append(raak, el("div", { class: "wenkplek" }, wenk, antwoord));
     const swem = toneel.swim ? swemtoneel(toneel, raam, gids) : null;
-    const ontdek = (vanvoor) => {
+    const ontdek = (vanvoor, ev) => {
       raam.vlaag?.();
+      const sê = raam.raakEffek?.(ev) ?? toneel.optional_text;
       const art = raak.closest("section");
       if (vanvoor) {
         art.classList.remove("wakker");
         void art.offsetWidth; // begin die beweging weer van voor af
       }
       art.classList.add("wakker", "ontdek");
-      if (antwoord.textContent !== toneel.optional_text) antwoord.textContent = toneel.optional_text;
+      if (antwoord.textContent !== sê) antwoord.textContent = sê;
     };
     // ’n Vee na die kant toe laat die wind waai; op en af bly gewone blaai.
     let veeg = null;
@@ -136,12 +142,12 @@ function maakToneel(toneel, bates, nommer) {
     raak.addEventListener("pointermove", (ev) => {
       if (veeg === null || Math.abs(ev.clientX - veeg) < 40) return;
       veeg = ev.clientX;
-      ontdek(false);
+      ontdek(false, ev);
     });
     for (const s of ["pointerup", "pointercancel", "pointerleave"]) raak.addEventListener(s, () => { veeg = null; });
     raak.addEventListener("click", (ev) => {
       swem?.();
-      ontdek(true);
+      ontdek(true, ev);
       if (ev.detail > 0) rimpel(raam, ev);
     });
   }
@@ -158,26 +164,43 @@ function rimpel(raam, ev) {
   raam.append(s);
 }
 
-function maakEinde(d) {
+/** Roep klaar() sodra elke toneel en die einde op die skerm was. */
+function wagVirEinde(tonele, einde, klaar) {
+  const oor = new Set([...tonele, einde]);
+  const kyk = new IntersectionObserver((r) => {
+    for (const { isIntersecting, target } of r) {
+      if (!isIntersecting || (target === einde && oor.size > 1)) continue;
+      oor.delete(target);
+      kyk.unobserve(target);
+    }
+    if (!oor.size) { kyk.disconnect(); klaar(); }
+  });
+  for (const t of oor) kyk.observe(t);
+}
+
+function maakEinde(d, tonele) {
   const sleutel = `ontdek:${id}`;
   const knop = el("button", { class: "groot", type: "button" });
   const boodskap = el("p", { class: "klein", role: "status" });
   const wys = (klaar) => {
-    knop.textContent = klaar ? d.completion_label : `Merk as ${d.completion_label}`;
+    knop.textContent = klaar ? d.completion_label : `Merk as ${d.completion_label.toLowerCase()}`;
     knop.classList.toggle("klaar", klaar);
     knop.setAttribute("aria-pressed", String(klaar));
   };
   wys(lees(sleutel) === "ja");
-  knop.addEventListener("click", () => {
+  const merk = () => {
     const gestoor = stoor(sleutel, "ja");
     wys(true);
     boodskap.textContent = gestoor
-      ? "Jy het hierdie verhaal ontdek."
-      : "Jy het hierdie verhaal ontdek. Hierdie blaaier kan die merk net vir nou onthou.";
-  });
-  return el("section", { class: "einde", "aria-label": "Einde van die verhaal" },
+      ? "Mooi so! Jy kry ’n ster by hierdie verhaal se kenteken."
+      : "Mooi so! Hierdie blaaier kan die ster net vir nou onthou.";
+  };
+  knop.addEventListener("click", merk);
+  const einde = el("section", { class: "einde", "aria-label": "Einde van die verhaal" },
     el("img", { src: beeldgids + d.badge_asset, alt: "", width: 440, height: 440, loading: "lazy" }),
     knop, boodskap, el("a", { class: "groot lig", href: `${wortel}index.html`, text: "Terug na verhale" }));
+  if (lees(sleutel) !== "ja") wagVirEinde(tonele, knop, merk);
+  return einde;
 }
 
 function maakGrootmense(d) {
@@ -221,21 +244,30 @@ function skakelaars() {
   });
 }
 
-skakelaars();
-try {
-  const d = await laai(`inhoud/${id}.json`);
-  const bates = new Map(d.assets.map((a) => [a.id, a]));
-  const tonele = d.scenes.map((t, i) => maakToneel(t, bates, i));
-  main.append(...[
-    el("section", { class: "begin" },
-      el("img", { src: beeldgids + d.badge_asset, alt: "Wolraad en die perd", width: 440, height: 440 }),
-      el("h1", { text: d.title }),
-      el("p", { class: "onder", text: d.subtitle }),
-      el("p", { class: "nota" }, el("strong", { text: "Vir grootmense: " }), d.caregiver_note),
-      el("a", { class: "groot", href: `#${d.scenes[0].id}`, text: "Begin die verhaal" })),
-    ...tonele, d.order_game ? volgordespel(d.order_game, (naam) => beeldgids + bates.get(naam).files[0].file) : null, maakEinde(d), maakGrootmense(d),
-  ].filter(Boolean));
-} catch (fout) {
-  console.error(fout);
-  main.append(el("p", { class: "nota", role: "alert", text: "Die verhaal wil nie nou oopmaak nie. Probeer asseblief weer." }));
+/** Bou een verhaal in ’n leë houer. */
+export async function bou(verhaalId, houer) {
+  id = verhaalId;
+  main = houer;
+  beeldgids = `${wortel}beelde/${id}/`;
+  try {
+    const d = await laai(`inhoud/${id}.json`);
+    const bates = new Map(d.assets.map((a) => [a.id, a]));
+    const tonele = d.scenes.map((t, i) => maakToneel(t, bates, i));
+    main.append(...[
+      el("section", { class: "begin" },
+        el("img", { src: beeldgids + d.badge_asset, alt: d.badge_alt, width: 440, height: 440 }),
+        el("h1", { text: d.title }),
+        d.kind_label ? el("p", { class: "etiket", text: d.kind_label }) : null,
+        el("p", { class: "onder", text: d.subtitle }),
+        el("p", { class: "nota" }, el("strong", { text: "Vir grootmense: " }), d.caregiver_note),
+        el("a", { class: "groot", href: `#${d.scenes[0].id}`, text: "Begin die verhaal" })),
+      ...tonele, d.order_game ? volgordespel(d.order_game, (naam) => beeldgids + bates.get(naam).files[0].file) : null, maakEinde(d, tonele), maakGrootmense(d),
+    ].filter(Boolean));
+  } catch (fout) {
+    console.error(fout);
+    main.append(el("p", { class: "nota", role: "alert", text: "Die verhaal wil nie nou oopmaak nie. Probeer asseblief weer." }));
+  }
 }
+
+skakelaars();
+if (document.body.dataset.verhaal) bou(document.body.dataset.verhaal, document.getElementById("verhaal"));

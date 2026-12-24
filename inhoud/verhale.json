@@ -8,7 +8,26 @@
       "subtitle": "’n Man, ’n perd en ’n dapper redding",
       "route": "/verhale/wolraad-woltemade/",
       "badge": "beelde/wolraad-woltemade/kenteken_wolraad.webp",
-      "badge_alt": "Wolraad en die perd"
+      "badge_alt": "Wolraad en die perd",
+      "label": "Ware verhaal"
+    },
+    {
+      "id": "racheltjie-de-beer",
+      "title": "Racheltjie de Beer",
+      "subtitle": "’n Ou storie oor ’n sussie se liefde",
+      "label": "Ou storie",
+      "route": "/verhale/racheltjie-de-beer/",
+      "badge": "beelde/racheltjie-de-beer/kenteken_racheltjie.webp",
+      "badge_alt": "Racheltjie en Boetie"
+    },
+    {
+      "id": "van-hunks",
+      "title": "Van Hunks",
+      "subtitle": "’n Ou storie oor ’n berg se tafeldoek",
+      "label": "Ou storie",
+      "route": "/verhale/van-hunks/",
+      "badge": "beelde/van-hunks/kenteken_van_hunks.webp",
+      "badge_alt": "Van Hunks met sy pyp"
     }
   ]
 }

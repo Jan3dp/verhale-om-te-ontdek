@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "language": "af",
+  "story_id": "racheltjie-de-beer",
+  "title": "Racheltjie de Beer",
+  "subtitle": "’n Ou storie oor ’n sussie se liefde",
+  "kind_label": "Ou storie",
+  "route": "/verhale/racheltjie-de-beer/",
+  "badge_asset": "kenteken_racheltjie.webp",
+  "badge_alt": "Racheltjie en Boetie",
+  "badge_crop": {
+    "asset_id": "kinders",
+    "box": [
+      272,
+      14,
+      969,
+      711
+    ]
+  },
+  "completion_label": "Klaar gedoen",
+  "caregiver_note": "Hierdie ou storie het ’n hartseer einde. Lees of luister gerus saam.",
+  "narration_status": "teks gereed; geen klankopnames ingesluit nie",
+  "sources_file": "redaksie/racheltjie/01_BRONNE.md",
+  "fact_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+  ],
+  "assets": [
+    {
+      "id": "werf",
+      "source_filename": "01_werf.png",
+      "web_filename": "01_werf.webp",
+      "used_in": [
+        "wind",
+        "kraal",
+        "volgorde"
+      ],
+      "note": "Leë werf en kraal; geen diere nie, want die los beeste loop in die speletjie daaroor.",
+      "files": [
+        {
+          "file": "01_werf-640.webp",
+          "width": 640
+        },
+        {
+          "file": "01_werf-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "01_werf-masker.webp",
+        "horizon": 0.5,
+        "flow": [
+          0.004,
+          0
+        ]
+      }
+    },
+    {
+      "id": "kinders",
+      "source_filename": "02_racheltjie_en_boetie.png",
+      "web_filename": "02_racheltjie_en_boetie.webp",
+      "used_in": [
+        "kinders",
+        "volgorde",
+        "kenteken"
+      ],
+      "note": "Karakterverwysing en bron van die kenteken.",
+      "files": [
+        {
+          "file": "02_racheltjie_en_boetie-640.webp",
+          "width": 640
+        },
+        {
+          "file": "02_racheltjie_en_boetie-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "02_racheltjie_en_boetie-masker.webp",
+        "horizon": 0.9,
+        "flow": [
+          0,
+          0
+        ],
+        "pace": 0.8
+      }
+    },
+    {
+      "id": "sneeu",
+      "source_filename": "03_in_die_sneeu.png",
+      "web_filename": "03_in_die_sneeu.webp",
+      "used_in": [
+        "sneeu",
+        "volgorde"
+      ],
+      "note": "Die sneeu wat val, is ’n effek bo-oor die prent.",
+      "files": [
+        {
+          "file": "03_in_die_sneeu-640.webp",
+          "width": 640
+        },
+        {
+          "file": "03_in_die_sneeu-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "miershoop",
+      "source_filename": "04_by_die_miershoop.png",
+      "web_filename": "04_by_die_miershoop.webp",
+      "used_in": [
+        "miershoop"
+      ],
+      "note": "Albei kinders volledig aangetrek; Boetie dra haar kappie. Niemand lê nie. Nooit in ’n speletjie nie.",
+      "files": [
+        {
+          "file": "04_by_die_miershoop-640.webp",
+          "width": 640
+        },
+        {
+          "file": "04_by_die_miershoop-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "04_by_die_miershoop-masker.webp",
+        "horizon": 0.9,
+        "flow": [
+          0,
+          0
+        ],
+        "pace": 0.6
+      }
+    },
+    {
+      "id": "ligte",
+      "source_filename": "05_ligte_in_die_nag.png",
+      "web_filename": "05_ligte_in_die_nag.webp",
+      "used_in": [
+        "ligte",
+        "onthou",
+        "volgorde"
+      ],
+      "note": "Net die vlamme leef; die lanterns gloei as die kind daaraan raak.",
+      "files": [
+        {
+          "file": "05_ligte_in_die_nag-640.webp",
+          "width": 640
+        },
+        {
+          "file": "05_ligte_in_die_nag-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "05_ligte_in_die_nag-masker.webp",
+        "horizon": 0.5,
+        "flow": [
+          0,
+          -0.05
+        ],
+        "pace": 3
+      }
+    },
+    {
+      "id": "oggend",
+      "source_filename": "06_stil_oggend.png",
+      "web_filename": "06_stil_oggend.webp",
+      "used_in": [
+        "oggend",
+        "volgorde"
+      ],
+      "note": "Een ry spore, want sy het hom gedra. Geen mense, miershoop of graf nie.",
+      "files": [
+        {
+          "file": "06_stil_oggend-640.webp",
+          "width": 640
+        },
+        {
+          "file": "06_stil_oggend-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "06_stil_oggend-masker.webp",
+        "horizon": 0.9,
+        "flow": [
+          0,
+          0
+        ],
+        "pace": 0.45
+      }
+    },
+    {
+      "id": "koei-rooi",
+      "source_filename": "07_koei_rooi.png",
+      "web_filename": "07_koei_rooi.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Los dier, van die groen blad gesny.",
+      "files": [
+        {
+          "file": "07_koei_rooi-440.webp",
+          "width": 440,
+          "height": 278
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "koei-bont",
+      "source_filename": "08_koei_bont.png",
+      "web_filename": "08_koei_bont.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Los dier, van die groen blad gesny.",
+      "files": [
+        {
+          "file": "08_koei_bont-440.webp",
+          "width": 440,
+          "height": 280
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "koei-bruin",
+      "source_filename": "09_koei_bruin.png",
+      "web_filename": "09_koei_bruin.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Los dier, van die groen blad gesny.",
+      "files": [
+        {
+          "file": "09_koei_bruin-440.webp",
+          "width": 440,
+          "height": 280
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "koei-wit",
+      "source_filename": "10_koei_wit.png",
+      "web_filename": "10_koei_wit.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Los dier, van die groen blad gesny.",
+      "files": [
+        {
+          "file": "10_koei_wit-440.webp",
+          "width": 440,
+          "height": 285
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "koei-bles",
+      "source_filename": "11_koei_bles.png",
+      "web_filename": "11_koei_bles.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Los dier, van die groen blad gesny.",
+      "files": [
+        {
+          "file": "11_koei_bles-440.webp",
+          "width": 440,
+          "height": 279
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kalfie",
+      "source_filename": "12_kalfie.png",
+      "web_filename": "12_kalfie.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Los dier, van die groen blad gesny.",
+      "files": [
+        {
+          "file": "12_kalfie-306.webp",
+          "width": 306,
+          "height": 230
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kraalmuur",
+      "source_filename": "13_kraalmuur_los.png",
+      "web_filename": "13_kraalmuur_los.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Voorste muur en hekke, uit 01_werf.png gesny; lê oor die beeste in die kraal.",
+      "files": [
+        {
+          "file": "13_kraalmuur_los-1200.webp",
+          "width": 1200,
+          "height": 1200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "wind",
+      "title": "Die wind draai",
+      "screen_text": "Dit is winter in die berge. ’n Storm kom.",
+      "narration": "Kom sit, dan vertel ek vir jou ’n ou, ou storie. Mense vertel dit al meer as honderd jaar.\n\nHoog in die berge staan ’n klein huisie. Daar bly ’n pa en ’n ma, ’n meisie met die naam Racheltjie, en haar boetie. Racheltjie is twaalf. Boetie is nog klein.\n\n*Woeeee!* Hoor jy? Die wind draai. Swart wolke rol oor die bergpieke. Brrr! Die winter is baie koud hier.",
+      "asset_id": "werf",
+      "interaction": "Wolke en gras beweeg rustig; ’n vee of tik laat die wind ’n rukkie harder waai.",
+      "hint": "Vee oor die lug. Laat die wind waai!",
+      "optional_text": "Sien jy die sneeu op die bergpieke?",
+      "fact_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "tone": "Knus en ’n bietjie spanning.",
+      "audio_file": null,
+      "effect": "wind",
+      "view": {
+        "ratio": 0.8,
+        "x": 0.42,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Klein huisie met ’n grasdak en ’n klipkraal onder donker wolke. Daar lê sneeu op die berge."
+    },
+    {
+      "id": "kraal",
+      "title": "Kraal toe!",
+      "screen_text": "Al die beeste moet in die kraal kom. Een kalfie is weg.",
+      "narration": "“Moe-oe-oe!” roep die koeie. Almal op die plaas help. Die lammers word huis toe gedra. Die beeste moet kraal toe, voor die storm hier is.\n\nRacheltjie weet hoe. Sy kan beeste aanja, en sy kan melk ook. *Klop, klop, klop* gaan die pote oor die harde grond.\n\nMaar wag. Een koei kom alleen aan. Sy het vandag ’n kalfie gekry, daar buite in die veld. Waar is die kalfie nou?",
+      "asset_id": "werf",
+      "interaction": "Beesspeletjie: die kind skuif tien koeie een vir een by die hek in, of druk die knoppie. Kan nie misluk nie; geen tyd, punte of straf nie. Die tiende koei se kalfie is weg. Die getal tien is vir die telwerk, nie uit die bron nie.",
+      "hint": "Bring die beeste kraal toe. Tel saam!",
+      "optional_text": "",
+      "fact_ids": [
+        "R4",
+        "R5"
+      ],
+      "tone": "Vrolik; die vraag aan die einde maak die volgende toneel oop.",
+      "audio_file": null,
+      "effect": "kraalspel",
+      "view": {
+        "ratio": 1.12,
+        "x": 0.5,
+        "y": 0.56,
+        "zoom": 1
+      },
+      "alt": "Die werf met die klipkraal. Die hek staan oop.",
+      "game": {
+        "kind": "kraal",
+        "cows": [
+          "koei-bont",
+          "koei-bruin",
+          "koei-wit",
+          "koei-bles",
+          "koei-rooi",
+          "koei-bruin",
+          "koei-bont",
+          "koei-wit",
+          "koei-bles",
+          "koei-rooi"
+        ],
+        "calf": "kalfie",
+        "wall": "kraalmuur",
+        "go": "Kraal toe!",
+        "again": "Speel weer",
+        "counts": [
+          "Een koei is in.",
+          "Twee koeie is in.",
+          "Drie koeie is in.",
+          "Vier koeie is in.",
+          "Vyf koeie is in.",
+          "Ses koeie is in.",
+          "Sewe koeie is in.",
+          "Agt koeie is in.",
+          "Nege koeie is in. Daar kom die laaste koei, heeltemal alleen.",
+          "Tien koeie is in! Maar waar is die laaste koei se kalfie?"
+        ],
+        "label": "{} koeie is in die kraal",
+        "safety": "Dit is net ’n speletjie. By regte beeste bly ons altyd by ’n grootmens."
+      }
+    },
+    {
+      "id": "kinders",
+      "title": "Racheltjie en Boetie",
+      "screen_text": "Racheltjie gaan soek die kalfie. Boetie gaan saam.",
+      "narration": "Dit word laat, en almal gaan soek. Pa soek ver weg. Racheltjie soek naby die huis.\n\nBoetie wil saam! Hy hou aan en aan vra. Toe bind Racheltjie ’n klein skaapvel-karos om sy nek. Dit is sag en warm.\n\nHand aan hand stap hulle die veld in. Hulle sal nie lank weg wees nie.",
+      "asset_id": "kinders",
+      "interaction": "Kyk en soek; enige volgorde werk.",
+      "hint": "Soek die kappie.",
+      "optional_text": "’n Karos is ’n warm kombers of mantel van velle.",
+      "fact_ids": [
+        "R4",
+        "R6"
+      ],
+      "tone": "Warm en alledaags.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 0.8,
+        "x": 0.47,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Meisie met ’n kappie en ’n lang blou rok hou ’n seuntjie se hand vas. Hy dra ’n hoed en ’n skaapvel-karos.",
+      "find": {
+        "done": "Jy het alles gevind!",
+        "next": "Soek nou {}.",
+        "items": [
+          {
+            "id": "kappie",
+            "label": "die kappie",
+            "x": 36.5,
+            "y": 12.5,
+            "r": 9,
+            "text": "Daar is die kappie! Dit hou Racheltjie se ore warm."
+          },
+          {
+            "id": "karos",
+            "label": "die karos",
+            "x": 71,
+            "y": 50,
+            "r": 9,
+            "text": "Daar is die karos! Dit is van sagte skaapvel."
+          },
+          {
+            "id": "veldskoene",
+            "label": "die veldskoene",
+            "x": 37.5,
+            "y": 88,
+            "r": 9,
+            "also": [
+              {
+                "x": 60.5,
+                "y": 86.5,
+                "r": 9
+              }
+            ],
+            "text": "Daar is die veldskoene! Elkeen het ’n paar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sneeu",
+      "title": "Dit sneeu",
+      "screen_text": "Dit sneeu. Die kinders kan nie die pad huis toe sien nie.",
+      "narration": "Hulle soek in die eerste laagte. Geen kalfie nie. Hulle soek in die tweede laagte. Nog steeds geen kalfie nie.\n\nEn toe is dit donker. *Sjoe-sjoe-sjoe* waai die wind. Klein wit vlokkies begin val. Eers een, toe tien, toe so baie dat niemand hulle kan tel nie.\n\nWaar is die huis? Alles is wit. Boetie se bene is moeg. Racheltjie tel hom op en dra hom.",
+      "asset_id": "sneeu",
+      "interaction": "Sneeu val rustig; ’n aanraking laat meer vlokkies val.",
+      "hint": "Raak die lug. Laat die sneeu val.",
+      "optional_text": "Sien jy die spore in die sneeu?",
+      "fact_ids": [
+        "R7"
+      ],
+      "tone": "Stil en groot; moeg, nie bang nie.",
+      "audio_file": null,
+      "effect": "sneeu",
+      "view": {
+        "ratio": 0.8,
+        "x": 0.48,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Racheltjie dra Boetie op haar rug oor ’n wye, wit vlakte. Agter hulle lê ’n ry spore."
+    },
+    {
+      "id": "miershoop",
+      "title": "’n Warm plekkie",
+      "screen_text": "Racheltjie hou Boetie warm.",
+      "narration": "Daar, in die donker, sien Racheltjie ’n groot miershoop met ’n holte in.\n\n*Krap, krap, krap.* Met ’n skerp klip maak sy die holte groter. Haar hande is koud, maar sy hou aan. Nou pas Boetie net-net in.\n\nSy bind haar kappie oor sy ore. Sy gee vir hom haar warm goed. Sy draai die skaapvel styf om sy bene. Toe gaan lê sy voor die opening, sodat die wind nie by hom kan kom nie.",
+      "asset_id": "miershoop",
+      "interaction": "Geen speletjie nie: die kind help nooit met die deel wat Racheltjie se lewe kos nie.",
+      "hint": "Kyk en luister saam.",
+      "optional_text": "",
+      "fact_ids": [
+        "R8"
+      ],
+      "tone": "Liefde, nie heldedade nie.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Boetie sit toegedraai in die holte van ’n groot miershoop. Hy dra Racheltjie se kappie. Sy kniel langs hom en draai die skaapvel om hom."
+    },
+    {
+      "id": "ligte",
+      "title": "Ligte in die nag",
+      "screen_text": "Almal soek die kinders, die hele nag deur.",
+      "narration": "By die huis maak Ma ’n groot, groot vuur. Miskien sien die kinders dit!\n\nPa en die ander mense van die plaas draai hulle in komberse toe. Hulle vat lanterns en stap die sneeu in. “Racheltjie! Boetie!” roep hulle.\n\nHulle roep en hulle soek. Die wind raas so hard dat niemand kan hoor nie. Maar hulle hou nie op nie. Die hele nag brand die ligte.",
+      "asset_id": "ligte",
+      "interaction": "Elke aanraking laat die naaste lig helderder gloei. Met die sleutelbord gloei almal gelyk.",
+      "hint": "Raak die lanterns. Laat hulle gloei.",
+      "optional_text": "Mooi! Raak nog ’n lig.",
+      "fact_ids": [
+        "R9"
+      ],
+      "tone": "Hoop en omgee.",
+      "audio_file": null,
+      "effect": "gloei",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Dit is nag. Ma staan by ’n groot vuur voor die huis. Mense met komberse en lanterns stap deur die sneeu en soek.",
+      "glow": {
+        "done": "Al die ligte gloei!",
+        "spots": [
+          {
+            "x": 44,
+            "y": 67,
+            "r": 21
+          },
+          {
+            "x": 7.7,
+            "y": 28.5,
+            "r": 10
+          },
+          {
+            "x": 40.5,
+            "y": 38.3,
+            "r": 8
+          },
+          {
+            "x": 56.3,
+            "y": 46.2,
+            "r": 9
+          },
+          {
+            "x": 74.2,
+            "y": 39.6,
+            "r": 8
+          },
+          {
+            "x": 85.8,
+            "y": 33.1,
+            "r": 7
+          },
+          {
+            "x": 96.4,
+            "y": 27.8,
+            "r": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "oggend",
+      "title": "’n Hartseer oggend",
+      "screen_text": "Boetie leef. Racheltjie het gesterf.",
+      "narration": "Nou kom die hartseer deel. Kom sit nader, dan lees ons dit saam.\n\nDie son kom op. Die wind is stil. Een van die plaaswerkers sien spore, en hy kry die kinders. Boetie is baie koud, maar hy leef.\n\nRacheltjie leef nie meer nie. Die nag was te koud vir haar. Sy het gesterf.\n\nDit is stil in die berge. Net die sneeu lê wit en sag.",
+      "asset_id": "oggend",
+      "interaction": "Geen speletjie, beloning of ontsluitvereiste nie.",
+      "hint": "Lees of luister gerus saam.",
+      "optional_text": "Dit is reg om hartseer te voel en met ’n grootmens te praat.",
+      "fact_ids": [
+        "R10"
+      ],
+      "tone": "Sag, duidelik en eerlik; geen doodstoneel in die prent nie.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 0.8,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Stil, wit sneeu by sonop. ’n Dowwe ry spore loop na die berge."
+    },
+    {
+      "id": "onthou",
+      "title": "Ons onthou haar",
+      "screen_text": "Racheltjie was lief vir Boetie. Ons kan ook vir mekaar omgee.",
+      "narration": "Het dit regtig gebeur? Ons weet nie. Dit is ’n ou storie. Maar mense onthou dit, want dit gaan oor ’n sussie wat haar boetie baie liefgehad het.\n\nJy hoef nooit so iets te doen nie. Dit is grootmense se werk om kinders veilig te hou.\n\nEn as jy eendag verdwaal? Bly bymekaar. Bly op een plek. Roep hard! Die grootmense soek jou al.\n\nJy kan ook omgee. Hou ’n maatjie se hand vas. Deel jou kombers. So onthou ons vir Racheltjie.",
+      "asset_id": "ligte",
+      "interaction": "Drie goeie antwoorde; geen verkeerde keuse nie.",
+      "hint": "Wat doen jy as jy verdwaal?",
+      "optional_text": "Wat het van die kalfie geword? Die ou storie sê nie.",
+      "fact_ids": [
+        "R1",
+        "R11"
+      ],
+      "tone": "Troos en ’n praktiese veiligheidsles.",
+      "audio_file": null,
+      "effect": "keuses",
+      "view": {
+        "ratio": 1.25,
+        "x": 0.68,
+        "y": 0.4,
+        "zoom": 1.5
+      },
+      "alt": "Mense met lanterns stap saam oor die sneeu.",
+      "choices": [
+        {
+          "id": "bymekaar",
+          "label": "Bly bymekaar",
+          "reply": "Hou hande vas en moenie alleen wegloop nie."
+        },
+        {
+          "id": "plek",
+          "label": "Bly op een plek",
+          "reply": "Dan kan die grootmense jou makliker kry."
+        },
+        {
+          "id": "roep",
+          "label": "Roep hard",
+          "reply": "Roep, fluit of klap hande. Iemand sal jou hoor."
+        }
+      ]
+    }
+  ],
+  "source_names": [
+    "Eugène Marais, “Racheltjie”, Die Boerevrou, April 1921",
+    "Wikipedia (Afrikaans en Engels): Racheltjie de Beer",
+    "WêreldWyd: Rachel de Beer",
+    "Hennie van Deventer se webblad, oor die navorsing van die De Beer-familie",
+    "State Historical Society of North Dakota: Hazel Miner"
+  ],
+  "caregiver_info": [
+    "Dit is ’n ou storie, nie bewese geskiedenis nie. Die oudste bekende weergawe is deur Eugène Marais, in Die Boerevrou van April 1921. Ons volg dié weergawe. Navorsers kon Racheltjie nie in die familieregisters vind nie.",
+    "Die storie lyk baie na dié van Hazel Miner, ’n Amerikaanse meisie wat in Maart 1920 in ’n sneeustorm gesterf het terwyl sy haar broer en suster warm gehou het. Niemand het bewys dat Marais dit gelees het nie.",
+    "In die ou weergawe trek Racheltjie al haar klere uit vir Boetie. Ons het dit sagter vertel, en sy is in elke prent aangetrek.",
+    "Ons sê reguit dat sy gesterf het. “Sy het gaan slaap” kan ’n kind bang maak om te gaan slaap. Gee tyd vir vrae, en sê gerus: “Ek is ook hartseer daaroor.”",
+    "Sê vir jou kind: moenie in gate of miershope kruip nie. Bly waar jy is en roep.",
+    "By Marais is dit een van die swart werkers op die plaas wat die spore volg en die kinders kry. Ons het hom behou, sonder die kwetsende woorde van die ou teks.",
+    "Die speletjies is opsioneel en ’n kind kan nie verloor nie. Die tien koeie is net vir die telwerk; die ou storie noem nie ’n getal nie. By die miershoop en die hartseer oggend is daar geen speletjie nie.",
+    "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
+    "Die klanke en die verteltrant is ons s’n. Die prente is met KI gemaak."
+  ],
+  "order_game": {
+    "title": "Onthou jy die verhaal?",
+    "first": "Watter prent kom eerste?",
+    "next": "Watter prent kom nou?",
+    "later": "Daardie prent kom later. Kyk weer.",
+    "done": "Dit is Racheltjie se verhaal. Vertel dit vir iemand.",
+    "again": "Speel weer",
+    "items": [
+      {
+        "asset_id": "werf",
+        "label": "Die huisie en die kraal onder donker wolke",
+        "text": "’n Storm kom. Die beeste moet kraal toe."
+      },
+      {
+        "asset_id": "kinders",
+        "label": "Racheltjie en Boetie hand aan hand",
+        "text": "Racheltjie en Boetie gaan soek die kalfie."
+      },
+      {
+        "asset_id": "sneeu",
+        "label": "Racheltjie dra Boetie deur die sneeu",
+        "text": "Dit sneeu. Racheltjie dra Boetie."
+      },
+      {
+        "asset_id": "ligte",
+        "label": "Mense soek met lanterns",
+        "text": "Almal soek, die hele nag deur."
+      },
+      {
+        "asset_id": "oggend",
+        "label": "Stil sneeu by sonop",
+        "text": "Dan word dit stil. Ons onthou vir Racheltjie."
+      }
+    ]
+  }
+}

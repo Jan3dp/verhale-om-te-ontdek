@@ -21,8 +21,41 @@ export function stoor(sleutel, waarde) {
   }
 }
 
+// Prente met loading="lazy" kry hul adres eers as hul raam omtrent een skerm ver is. Die blaaier se eie
+// lui laai begin baie vroeër, veral op stadige internet, en mors dan data as ’n kind halfpad ophou.
+const wagtend = new Map();
+const gesien = new Set();
+const uitkyk = new IntersectionObserver((r) => {
+  for (const { isIntersecting, target } of r) {
+    if (!isIntersecting) continue;
+    uitkyk.unobserve(target);
+    for (const begin of wagtend.get(target) ?? []) begin();
+    wagtend.delete(target);
+  }
+}, { rootMargin: "100% 0px" });
+
+function laaiNaby(img, bron) {
+  const sleutel = bron.srcset ?? bron.src;
+  const begin = () => {
+    gesien.add(sleutel);
+    for (const [k, v] of Object.entries(bron)) img.setAttribute(k, v);
+  };
+  if (gesien.has(sleutel)) return begin();
+  queueMicrotask(() => { // teen hierdie tyd is die prent in die blad
+    const teiken = img.closest(".raam") ?? img;
+    if (!wagtend.has(teiken)) wagtend.set(teiken, []);
+    wagtend.get(teiken).push(begin);
+    uitkyk.observe(teiken);
+  });
+}
+
 export function el(naam, eienskappe = {}, ...kinders) {
   const e = document.createElement(naam);
+  if (naam === "img" && eienskappe.loading === "lazy") {
+    const { loading, src, srcset, ...res } = eienskappe;
+    laaiNaby(e, srcset ? { srcset, src } : { src });
+    eienskappe = res;
+  }
   for (const [k, v] of Object.entries(eienskappe)) {
     if (v === null || v === undefined || v === false) continue;
     if (k === "class") e.className = v;

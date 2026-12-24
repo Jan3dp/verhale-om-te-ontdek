@@ -1,0 +1,181 @@
+{
+ "skil": {
+  "weergawe": "10f3d6531a",
+  "lêers": [
+   "beelde/ikoon.svg",
+   "beelde/racheltjie-de-beer/kenteken_racheltjie.webp",
+   "beelde/van-hunks/kenteken_van_hunks.webp",
+   "beelde/wolraad-woltemade/kenteken_wolraad.webp",
+   "css/styl.css",
+   "index.html",
+   "inhoud/verhale.json",
+   "js/aflaai.js",
+   "js/effekte.js",
+   "js/gedeel.js",
+   "js/lewend.js",
+   "js/speletjies.js",
+   "js/tuis.js",
+   "js/verhaal.js",
+   "js/voorlees.js",
+   "vanlyn.html",
+   "inhoud/aflaai.json"
+  ]
+ },
+ "stories": {
+  "wolraad-woltemade": {
+   "weergawe": "a35e52a81a",
+   "teks": [
+    "inhoud/wolraad-woltemade.json",
+    "verhale/wolraad-woltemade/index.html"
+   ],
+   "klein": {
+    "grepe": 602244,
+    "prente": [
+     "beelde/wolraad-woltemade/01_storm-640.webp",
+     "beelde/wolraad-woltemade/01_storm-masker.webp",
+     "beelde/wolraad-woltemade/02_wolraad_en_perd-640.webp",
+     "beelde/wolraad-woltemade/02_wolraad_en_perd-masker.webp",
+     "beelde/wolraad-woltemade/03_redding-640.webp",
+     "beelde/wolraad-woltemade/04_veilig_op_strand-640.webp",
+     "beelde/wolraad-woltemade/04_veilig_op_strand-masker.webp",
+     "beelde/wolraad-woltemade/05_stil_strand-640.webp",
+     "beelde/wolraad-woltemade/05_stil_strand-masker.webp",
+     "beelde/wolraad-woltemade/06_see_en_skip-640.webp",
+     "beelde/wolraad-woltemade/06_see_en_skip-masker.webp",
+     "beelde/wolraad-woltemade/07_wolraad_te_perd_los-640.webp",
+     "beelde/wolraad-woltemade/08_twee_matrose_los-320.webp",
+     "beelde/wolraad-woltemade/09_paar_een_los-110.webp",
+     "beelde/wolraad-woltemade/10_paar_twee_los-231.webp"
+    ]
+   },
+   "groot": {
+    "grepe": 1027550,
+    "prente": [
+     "beelde/wolraad-woltemade/01_storm-1024.webp",
+     "beelde/wolraad-woltemade/01_storm-masker.webp",
+     "beelde/wolraad-woltemade/02_wolraad_en_perd-1024.webp",
+     "beelde/wolraad-woltemade/02_wolraad_en_perd-masker.webp",
+     "beelde/wolraad-woltemade/03_redding-640.webp",
+     "beelde/wolraad-woltemade/04_veilig_op_strand-1024.webp",
+     "beelde/wolraad-woltemade/04_veilig_op_strand-masker.webp",
+     "beelde/wolraad-woltemade/05_stil_strand-1024.webp",
+     "beelde/wolraad-woltemade/05_stil_strand-masker.webp",
+     "beelde/wolraad-woltemade/06_see_en_skip-1024.webp",
+     "beelde/wolraad-woltemade/06_see_en_skip-masker.webp",
+     "beelde/wolraad-woltemade/07_wolraad_te_perd_los-640.webp",
+     "beelde/wolraad-woltemade/08_twee_matrose_los-320.webp",
+     "beelde/wolraad-woltemade/09_paar_een_los-110.webp",
+     "beelde/wolraad-woltemade/10_paar_twee_los-231.webp"
+    ]
+   }
+  },
+  "racheltjie-de-beer": {
+   "weergawe": "8e36df52ef",
+   "teks": [
+    "inhoud/racheltjie-de-beer.json",
+    "verhale/racheltjie-de-beer/index.html"
+   ],
+   "klein": {
+    "grepe": 765170,
+    "prente": [
+     "beelde/racheltjie-de-beer/01_werf-640.webp",
+     "beelde/racheltjie-de-beer/01_werf-masker.webp",
+     "beelde/racheltjie-de-beer/02_racheltjie_en_boetie-640.webp",
+     "beelde/racheltjie-de-beer/02_racheltjie_en_boetie-masker.webp",
+     "beelde/racheltjie-de-beer/03_in_die_sneeu-640.webp",
+     "beelde/racheltjie-de-beer/04_by_die_miershoop-640.webp",
+     "beelde/racheltjie-de-beer/04_by_die_miershoop-masker.webp",
+     "beelde/racheltjie-de-beer/05_ligte_in_die_nag-640.webp",
+     "beelde/racheltjie-de-beer/05_ligte_in_die_nag-masker.webp",
+     "beelde/racheltjie-de-beer/06_stil_oggend-640.webp",
+     "beelde/racheltjie-de-beer/06_stil_oggend-masker.webp",
+     "beelde/racheltjie-de-beer/07_koei_rooi-440.webp",
+     "beelde/racheltjie-de-beer/08_koei_bont-440.webp",
+     "beelde/racheltjie-de-beer/09_koei_bruin-440.webp",
+     "beelde/racheltjie-de-beer/10_koei_wit-440.webp",
+     "beelde/racheltjie-de-beer/11_koei_bles-440.webp",
+     "beelde/racheltjie-de-beer/12_kalfie-306.webp",
+     "beelde/racheltjie-de-beer/13_kraalmuur_los-1200.webp"
+    ]
+   },
+   "groot": {
+    "grepe": 1671204,
+    "prente": [
+     "beelde/racheltjie-de-beer/01_werf-1200.webp",
+     "beelde/racheltjie-de-beer/01_werf-masker.webp",
+     "beelde/racheltjie-de-beer/02_racheltjie_en_boetie-1200.webp",
+     "beelde/racheltjie-de-beer/02_racheltjie_en_boetie-masker.webp",
+     "beelde/racheltjie-de-beer/03_in_die_sneeu-1200.webp",
+     "beelde/racheltjie-de-beer/04_by_die_miershoop-1200.webp",
+     "beelde/racheltjie-de-beer/04_by_die_miershoop-masker.webp",
+     "beelde/racheltjie-de-beer/05_ligte_in_die_nag-1200.webp",
+     "beelde/racheltjie-de-beer/05_ligte_in_die_nag-masker.webp",
+     "beelde/racheltjie-de-beer/06_stil_oggend-1200.webp",
+     "beelde/racheltjie-de-beer/06_stil_oggend-masker.webp",
+     "beelde/racheltjie-de-beer/07_koei_rooi-440.webp",
+     "beelde/racheltjie-de-beer/08_koei_bont-440.webp",
+     "beelde/racheltjie-de-beer/09_koei_bruin-440.webp",
+     "beelde/racheltjie-de-beer/10_koei_wit-440.webp",
+     "beelde/racheltjie-de-beer/11_koei_bles-440.webp",
+     "beelde/racheltjie-de-beer/12_kalfie-306.webp",
+     "beelde/racheltjie-de-beer/13_kraalmuur_los-1200.webp"
+    ]
+   }
+  },
+  "van-hunks": {
+   "weergawe": "a1f7504337",
+   "teks": [
+    "inhoud/van-hunks.json",
+    "verhale/van-hunks/index.html"
+   ],
+   "klein": {
+    "grepe": 939604,
+    "prente": [
+     "beelde/van-hunks/01_Van_Hunks_op_sy_klip-640.webp",
+     "beelde/van-hunks/02_Die_kaal_berg-640.webp",
+     "beelde/van-hunks/02_Die_kaal_berg-masker.webp",
+     "beelde/van-hunks/03_Die_gedekte_tafel-640.webp",
+     "beelde/van-hunks/03_Die_gedekte_tafel-masker.webp",
+     "beelde/van-hunks/04_Die_vreemdeling-640.webp",
+     "beelde/van-hunks/04_Die_vreemdeling-masker.webp",
+     "beelde/van-hunks/05_Die_wedstryd-640.webp",
+     "beelde/van-hunks/05_Die_wedstryd-masker.webp",
+     "beelde/van-hunks/06_Die_hoed_val_af-640.webp",
+     "beelde/van-hunks/07_Die_dorp_in_die_wolke-640.webp",
+     "beelde/van-hunks/07_Die_dorp_in_die_wolke-masker.webp",
+     "beelde/van-hunks/08_van_hunks_sonder_rook-640.webp",
+     "beelde/van-hunks/08_van_hunks_sonder_rook-masker.webp",
+     "beelde/van-hunks/09_rookwolk_los-420.webp",
+     "beelde/van-hunks/10_tafeldoek_los-1254.webp",
+     "beelde/van-hunks/11_hoed_weg-640.webp",
+     "beelde/van-hunks/11_hoed_weg-masker.webp",
+     "beelde/van-hunks/12_hoed_los-176.webp"
+    ]
+   },
+   "groot": {
+    "grepe": 1983430,
+    "prente": [
+     "beelde/van-hunks/01_Van_Hunks_op_sy_klip-640.webp",
+     "beelde/van-hunks/02_Die_kaal_berg-1200.webp",
+     "beelde/van-hunks/02_Die_kaal_berg-masker.webp",
+     "beelde/van-hunks/03_Die_gedekte_tafel-1200.webp",
+     "beelde/van-hunks/03_Die_gedekte_tafel-masker.webp",
+     "beelde/van-hunks/04_Die_vreemdeling-1200.webp",
+     "beelde/van-hunks/04_Die_vreemdeling-masker.webp",
+     "beelde/van-hunks/05_Die_wedstryd-1200.webp",
+     "beelde/van-hunks/05_Die_wedstryd-masker.webp",
+     "beelde/van-hunks/06_Die_hoed_val_af-640.webp",
+     "beelde/van-hunks/07_Die_dorp_in_die_wolke-1200.webp",
+     "beelde/van-hunks/07_Die_dorp_in_die_wolke-masker.webp",
+     "beelde/van-hunks/08_van_hunks_sonder_rook-1200.webp",
+     "beelde/van-hunks/08_van_hunks_sonder_rook-masker.webp",
+     "beelde/van-hunks/09_rookwolk_los-420.webp",
+     "beelde/van-hunks/10_tafeldoek_los-1254.webp",
+     "beelde/van-hunks/11_hoed_weg-1200.webp",
+     "beelde/van-hunks/11_hoed_weg-masker.webp",
+     "beelde/van-hunks/12_hoed_los-176.webp"
+    ]
+   }
+  }
+ }
+}

@@ -24,8 +24,20 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .kenteken { display: grid; justify-items: center; max-width: 19rem; color: inherit; text-decoration: none; border-radius: 2rem; padding: .6rem; }
 .kenteken img { width: min(68vw, 17rem); border-radius: 50%; border: 6px solid var(--wit); box-shadow: 0 0 0 5px var(--koper), 0 10px 26px rgb(18 48 71 / .22); }
 .kenteken .naam { font-size: 1.6rem; font-weight: 700; margin-top: 1.3rem; }
+.medalje { position: relative; display: block; }
+.ster { position: absolute; right: 0; top: 0; width: 5rem; height: 5rem; padding: .7rem; border: 5px solid var(--wit); border-radius: 50%; background: var(--see); fill: #ffd766; stroke: #ffd766; stroke-width: 1.5; stroke-linejoin: round; box-shadow: 0 4px 12px rgb(18 48 71 / .35); }
+.telling { margin-top: .8rem; font-weight: 700; color: var(--see); }
 .kenteken.ontdek img { box-shadow: 0 0 0 7px var(--see), 0 10px 26px rgb(18 48 71 / .22); }
 .status { margin-top: .6rem; padding: .25rem 1.1rem; border-radius: 2rem; background: var(--see); color: #fff; font-weight: 700; }
+.aflaai { display: grid; place-items: center; min-height: 48px; margin-top: .5rem; }
+.laaiaf, .veeuit { display: inline-flex; align-items: center; gap: .4rem; min-height: 48px; padding: .2rem 1.1rem; border: 2px solid var(--vloot); border-radius: 1rem; background: none; font-size: 1rem; font-weight: 600; }
+.afgelaai { display: inline-flex; align-items: center; gap: .3rem; font-size: .95rem; }
+.lyn { width: 1.3rem; height: 1.3rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.aflaai progress { width: 13rem; height: 1rem; accent-color: var(--vloot); }
+.aflaaisê { max-width: 17rem; margin: .2rem auto 0; font-size: .95rem; }
+.aflaaisê:empty { display: none; }
+.veeuit { margin: .7rem .4rem 0 0; }
+.vanlyn { margin-top: 1.8rem; }
 .later { opacity: .85; }
 
 /* Boonste balk */
@@ -151,6 +163,63 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 @keyframes skuif { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes vul { from { background: transparent; transform: scale(.6); } }
 @keyframes klop { 50% { transform: scale(1.35); } }
+
+/* Etiket: ware verhaal of ou storie */
+.etiket { margin-top: .5rem; padding: .1rem .9rem; border: 2px solid var(--koper); border-radius: 2rem; color: var(--koper); font-size: 1rem; font-weight: 700; }
+.kenteken .onder { margin-top: .5rem; }
+.begin .etiket { margin-top: 0; }
+
+/* Sneeu en lanterns */
+.effek.sneeuval, .effek.gloei { opacity: 1; }
+.gloei span { position: absolute; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgb(255 226 140 / .95), rgb(255 178 70 / .5) 35%, transparent 70%); mix-blend-mode: screen; opacity: 0; transition: opacity .7s; }
+.gloei .aan { opacity: .85; }
+[data-beweging="aan"] .gloei .aan { animation: flikker 2.6s ease-in-out infinite; }
+@keyframes flikker { 40% { opacity: .65; } 60% { opacity: .95; } }
+
+/* Beesspeletjie: voete staan op die punt */
+.koei { position: absolute; transform: translate(-50%, -97%); visibility: hidden; pointer-events: none; }
+.koei.hier { visibility: visible; }
+.koei.wag { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.koei.vas { cursor: grabbing; }
+.koei img { width: 100%; height: auto; pointer-events: none; position: relative; filter: brightness(.94); }
+.koei::before { content: ""; position: absolute; left: 6%; right: 16%; bottom: -5%; height: 15%; border-radius: 50%; background: radial-gradient(closest-side, rgb(45 28 10 / .5), transparent); }
+.koei.links img { transform: scaleX(-1); }
+.laag .voormuur { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+.teiken.hek { left: 71%; top: 51%; z-index: 45; }
+.wolkie { position: absolute; left: 83%; top: 29%; width: 21%; aspect-ratio: 1.25; z-index: 70; transform: translate(-50%, -50%); display: grid; place-items: center; background: var(--wit); border-radius: 50%; box-shadow: 0 3px 10px rgb(18 48 71 / .3); opacity: 0; transition: opacity .8s; pointer-events: none; }
+.wolkie::before, .wolkie::after { content: ""; position: absolute; border-radius: 50%; background: var(--wit); }
+.wolkie::before { width: 18%; aspect-ratio: 1; left: 14%; bottom: -14%; }
+.wolkie::after { width: 10%; aspect-ratio: 1; left: 5%; bottom: -30%; }
+.wolkie.wys { opacity: 1; }
+.wolkie img { width: 66%; height: auto; }
+.koppe { max-width: 24rem; gap: .15rem; }
+[data-beweging="aan"] .koei.loop .stap { animation: stap .5s ease-in-out infinite; }
+@keyframes stap { 25% { transform: rotate(-.8deg); } 50% { transform: translateY(-2%); } 75% { transform: rotate(.8deg); } }
+
+/* Van Hunks: rook, wedstryd, mis, hoed en tafeldoek */
+.effek.rookweg, .effek.wedstryd, .effek.mis, .effek.hoedrol { opacity: 1; }
+.effek.mis.weg { opacity: 0; }
+[data-beweging="aan"] .effek.mis.weg { transition: opacity 1.2s; }
+.laag .effek img { position: absolute; height: auto; }
+.effek.rookweg img { transform-origin: 9% 100%; }
+.effek.rookweg .waai { animation: waai 1.3s ease-in forwards; }
+.effek.rookweg .groei { animation: groei 1.6s ease-out both; }
+@keyframes waai { to { transform: translate(150%, -12%) scale(1.5, .8) rotate(6deg); opacity: 0; } }
+@keyframes groei { from { transform: scale(.04); opacity: .4; } }
+.effek.wedstryd img { translate: -9% -100%; transform-origin: 9% 100%; }
+.effek.wedstryd .klank { position: absolute; translate: -50% 0; padding: .1em .5em; border-radius: 1em; background: rgb(251 253 253 / .94); font-size: 1.5rem; line-height: 1.3; }
+[data-beweging="aan"] .effek.wedstryd img { animation: pof 2.6s ease-out forwards; }
+[data-beweging="aan"] .effek.wedstryd .klank { animation: klankpof 1.5s ease-out forwards; }
+@keyframes pof { from { transform: scale(.05); opacity: .6; } 45% { transform: scale(1); opacity: 1; } to { transform: translate(35%, -45%) scale(1.25); opacity: 0; } }
+@keyframes klankpof { from { transform: scale(.4) rotate(-8deg); } 20% { transform: scale(1.15) rotate(3deg); } 35%, 75% { transform: none; opacity: 1; } to { opacity: 0; } }
+.effek.hoedrol .rol { animation: hoedrol 1.7s cubic-bezier(.4, 0, .9, .7) forwards; }
+.effek.hoedrol .terug { animation: verskyn .8s .5s ease-out both; }
+@keyframes hoedrol { 30% { transform: translate(38%, 6%) rotate(120deg); } 60% { transform: translate(92%, 62%) rotate(290deg); } to { transform: translate(190%, 130%) rotate(560deg); } }
+.laag .doek { position: absolute; inset: 0; pointer-events: none; }
+.laag .aanwaai { position: absolute; top: 25%; left: -22%; width: 26%; height: auto; pointer-events: none; }
+.waaibaar { cursor: pointer; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.windjies .groepie svg { stroke-linecap: round; opacity: .35; }
+.windjies .groepie.vol svg { fill: none; opacity: 1; stroke-width: 2.6; }
 
 @media (min-width: 640px) { .raam { border-radius: 1.6rem; } .soekblok .raam { border-radius: 1.6rem 1.6rem 0 0; } .wenk.soek { border-radius: 0 0 1.6rem 1.6rem; } .toneel { margin-bottom: 4.5rem; } }
 @media (min-width: 1000px) {
