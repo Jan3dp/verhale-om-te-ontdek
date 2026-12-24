@@ -1,6 +1,6 @@
 {
  "skil": {
-  "weergawe": "c22b178973",
+  "weergawe": "c29727b953",
   "lêers": [
    "beelde/chris-barnard/kenteken_chris.webp",
    "beelde/japie-greyling/kenteken_japie.webp",
@@ -44,13 +44,13 @@
  },
  "stories": {
   "wolraad-woltemade": {
-   "weergawe": "cfd3faa765",
+   "weergawe": "214f20e3de",
    "teks": [
     "inhoud/wolraad-woltemade.json",
     "verhale/wolraad-woltemade/index.html"
    ],
    "klein": {
-    "grepe": 952468,
+    "grepe": 1094671,
     "prente": [
      "beelde/wolraad-woltemade/01_storm-640.webp",
      "beelde/wolraad-woltemade/01_storm-masker.webp",
@@ -75,11 +75,18 @@
      "beelde/wolraad-woltemade/18_Branders-1180.webp",
      "beelde/wolraad-woltemade/19_Rots_drie-238.webp",
      "beelde/wolraad-woltemade/19_Rots_een-197.webp",
-     "beelde/wolraad-woltemade/19_Rots_twee-121.webp"
+     "beelde/wolraad-woltemade/19_Rots_twee-121.webp",
+     "klank/effekte/boem1.mp3",
+     "klank/effekte/brander1.mp3",
+     "klank/effekte/klop1.mp3",
+     "klank/effekte/kraak1.mp3",
+     "klank/effekte/plas1.mp3",
+     "klank/effekte/plas2.mp3",
+     "klank/effekte/wind1.mp3"
     ]
    },
    "groot": {
-    "grepe": 1377774,
+    "grepe": 1519977,
     "prente": [
      "beelde/wolraad-woltemade/01_storm-1024.webp",
      "beelde/wolraad-woltemade/01_storm-masker.webp",
@@ -104,18 +111,25 @@
      "beelde/wolraad-woltemade/18_Branders-1180.webp",
      "beelde/wolraad-woltemade/19_Rots_drie-238.webp",
      "beelde/wolraad-woltemade/19_Rots_een-197.webp",
-     "beelde/wolraad-woltemade/19_Rots_twee-121.webp"
+     "beelde/wolraad-woltemade/19_Rots_twee-121.webp",
+     "klank/effekte/boem1.mp3",
+     "klank/effekte/brander1.mp3",
+     "klank/effekte/klop1.mp3",
+     "klank/effekte/kraak1.mp3",
+     "klank/effekte/plas1.mp3",
+     "klank/effekte/plas2.mp3",
+     "klank/effekte/wind1.mp3"
     ]
    }
   },
   "racheltjie-de-beer": {
-   "weergawe": "d5d09c1359",
+   "weergawe": "d08313755f",
    "teks": [
     "inhoud/racheltjie-de-beer.json",
     "verhale/racheltjie-de-beer/index.html"
    ],
    "klein": {
-    "grepe": 1772534,
+    "grepe": 1878295,
     "prente": [
      "beelde/racheltjie-de-beer/01_werf-640.webp",
      "beelde/racheltjie-de-beer/01_werf-masker.webp",
@@ -186,11 +200,21 @@
      "beelde/racheltjie-de-beer/20_Klip_w5_2-364.webp",
      "beelde/racheltjie-de-beer/20_Klip_w5_3-364.webp",
      "beelde/racheltjie-de-beer/20_Klip_z4_0-364.webp",
-     "beelde/racheltjie-de-beer/20_Klip_z4_1-252.webp"
+     "beelde/racheltjie-de-beer/20_Klip_z4_1-252.webp",
+     "klank/effekte/krap1.mp3",
+     "klank/effekte/krap2.mp3",
+     "klank/effekte/krap3.mp3",
+     "klank/effekte/moe1.mp3",
+     "klank/effekte/sjoe1.mp3",
+     "klank/effekte/skrop1.mp3",
+     "klank/effekte/stamp1.mp3",
+     "klank/effekte/stamp2.mp3",
+     "klank/effekte/stamp3.mp3",
+     "klank/effekte/wind1.mp3"
     ]
    },
    "groot": {
-    "grepe": 2678760,
+    "grepe": 2784521,
     "prente": [
      "beelde/racheltjie-de-beer/01_werf-1200.webp",
      "beelde/racheltjie-de-beer/01_werf-masker.webp",
@@ -261,18 +285,28 @@
      "beelde/racheltjie-de-beer/20_Klip_w5_2-364.webp",
      "beelde/racheltjie-de-beer/20_Klip_w5_3-364.webp",
      "beelde/racheltjie-de-beer/20_Klip_z4_0-364.webp",
-     "beelde/racheltjie-de-beer/20_Klip_z4_1-252.webp"
+     "beelde/racheltjie-de-beer/20_Klip_z4_1-252.webp",
+     "klank/effekte/krap1.mp3",
+     "klank/effekte/krap2.mp3",
+     "klank/effekte/krap3.mp3",
+     "klank/effekte/moe1.mp3",
+     "klank/effekte/sjoe1.mp3",
+     "klank/effekte/skrop1.mp3",
+     "klank/effekte/stamp1.mp3",
+     "klank/effekte/stamp2.mp3",
+     "klank/effekte/stamp3.mp3",
+     "klank/effekte/wind1.mp3"
     ]
    }
   },
   "van-hunks": {
-   "weergawe": "5d75f4f0ee",
+   "weergawe": "0ee5b75d65",
    "teks": [
     "inhoud/van-hunks.json",
     "verhale/van-hunks/index.html"
    ],
    "klein": {
-    "grepe": 1332108,
+    "grepe": 1390048,
     "prente": [
      "beelde/van-hunks/01_Van_Hunks_op_sy_klip-640.webp",
      "beelde/van-hunks/02_Die_kaal_berg-640.webp",
@@ -300,11 +334,17 @@
      "beelde/van-hunks/13_Spelwolk_5-300.webp",
      "beelde/van-hunks/13_Spelwolk_6-1200.webp",
      "beelde/van-hunks/14_Spelberg-300.webp",
-     "beelde/van-hunks/15_Spellug-900.webp"
+     "beelde/van-hunks/15_Spellug-900.webp",
+     "klank/effekte/paf1.mp3",
+     "klank/effekte/stamp1.mp3",
+     "klank/effekte/stamp2.mp3",
+     "klank/effekte/stamp3.mp3",
+     "klank/effekte/uche1.mp3",
+     "klank/effekte/wind1.mp3"
     ]
    },
    "groot": {
-    "grepe": 2375934,
+    "grepe": 2433874,
     "prente": [
      "beelde/van-hunks/01_Van_Hunks_op_sy_klip-640.webp",
      "beelde/van-hunks/02_Die_kaal_berg-1200.webp",
@@ -332,18 +372,24 @@
      "beelde/van-hunks/13_Spelwolk_5-300.webp",
      "beelde/van-hunks/13_Spelwolk_6-1200.webp",
      "beelde/van-hunks/14_Spelberg-300.webp",
-     "beelde/van-hunks/15_Spellug-900.webp"
+     "beelde/van-hunks/15_Spellug-900.webp",
+     "klank/effekte/paf1.mp3",
+     "klank/effekte/stamp1.mp3",
+     "klank/effekte/stamp2.mp3",
+     "klank/effekte/stamp3.mp3",
+     "klank/effekte/uche1.mp3",
+     "klank/effekte/wind1.mp3"
     ]
    }
   },
   "japie-greyling": {
-   "weergawe": "4adad7b2b5",
+   "weergawe": "524eaeed00",
    "teks": [
     "inhoud/japie-greyling.json",
     "verhale/japie-greyling/index.html"
    ],
    "klein": {
-    "grepe": 806142,
+    "grepe": 933846,
     "prente": [
      "beelde/japie-greyling/01_Japie-640.webp",
      "beelde/japie-greyling/02_Die_plaas_voor_sonop-640.webp",
@@ -372,11 +418,21 @@
      "beelde/japie-greyling/10_Padoop_vate-256.webp",
      "beelde/japie-greyling/10_Padoop_vate_s-128.webp",
      "beelde/japie-greyling/10_Padoop_wa-384.webp",
-     "beelde/japie-greyling/10_Padoop_wa_s-128.webp"
+     "beelde/japie-greyling/10_Padoop_wa_s-128.webp",
+     "klank/effekte/blaai1.mp3",
+     "klank/effekte/kraak1.mp3",
+     "klank/effekte/perde1.mp3",
+     "klank/effekte/plas1.mp3",
+     "klank/effekte/plas2.mp3",
+     "klank/effekte/ritsel1.mp3",
+     "klank/effekte/skrop1.mp3",
+     "klank/effekte/stamp1.mp3",
+     "klank/effekte/stamp2.mp3",
+     "klank/effekte/stamp3.mp3"
     ]
    },
    "groot": {
-    "grepe": 1697070,
+    "grepe": 1824774,
     "prente": [
      "beelde/japie-greyling/01_Japie-1200.webp",
      "beelde/japie-greyling/02_Die_plaas_voor_sonop-1200.webp",
@@ -405,18 +461,28 @@
      "beelde/japie-greyling/10_Padoop_vate-256.webp",
      "beelde/japie-greyling/10_Padoop_vate_s-128.webp",
      "beelde/japie-greyling/10_Padoop_wa-384.webp",
-     "beelde/japie-greyling/10_Padoop_wa_s-128.webp"
+     "beelde/japie-greyling/10_Padoop_wa_s-128.webp",
+     "klank/effekte/blaai1.mp3",
+     "klank/effekte/kraak1.mp3",
+     "klank/effekte/perde1.mp3",
+     "klank/effekte/plas1.mp3",
+     "klank/effekte/plas2.mp3",
+     "klank/effekte/ritsel1.mp3",
+     "klank/effekte/skrop1.mp3",
+     "klank/effekte/stamp1.mp3",
+     "klank/effekte/stamp2.mp3",
+     "klank/effekte/stamp3.mp3"
     ]
    }
   },
   "chris-barnard": {
-   "weergawe": "925da71059",
+   "weergawe": "933b545702",
    "teks": [
     "inhoud/chris-barnard.json",
     "verhale/chris-barnard/index.html"
    ],
    "klein": {
-    "grepe": 1000024,
+    "grepe": 1050859,
     "prente": [
      "beelde/chris-barnard/01_Die_dokter-640.webp",
      "beelde/chris-barnard/02_Die_Karoo-640.webp",
@@ -454,11 +520,17 @@
      "beelde/chris-barnard/24_Lamp_af-504.webp",
      "beelde/chris-barnard/25_Rok_lig-460.webp",
      "beelde/chris-barnard/26_Gordyn-340.webp",
-     "beelde/chris-barnard/27_Agter_gordyn-340.webp"
+     "beelde/chris-barnard/27_Agter_gordyn-340.webp",
+     "klank/effekte/hart1.mp3",
+     "klank/effekte/krr1.mp3",
+     "klank/effekte/moeg1.mp3",
+     "klank/effekte/skrop1.mp3",
+     "klank/effekte/woesj1.mp3",
+     "klank/effekte/woesj2.mp3"
     ]
    },
    "groot": {
-    "grepe": 1785676,
+    "grepe": 1836511,
     "prente": [
      "beelde/chris-barnard/01_Die_dokter-1200.webp",
      "beelde/chris-barnard/02_Die_Karoo-1200.webp",
@@ -496,7 +568,13 @@
      "beelde/chris-barnard/24_Lamp_af-504.webp",
      "beelde/chris-barnard/25_Rok_lig-460.webp",
      "beelde/chris-barnard/26_Gordyn-340.webp",
-     "beelde/chris-barnard/27_Agter_gordyn-340.webp"
+     "beelde/chris-barnard/27_Agter_gordyn-340.webp",
+     "klank/effekte/hart1.mp3",
+     "klank/effekte/krr1.mp3",
+     "klank/effekte/moeg1.mp3",
+     "klank/effekte/skrop1.mp3",
+     "klank/effekte/woesj1.mp3",
+     "klank/effekte/woesj2.mp3"
     ]
    }
   }

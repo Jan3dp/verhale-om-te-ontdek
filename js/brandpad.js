@@ -188,7 +188,7 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
     if (ou < 0) spore = spore.slice(0, -1);
     wys();
     spore = spoor;
-    if (u.deur.length > 1) speel([["woesj"]], { lyn: "stroom", krag: 0.8 }); else klank.plas(0.45);
+    if (u.deur.length > 1) speel([["swiep"]], { lyn: "stroom", krag: 0.8 }); else klank.plas(0.45);
     await reis(roete);
     if (my !== beurt) return false;
     besig = false;

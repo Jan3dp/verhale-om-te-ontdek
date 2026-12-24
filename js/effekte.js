@@ -195,7 +195,7 @@ function mis({ fog, optional_text }, adres) {
   wolk.src = adres(fog.asset_id);
   c.raakEffek = (ev) => {
     begin = true;
-    if (!klaar) laatHoor([["woesj"]], { lyn: "vee", krag: 0.5, rus: 0.8 });
+    if (!klaar) laatHoor([["swiep"]], { lyn: "vee", krag: 0.5, rus: 0.8 });
     if (!ev || (ev.type === "click" && ev.detail === 0)) { // sleutelbord: alles gelyk
       oor.clear();
       klaar = true;

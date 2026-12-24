@@ -1,5 +1,7 @@
 // Opnames lê in IndexedDB op die foon self. Niks word vanself êrens heen gestuur nie.
-// opnames: sleutel “storie/toneel” → { goed, nuut }   (’n poging: { id, data of mp3, tipe, sekondes, gestuur?, onklaar? })
+// opnames: sleutel “storie/toneel#vinger” → { teks, goed, nuut, opsy? }; teks is presies wat gelees is (sien blokke.js).
+//          Inskrywings bly staan as die storie se teks verander. Die eerste weergawe se sleutels het geen # nie.
+//            (’n poging: { id, data of mp3, tipe, sekondes, gestuur?, onklaar? })
 // stukke:  [sessie, nommer] → elke sekonde se klank terwyl daar opgeneem word, vir as die foon skielik afgaan
 let db;
 
@@ -49,8 +51,8 @@ export function oorsig() {
     v.onsuccess = () => {
       const c = v.result;
       if (!c) return ja(uit);
-      const { goed, nuut } = c.value;
-      uit.set(c.key, { klaar: Boolean(goed), wag: Boolean(nuut), gestuur: Boolean(goed?.gestuur), sekondes: goed?.sekondes ?? 0 });
+      const { teks, goed, nuut, opsy } = c.value;
+      if (goed || nuut) uit.set(c.key, { sleutel: c.key, teks, opsy, klaar: Boolean(goed), gestuur: Boolean(goed?.gestuur) });
       c.continue();
     };
   });

@@ -9,13 +9,13 @@
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
-body { margin: 0; min-height: 100svh; }
-main { max-width: 40rem; margin: 0 auto; padding: 1.2rem 1.1rem calc(1.5rem + env(safe-area-inset-bottom)); }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; max-width: 40rem; margin: 0 auto; padding: 1.2rem 1.1rem calc(1.5rem + env(safe-area-inset-bottom)); }
 h1, h2, .naam { font-family: Georgia, "Noto Serif", "Times New Roman", serif; line-height: 1.15; margin: 0; text-wrap: balance; }
 h1 { font-size: 2rem; }
 h1:focus { outline: none; }
 p { margin: 0; text-wrap: pretty; }
-button, a.knop { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button, a { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 :focus-visible { outline: 4px solid var(--koper); outline-offset: 3px; }
 
 .inleiding { margin-top: .6rem; font-size: 1.15rem; }
@@ -66,8 +66,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; 
 .meter i { display: block; height: 100%; width: 100%; background: var(--see); transform-origin: left; transform: scaleX(0); }
 
 .stuur { margin-top: 1.4rem; display: grid; gap: .7rem; background: var(--wit); border-radius: 1.2rem; padding: 1rem; }
-.lêers { display: grid; gap: .5rem; }
-.lêers a { color: var(--see); font-size: 1.1rem; padding: .5rem 0; }
 .skakel { border: 0; background: none; text-decoration: underline; padding: .6rem 0; text-align: left; }
 #berig:not(:empty) { position: fixed; inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)); z-index: 5; max-width: 38rem; margin: 0 auto;
   background: var(--vloot); color: #fff; border-radius: 1rem; padding: 1rem 1.2rem; font-size: 1.1rem; }
+
+/* Stukkies van ’n toneel */
+.nommers { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.nommers button { width: 2.9rem; height: 2.9rem; padding: 0; border-radius: 50%; border: 3px solid var(--seelig); background: var(--wit); font-weight: 600; display: grid; place-items: center; }
+.nommers .klaar { background: var(--see); border-color: var(--see); color: #fff; }
+.nommers [aria-current] { background: var(--vloot); border-color: var(--vloot); color: #fff; }
+.nommers svg { width: 1.4rem; height: 1.4rem; }
+.stappe { display: grid; gap: .8rem; }
+.stappe ol { margin: 0; padding-left: 1.5rem; display: grid; gap: .5rem; font-size: 1.1rem; }

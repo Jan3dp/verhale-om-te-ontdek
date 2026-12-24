@@ -1,7 +1,8 @@
-// Alle klanke van die werf. Die blaaier maak hulle self; daar is geen klanklêers of lisensies nie.
+// Alle klanke van die werf: regte opnames (OPNAMES, lêers in klank/effekte/) en klanke wat die blaaier self maak (KLANKE).
+// Waar elke opname vandaan kom: klank/effekte/BRONNE.md.
 // ’n Foon se luidspreker speel amper niks onder 300 Hz nie. Lae slae kry daarom ook hoër bolyn (sien slag()).
-// Luister na almal: gereedskap/maak_klankblad.py. Watter woord watter klank maak: js/klankwoord.js.
-import { lees, stoor } from "./gedeel.js";
+// Watter woord watter klank maak: js/klankwoord.js.
+import { lees, stoor, wortel } from "./gedeel.js";
 import { besig as leesVoor } from "./voorlees.js";
 
 // ---- Boustene. Alles kry die konteks self, sodat dieselfde klank ook na ’n lêer geteken kan word. ----
@@ -95,50 +96,13 @@ const elk = (dele, f) => { for (let i = 0; i < dele; i++) f(i); };
 
 // ---- Die klanke. (k, t, krag, dele) => hoe lank voor die volgende een. dele: “doef-doef” is 2. ----
 export const KLANKE = {
-  // Hart
-  hart: (k, t, s, dele = 2) => {
-    slag(k, t, 0.62 * s, 88, 0.2, 620);
-    if (dele > 1) slag(k, t + 0.25, 0.46 * s, 108, 0.16, 760);
-    return dele > 1 ? 0.82 : 0.7;
-  },
-  moeg: (k, t, s) => { // Louis se ou hart: sag, dof, en te lank tussenin
-    slag(k, t, 0.42 * s, 74, 0.3, 430);
-    slag(k, t + 0.4, 0.2 * s, 84, 0.24, 430);
-    return 1.75;
-  },
   // Perde en beeste
-  perde: (k, t, s, dele = 2) => {
-    elk(dele, (i) => slag(k, t + i * 0.15, (i ? 0.62 : 0.46) * s, 105 * wissel(0.08), 0.13, 1100));
-    return 0.17 * dele + 0.14;
-  },
-  galop: (k, t, s) => { // drie ruiters kom nader en jaag verby
-    for (let perd = 0; perd < 3; perd++) {
-      for (let i = 0; i < 9; i++) {
-        const tyd = 0.13 * perd + i * (0.47 + 0.012 * perd), sterk = 0.12 + 0.42 * Math.sin((Math.PI * (tyd + 0.5)) / 5.4) ** 2;
-        [0, 0.11, 0.23].forEach((d, j) => slag(k, t + tyd + d * wissel(0.07), sterk * s * (j === 2 ? 1 : 0.65), (92 + perd * 14) * wissel(0.07), 0.12, 1000));
-      }
-    }
-    return 5;
-  },
-  klop: (k, t, s, dele = 2) => { // ’n perd wat stap
-    elk(dele, (i) => {
-      toon(k, t + i * 0.23, 0.09, 0.4 * s, (i % 2 ? 620 : 760) * wissel(0.04), 380, { tipe: "triangle", aan: 0.003 });
-      ruis(k, t + i * 0.23, 0.05, 0.4 * s, [["bandpass", 1300, 800, 1.5]], { aan: 0.002 });
-    });
-    return 0.23 * dele + 0.1;
-  },
   pote: (k, t, s, dele = 1) => { // beeste op harde grond
     elk(dele, (i) => {
       toon(k, t + i * 0.3, 0.1, 0.4 * s, 430 * wissel(0.1), 240, { tipe: "triangle", aan: 0.004 });
       ruis(k, t + i * 0.3, 0.07, 0.42 * s, [["lowpass", 900]], { aan: 0.003 });
     });
     return 0.32 * dele;
-  },
-  moe: (k, t, s) => {
-    const f = 148 * wissel(0.13);
-    toon(k, t, 1.5, 0.5 * s, f, f * 0.84, { tipe: "sawtooth", aan: 0.28, vibrato: [5, 2.5], filters: [["lowpass", 420, 900, 3]] });
-    toon(k, t + 0.1, 1.25, 0.16 * s, f, f * 0.84, { tipe: "sawtooth", aan: 0.3, vibrato: [5, 2.5], filters: [["bandpass", 700, 1000, 4]] });
-    return 1.5;
   },
   me: (k, t, s) => {
     for (const [f, v] of [[850, 0.5], [1750, 0.3]]) toon(k, t, 0.8, v * s, 330, 285, { tipe: "sawtooth", aan: 0.05, bewe: 9, filters: [["bandpass", f, f * 0.92, 4]] });
@@ -154,52 +118,12 @@ export const KLANKE = {
     return 1;
   },
   // Wind, water en weer
-  wind: (k, t, s) => {
-    ruis(k, t, 1.2, 0.5 * s, [["bandpass", 380, 950, 1.6]], { aan: 0.8 });
-    ruis(k, t + 0.75, 1.7, 0.5 * s, [["bandpass", 950, 340, 1.6]], { aan: 0.35 });
-    ruis(k, t + 0.15, 2, 0.45 * s, [["bandpass", 700, 560, 14]], { aan: 0.8 });
-    return 2.3;
-  },
-  sjoe: (k, t, s, dele = 1) => { // sagter wind, vol sneeu
-    elk(dele, (i) => ruis(k, t + i * 0.62, 0.85, 0.34 * s, [["bandpass", 1500, 620, 1]], { aan: 0.25 }));
-    return 0.62 * dele + 0.2;
-  },
-  brander: (k, t, s) => {
-    slag(k, t, 0.5 * s, 70, 0.35, 500);
-    ruis(k, t, 1.7, 0.62 * s, [["lowpass", 1900, 420]], { aan: 0.09 });
-    return 1.5;
-  },
-  plas: (k, t, s) => {
-    ruis(k, t, 0.42, 0.6 * s, [["bandpass", 700, 2400, 0.7]], { aan: 0.02 });
-    [0.1, 0.17, 0.27].forEach((d) => toon(k, t + d, 0.08, 0.14 * s, 480 * wissel(0.2), 1150 * wissel(0.2)));
-    return 0.55;
-  },
   blub: (k, t, s) => {
     toon(k, t, 0.15, 0.5 * s, 230 * wissel(0.1), 560 * wissel(0.1), { aan: 0.02 });
     toon(k, t + 0.13, 0.08, 0.18 * s, 420, 820);
     return 0.32;
   },
   // Slae en skote
-  boem: (k, t, s) => {
-    slag(k, t, 0.85 * s, 62, 0.7, 900);
-    ruis(k, t, 1.6, 0.6 * s, [["lowpass", 1100, 180]], { aan: 0.006 });
-    ruis(k, t + 0.45, 1.3, 0.14 * s, [["lowpass", 600, 200]], { aan: 0.1 }); // eggo teen die berg
-    return 1.6;
-  },
-  kraak: (k, t, s) => {
-    let d = 0;
-    for (let i = 0; i < 15; i++) {
-      ruis(k, t + d, 0.05, (0.9 - i * 0.035) * s, [["bandpass", 1500 * wissel(0.45), 700, 2.5]], { aan: 0.002 });
-      d += 0.022 + Math.random() * 0.05;
-    }
-    toon(k, t + 0.05, 0.7, 0.16 * s, 135, 72, { tipe: "sawtooth", vibrato: [31, 22], filters: [["bandpass", 800, 500, 1.5]] });
-    return 1;
-  },
-  stamp: (k, t, s) => {
-    slag(k, t, 0.62 * s, 80, 0.17, 800);
-    ruis(k, t + 0.02, 0.14, 0.16 * s, [["highpass", 2200]], { aan: 0.01 });
-    return 0.5;
-  },
   boems: (k, t, s) => {
     slag(k, t, 0.85 * s, 78, 0.3, 700);
     slag(k, t + 0.24, 0.32 * s, 95, 0.16, 600);
@@ -215,18 +139,6 @@ export const KLANKE = {
     ruis(k, t, 0.6, 0.62 * s, [["lowpass", 1100, 350]], { aan: 0.05 });
     return 0.65;
   },
-  paf: (k, t, s) => {
-    slag(k, t, 0.5 * s, 130, 0.12, 1800);
-    ruis(k, t, 0.38, 0.6 * s, [["bandpass", 1900, 800, 0.7]], { aan: 0.006 });
-    return 0.6;
-  },
-  uche: (k, t, s) => {
-    [[0, 0.7], [0.21, 1]].forEach(([d, v]) => {
-      ruis(k, t + d, 0.17, 0.62 * v * s, [["bandpass", 1350, 850, 1.1]], { aan: 0.008 });
-      toon(k, t + d, 0.13, 0.34 * v * s, 185, 120, { tipe: "sawtooth", aan: 0.008, filters: [["bandpass", 720, 560, 2]] });
-    });
-    return 0.62;
-  },
   pfff: (k, t, s) => {
     ruis(k, t, 0.95, 0.26 * s, [["highpass", 2600, 1500]], { aan: 0.03 });
     toon(k, t + 0.1, 0.7, 0.1 * s, 210, 95, { tipe: "sawtooth", bewe: 19, filters: [["lowpass", 900]] });
@@ -234,27 +146,20 @@ export const KLANKE = {
   },
   sjuut: (k, t, s) => { ruis(k, t, 0.75, 0.13 * s, [["bandpass", 3300, 2700, 1.2]], { aan: 0.12 }); return 0.8; },
   // Goed wat ’n mens vat
-  krap: (k, t, s) => { ruis(k, t, 0.24, 0.5 * s, [["bandpass", 2300, 1500, 1.2]], { aan: 0.05, bewe: 47 }); return 0.36; },
   fladder: (k, t, s) => { ruis(k, t, 0.42, 0.75 * s, [["bandpass", 850, 600, 0.8]], { aan: 0.03, bewe: 15 }); return 0.44; },
-  ritsel: (k, t, s) => {
-    for (let i = 0; i < 11; i++) ruis(k, t + Math.random() * 0.42, 0.03 + Math.random() * 0.05, 0.4 * s * Math.random() + 0.08 * s, [["highpass", 1900 + Math.random() * 1800]], { aan: 0.004 });
-    return 0.6;
-  },
-  blaai: (k, t, s) => { ruis(k, t, 0.36, 0.3 * s, [["bandpass", 1400, 4200, 0.9]], { aan: 0.14 }); return 0.4; },
-  skrop: (k, t, s) => { ruis(k, t, 0.18, 0.4 * s, [["bandpass", 2300, 1500, 0.8]], { aan: 0.05 }); return 0.2; },
   // Die operasiesaal en die radio
-  woesj: (k, t, s) => { ruis(k, t, 0.95, 0.6 * s, [["bandpass", 420, 820, 0.9]], { aan: 0.36 }); return 1.05; },
   zap: (k, t, s) => {
     toon(k, t, 0.38, 0.2 * s, 210, 80, { tipe: "sawtooth", vibrato: [50, 40], filters: [["lowpass", 2600]] });
     ruis(k, t, 0.3, 0.2 * s, [["highpass", 2500]], { aan: 0.004, bewe: 50 });
     return 0.8;
   },
-  krr: (k, t, s) => { ruis(k, t, 0.32, 0.4 * s, [["bandpass", 1700, 1300, 1.2]], { aan: 0.02, bewe: 31 }); return 0.35; },
   gloep: (k, t, s) => { toon(k, t, 0.24, 0.32 * s, 230, 470, { aan: 0.03 }); return 0.3; },
   // Denise se kamer
   noot: (k, t, s, midi = 69) => { klavier(k, t, midi, 0.3 * s); return 0.4; },
   wysie: (k, t, s) => { WYSIE.forEach(([d, midi, v]) => klavier(k, t + d, midi, 0.3 * v * s, 2.6)); return WYSIE.at(-1)[0] + 2.6; },
   lap: (k, t, s) => { ruis(k, t, 0.7, 0.2 * s, [["bandpass", 1100, 1900, 0.8]], { aan: 0.25 }); ruis(k, t + 0.45, 0.7, 0.13 * s, [["bandpass", 1700, 1000, 0.8]], { aan: 0.2 }); return 1.2; },
+  // Wolke, water en stukke wat oor die skerm skuif
+  swiep: (k, t, s) => { ruis(k, t, 0.95, 0.6 * s, [["bandpass", 420, 820, 0.9]], { aan: 0.36 }); return 1.05; },
   // Klein tekens
   klik: (k, t, s) => { toon(k, t, 0.07, 0.16 * s, 620, 400, { tipe: "triangle", aan: 0.004 }); return 0.1; },
   vind: (k, t, s) => { [659, 988].forEach((f, i) => toon(k, t + i * 0.11, 0.45, 0.13 * s, f, f, { tipe: "triangle" })); return 0.5; },
@@ -262,14 +167,64 @@ export const KLANKE = {
   helder: (k, t, s) => { [392, 494, 587].forEach((f, i) => toon(k, t + i * 0.13, 0.5, 0.14 * s, f, f, { tipe: "triangle" })); return 0.8; },
 };
 
+// ---- Opnames ----
+// lêers: hoeveel weergawes daar is (<naam>1.mp3, …), wat mekaar afwissel. na: sekondes tot die volgende een.
+// heel: een lang stuk met al die hoefslae of vlae klaar daarin. “Klop-klop, klop-klop” speel dit dus net een keer.
+const OPNAMES = {
+  hart: { lêers: 1, na: 0.86, een: 0.3 }, // een: so lank is net die eerste “doef”
+  moeg: { lêers: 1, na: 1.75 },
+  perde: { lêers: 1, heel: true }, galop: { lêer: "perde", lêers: 1, heel: true }, klop: { lêers: 1, heel: true },
+  moe: { lêers: 1, heel: true }, wind: { lêers: 1, heel: true }, sjoe: { lêers: 1, heel: true },
+  brander: { lêers: 1, heel: true }, boem: { lêers: 1, heel: true }, kraak: { lêers: 1, heel: true },
+  krr: { lêers: 1, heel: true }, blaai: { lêers: 1, heel: true }, ritsel: { lêers: 1, heel: true },
+  plas: { lêers: 2, na: 0.6 }, stamp: { lêers: 3, na: 0.6 }, krap: { lêers: 3, na: 0.55 }, skrop: { lêers: 1, na: 0.32 },
+  paf: { lêers: 1, na: 0.75 }, uche: { lêers: 1, na: 1.05 }, woesj: { lêers: 2, na: 1.1 },
+};
+const bande = new Map(); // lêer -> die klank self, of ’n belofte daarvan
+const lêersVan = (naam) => Array.from({ length: OPNAMES[naam]?.lêers ?? 0 }, (_, i) => `${OPNAMES[naam].lêer ?? naam}${i + 1}`);
+function haal(lêer) {
+  if (!bande.has(lêer)) {
+    bande.set(lêer, (async () => {
+      const r = await fetch(`${wortel}klank/effekte/${lêer}.mp3`);
+      if (!r.ok) throw new Error(lêer);
+      const band = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await r.arrayBuffer());
+      bande.set(lêer, band);
+    })().catch(() => { bande.delete(lêer); })); // probeer weer met die volgende aanraking
+  }
+  return bande.get(lêer);
+}
+/** Haal opnames vooraf, sodat die eerste aanraking dadelik klank maak. */
+export const laai = (name) => Promise.all(name.flatMap(lêersVan).map(haal));
+const beurte = {};
+function opname(naam) {
+  const { lêers, na, heel, een } = OPNAMES[naam];
+  return ({ c, uit }, t, s, dele = 2) => {
+    beurte[naam] = ((beurte[naam] ?? -1) + 1) % lêers;
+    const buffer = bande.get(lêersVan(naam)[beurte[naam]]);
+    if (!(buffer instanceof AudioBuffer)) return 0;
+    const b = c.createBufferSource(), g = c.createGain();
+    b.buffer = buffer;
+    g.gain.value = s;
+    b.connect(g).connect(uit);
+    b.start(t);
+    if (een && dele === 1) {
+      g.gain.setValueAtTime(s, t + een - 0.05);
+      g.gain.linearRampToValueAtTime(0, t + een);
+      b.stop(t + een);
+    }
+    return heel ? buffer.duration : na;
+  };
+}
+for (const naam of Object.keys(OPNAMES)) KLANKE[naam] = opname(naam);
+
 // Hoe hard elke klank teenoor die ander is. Klink een te sag of te hard, verander net die getal hier.
 const STERKTE = {
-  me: 2.6, proes: 2, olifant: 1.3, wind: 1.9, sjoe: 1.8, plas: 1.6, boem: 0.6, boems: 0.8, kraak: 2.6, uche: 1.9, krap: 2,
-  fladder: 1.9, woesj: 1.7, krr: 2, sjuut: 1.4, blaai: 1.5, skrop: 1.3, zap: 1.3, noot: 0.7, wysie: 0.7, lap: 1.6,
+  me: 2.6, proes: 2, olifant: 1.3, boems: 0.8, fladder: 1.9, swiep: 1.7, sjuut: 1.4, zap: 1.3, noot: 0.7, wysie: 0.7, lap: 1.6,
 };
 
-// Net hierdie klanke mag speel. Die ander klink te veel soos ’n rekenaar en wag vir regte opnames; sit dan hul naam hier by.
-const GEREED = new Set(["noot", "wysie"]);
+// Net hierdie klanke mag speel: die opnames wat op die toetsblad gekies is, en Denise se klavier.
+// Die ander klink te veel soos ’n rekenaar en wag vir regte opnames; sit dan hul naam by OPNAMES.
+const GEREED = new Set([...Object.keys(OPNAMES), "noot", "wysie"]);
 export const gereed = (ry) => ry.every(([naam]) => GEREED.has(naam));
 
 // ---- Speel ----
@@ -315,7 +270,8 @@ export function stil(lyn) {
 /** Speel ’n ry klanke: [[naam, dele?, krag?], …]. Dieselfde lyn begin oor; verskillende lyne speel saam.
  *  wag: sekondes. rus: speel nie weer voor soveel sekondes verby is nie. */
 export function speel(ry, { lyn = "ding", krag = 1, wag = 0, rus = 0 } = {}) {
-  if (!gereed(ry)) return;
+  ry = ry.filter(([naam], i) => GEREED.has(naam) && !(OPNAMES[naam]?.heel && ry[i - 1]?.[0] === naam));
+  if (!ry.length) return;
   const nou = performance.now();
   if (rus && nou - (laas.get(lyn) ?? -1e9) < rus * 1000) return;
   if (!konteks()) return;
@@ -330,7 +286,9 @@ export function speel(ry, { lyn = "ding", krag = 1, wag = 0, rus = 0 } = {}) {
     let t = ac.currentTime + 0.02 + wag;
     for (const [naam, dele, sterk = 1] of ry) t += KLANKE[naam]?.({ c: ac, uit: g }, t, sterk * (STERKTE[naam] ?? 1), dele) ?? 0;
   };
-  if (loop()) begin(); else ac.resume().then(begin, () => {});
+  const wagte = ry.flatMap(([naam]) => lêersVan(naam)).map(haal).filter((b) => b instanceof Promise);
+  if (!loop()) wagte.push(ac.resume());
+  if (wagte.length) Promise.all(wagte).then(begin, () => {}); else begin();
 }
 /** Net as daar reeds klank mag wees en niemand voorlees nie: vir klank wat nie self deur ’n aanraking kom nie. */
 export const magVanself = () => klankAan() && loop() && !leesVoor() && !document.hidden;

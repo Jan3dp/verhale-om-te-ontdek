@@ -2,6 +2,7 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "racheltjie-de-beer",
+  "recordings": ["wind", "moe", "sjoe", "krap", "stamp", "skrop"],
   "sounds": {
     "klop": "pote"
   },

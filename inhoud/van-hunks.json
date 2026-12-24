@@ -2,6 +2,7 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "van-hunks",
+  "recordings": ["wind", "stamp", "paf", "uche"],
   "title": "Van Hunks",
   "subtitle": "’n Ou storie oor ’n berg se tafeldoek",
   "kind_label": "Ou storie",

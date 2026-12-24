@@ -1,5 +1,7 @@
-// ’n Eenvoudige opname-app: kies ’n storie, lees een toneel op ’n slag, en stuur die opnames.
+// ’n Eenvoudige opname-app: kies ’n storie, lees een kort stukkie op ’n slag, en stuur die opnames as een ZIP.
 import * as stoor from "./stoor.js";
+import { verdeel, vinger } from "./blokke.js";
+import { zip } from "./zip.js";
 
 const blad = document.getElementById("blad");
 const onder = document.getElementById("onder");
@@ -56,22 +58,41 @@ function wys(inhoud, voet = []) {
   onder.replaceChildren(...(voet.length ? [el("div", { class: "binne" }, ...voet.filter(Boolean))] : []));
 }
 
+/** Wat is opgeneem? Voeg by elke toneel van ’n storie sy stukkies, soos die teks nou is. */
+async function plan() {
+  const o = [...(await stoor.oorsig()).values()];
+  return new Map(stories.map((s) => {
+    const tonele = s.tonele.map((t) => {
+      const eie = o.filter((x) => x.sleutel === t.sleutel || x.sleutel.startsWith(`${t.sleutel}#`));
+      const blokke = verdeel(t.teks, eie.filter((x) => x.teks && !x.opsy)).map(({ teks, opname }) => ({
+        toneel: t, klaar: false, ...opname, leesteks: teks, sleutel: opname?.sleutel ?? `${t.sleutel}#${vinger(teks)}`,
+      }));
+      const gebruik = new Set(blokke.map((k) => k.sleutel));
+      // Iets is hier gelees wat nie meer by die teks pas nie: die woorde het verander.
+      const verander = eie.some((x) => x.klaar && !x.opsy && !gebruik.has(x.sleutel));
+      return { t, blokke, verander, klaar: blokke.every((k) => k.klaar) };
+    });
+    const alles = tonele.flatMap((x) => x.blokke);
+    return [s.id, { tonele, alles, gelees: alles.filter((k) => k.klaar) }];
+  }));
+}
+
 // ---------- skerm 1: stories ----------
 async function tuis(ek) {
-  const o = await stoor.oorsig();
+  const p = await plan();
   if (ek !== beurt) return;
   const lys = el("ul", { class: "lys stories" }, ...stories.map((s) => {
-    const n = s.tonele.filter((t) => o.get(t.sleutel)?.klaar).length;
-    const klaar = n === s.tonele.length;
+    const { alles, gelees } = p.get(s.id);
+    const klaar = gelees.length === alles.length;
     return el("li", {}, el("button", { type: "button", op: () => gaan(s.id) },
       el("img", { src: `../${s.kenteken}`, alt: "", width: 83, height: 83 }),
       el("span", {}, el("span", { class: "naam", teks: s.titel }),
-        el("span", { class: "stand", teks: klaar ? "Alles is opgeneem" : n ? `${n} van ${s.tonele.length} opgeneem` : "Nog nie begin nie" })),
+        el("span", { class: "stand", teks: klaar ? "Alles is opgeneem" : gelees.length ? `${gelees.length} van ${alles.length} opgeneem` : "Nog nie begin nie" })),
       merk(klaar)));
   }));
   wys([
     el("h1", { tabindex: "-1", teks: "Lees vir ons ’n storie" }),
-    el("p", { class: "inleiding", teks: "Kies ’n storie. Jy lees een stukkie op ’n slag, en jy kan enige tyd ophou en later aangaan." }),
+    el("p", { class: "inleiding", teks: "Kies ’n storie. Jy lees een kort stukkie op ’n slag, en jy kan enige tyd ophou en later aangaan." }),
     lys,
     el("ul", { class: "wenke" },
       el("li", { teks: "Sit in ’n stil kamer, met die TV en radio af." }),
@@ -86,95 +107,114 @@ function merk(klaar) {
 
 // ---------- skerm 2: een storie ----------
 async function storieskerm(s, ek) {
-  const o = await stoor.oorsig();
+  const { tonele, alles, gelees } = (await plan()).get(s.id);
   if (ek !== beurt) return;
-  const klaar = s.tonele.filter((t) => o.get(t.sleutel)?.klaar);
-  const volgende = s.tonele.findIndex((t) => !o.get(t.sleutel)?.klaar);
-  const lys = el("ol", { class: "lys" }, ...s.tonele.map((t, i) => {
-    const q = o.get(t.sleutel);
-    const stand = !q?.klaar ? "Nog nie opgeneem nie" : `${q.gestuur ? "Gestuur" : "Opgeneem"}, ${tyd(q.sekondes)}`;
-    return el("li", {}, el("button", { type: "button", op: () => gaan(`${s.id}/${i + 1}`) },
-      el("img", { src: t.prent, alt: "", loading: "lazy", width: 83, height: 83 }),
-      el("span", {}, el("span", { class: "naam", teks: `${i + 1}. ${t.titel}` }), el("span", { class: "stand", teks: stand })),
-      merk(q?.klaar)));
+  const eerste = (x) => `${s.id}/${x.t.nommer}/${Math.max(0, x.blokke.findIndex((k) => !k.klaar)) + 1}`;
+  const volgende = tonele.find((x) => !x.klaar);
+  const lys = el("ol", { class: "lys" }, ...tonele.map((x) => {
+    const n = x.blokke.filter((k) => k.klaar).length;
+    const stand = x.klaar ? (x.blokke.every((k) => k.gestuur) ? "Gestuur" : "Opgeneem")
+      : x.verander ? "Die woorde het verander" : n ? `${n} van ${x.blokke.length} opgeneem` : "Nog nie opgeneem nie";
+    return el("li", {}, el("button", { type: "button", op: () => gaan(eerste(x)) },
+      el("img", { src: x.t.prent, alt: "", loading: "lazy", width: 83, height: 83 }),
+      el("span", {}, el("span", { class: "naam", teks: `${x.t.nommer}. ${x.t.titel}` }), el("span", { class: "stand", teks: stand })),
+      merk(x.klaar)));
   }));
-  const vak = klaar.length ? el("section", { class: "stuur" }) : null;
+  const vak = gelees.length ? el("section", { class: "stuur" }) : null;
   wys([
     balk("Stories", () => gaan("")),
     el("h1", { tabindex: "-1", teks: s.titel }),
-    el("p", { class: "inleiding", teks: volgende < 0 ? "Alles is opgeneem. Baie dankie! Nou kan jy dit stuur." : `${klaar.length} van ${s.tonele.length} opgeneem.` }),
-    volgende < 0 ? vak : null,
+    el("p", { class: "inleiding", teks: volgende ? `${gelees.length} van ${alles.length} stukkies opgeneem.` : "Alles is opgeneem. Baie dankie! Nou kan jy dit stuur." }),
+    volgende ? null : vak,
     lys,
-    volgende < 0 ? null : vak,
-  ], volgende < 0 ? [] : [knop(klaar.length ? `Gaan aan met nommer ${volgende + 1}` : "Begin lees", () => gaan(`${s.id}/${volgende + 1}`), "vol")]);
-  if (vak) stuurvak(vak, s, klaar, o, ek);
+    volgende ? vak : null,
+  ], volgende ? [knop(gelees.length ? "Gaan aan met lees" : "Begin lees", () => gaan(eerste(volgende)), "vol")] : []);
+  if (vak) stuurvak(vak, s, gelees, alles, ek);
 }
 
-/** Die lêers moet klaar wees vóór sy druk, want die foon laat stuur net dadelik ná ’n druk toe. */
-async function stuurvak(vak, s, klaar, o, ek) {
-  const ongestuur = klaar.filter((t) => !o.get(t.sleutel).gestuur);
-  const stel = ongestuur.length ? ongestuur : klaar;
-  const teks = !ongestuur.length ? "Stuur weer alles" : ongestuur.length === s.tonele.length ? "Stuur die hele storie" : ongestuur.length === 1 ? "Stuur 1 opname" : `Stuur ${ongestuur.length} opnames`;
+/**
+ * Een ZIP met alles wat tot nou toe vir die storie gelees is, en ’n inhoud.json wat sê watter woorde in watter lêer is.
+ * Die ZIP moet klaar wees vóór sy druk, want die foon laat stuur net dadelik ná ’n druk toe.
+ */
+async function stuurvak(vak, s, gelees, alles, ek) {
   const wag = knop("Maak reg om te stuur …", null, "vol");
   wag.disabled = true;
   vak.replaceChildren(wag);
-  const lêers = [];
-  for (const t of stel) {
-    const { goed } = await stoor.kry(t.sleutel);
+  const lêers = [], inhoud = [], pogings = [];
+  for (const [n, k] of gelees.entries()) {
+    const { goed } = await stoor.kry(k.sleutel);
     if (!goed) continue;
-    const mp3 = goed.mp3 ?? await maakMp3(t, goed);
+    const mp3 = goed.mp3 ?? await maakMp3(k.sleutel, goed);
     if (ek !== beurt) return;
-    const soort = mp3 ? "audio/mpeg" : goed.tipe;
     const agter = mp3 ? "mp3" : /mp4/.test(goed.tipe) ? "m4a" : "weba";
-    lêers.push({ t, id: goed.id, lêer: new File([mp3 ?? goed.data], `${t.lêernaam}.${agter}`, { type: soort }) });
+    const naam = `${String(n + 1).padStart(2, "0")}_${k.toneel.id}.${agter}`;
+    lêers.push({ naam, data: new Uint8Array(mp3 ?? goed.data) });
+    // k.teks is wat sy gelees het, nie wat die storie dalk nou sê nie.
+    inhoud.push({ lêer: naam, storie: s.id, toneel: k.toneel.id, tyd: Number(goed.id.split("|")[1]), teks: k.teks });
+    pogings.push([k.sleutel, goed.id]);
   }
-  const files = lêers.map((x) => x.lêer);
-  const merkGestuur = () => Promise.all(lêers.map(({ t, id }) => stoor.verander(t.sleutel, (r) => {
-    if (r.goed?.id === id) r.goed.gestuur = Date.now();
-    return r;
-  })));
-  const stoorlys = () => el("div", { class: "lêers" },
-    el("p", { teks: "Druk op elkeen om dit op die foon te stoor. Stuur dit dan soos ’n gewone lêer, met WhatsApp of e-pos." }),
-    ...files.map((f) => el("a", { href: URL.createObjectURL(f), download: f.name, teks: f.name })));
-  if (!navigator.canShare?.({ files })) return vak.replaceChildren(stoorlys());
+  lêers.push({ naam: "inhoud.json", data: new TextEncoder().encode(JSON.stringify({ weergawe: 1, opnames: inhoud }, null, 1)) });
+  const lêer = new File([zip(lêers)], `stem_${s.id}.zip`, { type: "application/zip" });
+  const klaar = async () => {
+    await Promise.all(pogings.map(([sleutel, id]) => stoor.verander(sleutel, (r) => {
+      if (r.goed?.id === id) r.goed.gestuur = Date.now();
+      return r;
+    })));
+    if (ek === beurt) teken();
+  };
+  const teks = gelees.every((k) => k.gestuur) ? "Stuur weer" : gelees.length === alles.length ? "Stuur die storie" : "Stuur wat klaar is";
+
+  // Chrome en ander blaaiers op Android weier om ’n ZIP te deel; daar moet dit eers op die foon gestoor word.
+  const perStoor = () => {
+    const stappe = el("div", { class: "stappe", hidden: true },
+      el("ol", {},
+        el("li", { teks: "Maak WhatsApp oop, en die gesprek waarheen dit moet gaan." }),
+        el("li", { teks: "Druk op die skuifspeld (of die +) en kies “Dokument”." }),
+        el("li", { teks: `Kies ${lêer.name}. Dit is een van die nuutste lêers.` })),
+      knop("Ek het dit gestuur", async () => { await klaar(); berig("Dankie!"); }));
+    const a = el("a", { class: "knop vol", href: URL.createObjectURL(lêer), download: lêer.name, teks: "Stoor dit op die foon", op: () => { stappe.hidden = false; } });
+    vak.replaceChildren(el("p", { teks: "Eers stoor jy dit op die foon, en dan stuur jy dit met WhatsApp." }), a, stappe);
+  };
+  if (!/^Apple/.test(navigator.vendor) || !navigator.canShare?.({ files: [lêer] })) return perStoor();
   const b = knop(teks, async () => {
     b.disabled = true;
     try {
-      await navigator.share({ files });
-      await merkGestuur();
+      await navigator.share({ files: [lêer] });
+      await klaar();
       berig("Dankie! Kyk net gou in die ander app of dit regtig gestuur is.", 9000);
-      if (ek === beurt) teken();
     } catch (fout) {
-      if (fout.name !== "AbortError") {
-        berig("Dit wou nie stuur nie. Stoor dit eers op die foon.");
-        vak.append(stoorlys());
-        meer.remove();
-      }
+      if (fout.name !== "AbortError") { berig("Dit wou nie stuur nie. Stoor dit eers op die foon."); perStoor(); }
     }
     b.disabled = false;
   }, "vol");
-  const meer = el("button", { type: "button", class: "skakel", teks: "Werk dit nie? Stoor dit op die foon", op: () => { vak.append(stoorlys()); meer.remove(); } });
-  vak.replaceChildren(el("p", { teks: "Druk hier en kies WhatsApp. Die opnames bly ook op jou foon." }), b, meer);
+  vak.replaceChildren(el("p", { teks: "Druk hier en kies WhatsApp. Die opnames bly ook op jou foon." }), b,
+    el("button", { type: "button", class: "skakel", teks: "Werk dit nie? Stoor dit op die foon", op: perStoor }));
 }
 
-// ---------- skerm 3: een toneel ----------
-async function toneelskerm(s, i, ek, sê) {
-  const t = s.tonele[i];
-  const r = await stoor.kry(t.sleutel);
+// ---------- skerm 3: een stukkie ----------
+async function stukskerm(s, i, n, ek, sê) {
+  const { tonele } = (await plan()).get(s.id);
+  const x = tonele[i];
+  n = Math.min(n, x.blokke.length - 1);
+  const k = x.blokke[n];
+  const r = await stoor.kry(k.sleutel);
   if (ek !== beurt) return;
-  const laaste = i === s.tonele.length - 1;
-  const teken2 = (sê2) => { const nuwe = ++beurt; stop(); return toneelskerm(s, i, nuwe, sê2); };
-  const neem = () => begin(t, teken2);
+  const weer = (sê2) => { const nuwe = ++beurt; stop(); return stukskerm(s, i, n, nuwe, sê2); };
+  const neem = () => begin(k, weer);
   const kop = [
     balk("Terug", () => gaan(s.id),
-      el("span", { class: "waar", teks: `${i + 1} van ${s.tonele.length}` }),
+      el("span", { class: "waar", teks: `${i + 1} van ${tonele.length}` }),
       el("button", { type: "button", class: "letters", "aria-label": "Maak die letters groter of kleiner", op: letters, teks: "Aa" })),
-    el("h1", { tabindex: "-1", teks: t.titel }),
+    el("h1", { tabindex: "-1", teks: x.t.titel }),
+    x.blokke.length > 1 ? el("div", { class: "nommers", role: "group", "aria-label": "Stukkies" }, ...x.blokke.map((q, m) =>
+      el("button", { type: "button", class: q.klaar ? "klaar" : "", "aria-current": m === n ? "step" : null,
+        "aria-label": `Stukkie ${m + 1}${q.klaar ? ", klaar" : ""}`, op: () => gaan(`${s.id}/${i + 1}/${m + 1}`) }, q.klaar && m !== n ? ikoon("merk") : String(m + 1)))) : null,
   ];
+  const na = x.blokke[n + 1] ? `${s.id}/${i + 1}/${n + 2}` : tonele[i + 1] ? `${s.id}/${i + 2}/1` : s.id;
   let voet;
   if (r.nuut) {
     kop.push(el("p", { class: "vra", teks: r.goed ? "Jy het nou twee opnames van hierdie stukkie. Luister, en kies watter een ons hou." : "Hierdie opname is dalk afgesny. Luister eers of dit reg is." }));
-    const kies = (fn) => async () => { await stoor.verander(t.sleutel, fn); teken2(); };
+    const kies = (fn) => async () => { await stoor.verander(k.sleutel, ({ goed, nuut, ...res }) => ({ ...res, ...fn({ goed, nuut }) })); weer(); };
     voet = [
       el("div", { class: "ry" }, r.goed ? luister("Luister na oue", r.goed) : null, luister(r.goed ? "Luister na nuwe" : "Luister", r.nuut)),
       el("div", { class: "ry" },
@@ -182,15 +222,23 @@ async function toneelskerm(s, i, ek, sê) {
         knop(r.goed ? "Hou die nuwe" : "Hou dit", kies(({ nuut }) => ({ goed: nuut })), "vol")),
     ];
   } else if (r.goed) {
+    if (x.blokke.length === 1 && verdeel(x.t.teks, []).length > 1) {
+      kop.push(el("div", { class: "vra" }, el("p", { teks: "Hierdie hele deel is in een opname." }),
+        el("button", { type: "button", class: "skakel", teks: "Lees dit liewer in kort stukkies", op: async () => {
+          await stoor.verander(k.sleutel, (q) => ({ ...q, opsy: true }));
+          weer();
+        } })));
+    }
     voet = [
       el("div", { class: "ry" }, luister("Luister", r.goed), knop("Neem weer op", neem)),
-      knop(laaste ? "Klaar" : "Volgende stukkie", () => gaan(laaste ? s.id : `${s.id}/${i + 2}`), "vol"),
+      knop(na === s.id ? "Klaar" : "Volgende stukkie", () => gaan(na), "vol"),
     ];
   } else {
+    if (x.verander) kop.push(el("p", { class: "vra", teks: "Die woorde van hierdie stukkie het verander. Lees dit asseblief weer." }));
     voet = [knop("Neem op", neem, "neem", el("span", { class: "kol" }))];
   }
   if (sê) kop.push(el("p", { class: "vra", role: "status", teks: sê }));
-  wys([...kop, leesteks(t.teks)], voet);
+  wys([...kop, leesteks(k.leesteks)], voet);
 }
 function leesteks(teks) {
   return el("div", { class: "lees" }, ...teks.split("\n\n").map((a) =>
@@ -240,7 +288,7 @@ function hoekom(fout) {
 }
 
 let vra = false;
-async function begin(t, terug) {
+async function begin(k, terug) {
   if (opname || vra) return;
   vra = true;
   stop();
@@ -260,7 +308,7 @@ async function begin(t, terug) {
     const meet = ctx.createAnalyser();
     meet.fftSize = 1024;
     ctx.createMediaStreamSource(stroom).connect(meet);
-    neemOp(t, terug, { stroom, ctx, band, meet });
+    neemOp(k, terug, { stroom, ctx, band, meet });
   } catch (fout) {
     stroom?.getTracks().forEach((x) => x.stop());
     ctx?.close();
@@ -270,8 +318,8 @@ async function begin(t, terug) {
   }
 }
 
-function neemOp(t, terug, { stroom, ctx, band, meet }) {
-  const sessie = `${t.sleutel}|${Date.now()}`;
+function neemOp(k, terug, { stroom, ctx, band, meet }) {
+  const sessie = `${k.sleutel}|${Date.now()}`;
   const stukke = [];
   let n = 0, piek = 0, slot, raamnr, klaar;
   const van = performance.now();
@@ -304,7 +352,7 @@ function neemOp(t, terug, { stroom, ctx, band, meet }) {
     const nr = n++;
     skryf.push(e.data.arrayBuffer().then((b) => {
       stukke[nr] = b;
-      return stoor.stukIn(sessie, nr, { data: b, tipe: band.mimeType }).catch(() => {});
+      return stoor.stukIn(sessie, nr, { data: b, tipe: band.mimeType, teks: k.leesteks }).catch(() => {});
     }));
   };
   band.onerror = eie.stop;
@@ -324,10 +372,10 @@ function neemOp(t, terug, { stroom, ctx, band, meet }) {
         await stoor.stukkeUit(sessie);
       } else {
         const poging = { id: sessie, data: await new Blob(stukke).arrayBuffer(), tipe: band.mimeType || "audio/mp4", sekondes: duur };
-        await bêre(t.sleutel, poging);
+        await bêre(k.sleutel, k.leesteks, poging);
         await stoor.stukkeUit(sessie);
         if (piek < NIE_GEHOOR) sê = "Ek het amper niks gehoor nie. Luister eers of jou stem daar is.";
-        maakMp3(t, poging);
+        maakMp3(k.sleutel, poging);
       }
     } catch {
       sê = "Die foon kon nie die opname stoor nie. Daar is dalk nie genoeg plek op die foon nie.";
@@ -341,7 +389,7 @@ function neemOp(t, terug, { stroom, ctx, band, meet }) {
 }
 
 /** ’n Eerste opname word dadelik gehou. Is daar al een, wag die nuwe tot sy kies. */
-const bêre = (sleutel, poging) => stoor.verander(sleutel, (r) => (r.goed || poging.onklaar ? { ...r, nuut: poging } : { goed: poging }));
+const bêre = (sleutel, teks, poging) => stoor.verander(sleutel, (r) => ({ ...r, teks, ...(r.goed || poging.onklaar ? { nuut: poging } : { goed: poging }) }));
 
 document.addEventListener("visibilitychange", () => { if (document.hidden) { opname?.stop(); stop(); } });
 addEventListener("pagehide", () => opname?.stop());
@@ -349,7 +397,7 @@ addEventListener("pagehide", () => opname?.stop());
 // ---------- MP3 ----------
 let werker, wagters = new Map(), nommer = 0;
 const besig = new Map();
-function kodeer(golf, tempo, merkie) {
+function kodeer(golf, tempo) {
   if (!werker) {
     werker = new Worker("mp3.js");
     werker.onmessage = ({ data }) => { wagters.get(data.nr)?.(data.mp3 ?? null); wagters.delete(data.nr); };
@@ -358,11 +406,11 @@ function kodeer(golf, tempo, merkie) {
   return new Promise((ja) => {
     const nr = ++nommer;
     wagters.set(nr, ja);
-    werker.postMessage({ nr, golf, tempo, merk: merkie }, [golf.buffer]);
+    werker.postMessage({ nr, golf, tempo }, [golf.buffer]);
   });
 }
 /** Gee die MP3 terug, of null as die foon dit nie kan maak nie; dan stuur ons die oorspronklike opname. */
-function maakMp3(t, poging) {
+function maakMp3(sleutel, poging) {
   if (!besig.has(poging.id)) besig.set(poging.id, (async () => {
     try {
       const TEMPO = 44100;
@@ -370,9 +418,9 @@ function maakMp3(t, poging) {
       const b = await ctx.decodeAudioData(poging.data.slice(0));
       if (b.duration < poging.sekondes * 0.9 - 1) return null; // iets het weggeraak: hou liewer die oorspronklike
       const golf = b.getChannelData(0).slice();
-      const mp3 = await kodeer(golf, TEMPO, { titel: `${t.storie} ${t.nommer}: ${t.titel}`, sleutel: t.sleutel });
+      const mp3 = await kodeer(golf, TEMPO);
       if (mp3) {
-        await stoor.verander(t.sleutel, (r) => {
+        await stoor.verander(sleutel, (r) => {
           for (const p of [r.goed, r.nuut]) if (p?.id === poging.id) Object.assign(p, { mp3, sekondes: b.duration, data: undefined }); // een kopie is genoeg; spaar plek
           return r;
         });
@@ -393,11 +441,11 @@ async function teken() {
   if (opname) { opname.stil = true; opname.stop(); await opname.klaar; }
   if (ek !== beurt) return;
   stop();
-  const [id, nr] = location.hash.slice(1).split("/");
+  const [id, nr, stuk] = location.hash.slice(1).split("/");
   const s = stories.find((x) => x.id === id);
   const i = Number(nr) - 1;
   if (!s) await tuis(ek);
-  else if (s.tonele[i]) await toneelskerm(s, i, ek);
+  else if (s.tonele[i]) await stukskerm(s, i, Math.max(0, (Number(stuk) || 1) - 1), ek);
   else await storieskerm(s, ek);
   if (ek !== beurt) return;
   scrollTo(0, 0);
@@ -405,7 +453,7 @@ async function teken() {
 }
 
 async function laai() {
-  const haal = async (p) => { const r = await fetch(`../inhoud/${p}.json`); if (!r.ok) throw new Error(p); return r.json(); };
+  const haal = async (p) => { const r = await fetch(`../inhoud/${p}.json`, { cache: "no-cache" }); if (!r.ok) throw new Error(p); return r.json(); };
   const lys = (await haal("verhale")).stories;
   return Promise.all(lys.map(async (v) => {
     const d = await haal(v.id);
@@ -413,8 +461,8 @@ async function laai() {
     return {
       id: v.id, titel: v.title, kenteken: v.badge,
       tonele: d.scenes.map((t, i) => ({
-        sleutel: `${v.id}/${t.id}`, lêernaam: `${v.id}_${String(i + 1).padStart(2, "0")}_${t.id}`,
-        storie: v.title, nommer: i + 1, titel: t.title, teks: t.narration, prent: `../beelde/${v.id}/${prente.get(t.asset_id)}`,
+        id: t.id, sleutel: `${v.id}/${t.id}`, nommer: i + 1, titel: t.title, teks: t.narration,
+        prent: `../beelde/${v.id}/${prente.get(t.asset_id)}`,
       })),
     };
   }));
@@ -423,8 +471,16 @@ async function laai() {
 async function red() {
   for (const [sessie, stukke] of await stoor.verlore()) {
     const data = await new Blob(stukke.map((x) => x.data)).arrayBuffer();
-    await bêre(sessie.split("|")[0], { id: sessie, data, tipe: stukke[0].tipe, sekondes: stukke.length, onklaar: true });
+    await bêre(sessie.split("|")[0], stukke[0].teks, { id: sessie, data, tipe: stukke[0].tipe, sekondes: stukke.length, onklaar: true });
     await stoor.stukkeUit(sessie);
+  }
+}
+
+/** Die eerste weergawe het ’n hele toneel op ’n slag opgeneem, sonder die teks. Die stories se woorde was toe nog soos nou. */
+async function gradeerOp() {
+  const o = await stoor.oorsig();
+  for (const t of stories.flatMap((s) => s.tonele)) {
+    if (o.has(t.sleutel) && !o.get(t.sleutel).teks) await stoor.verander(t.sleutel, (r) => ({ ...r, teks: t.teks }));
   }
 }
 
@@ -433,6 +489,7 @@ try {
   await stoor.maakOop();
   await red();
   stories = await laai();
+  await gradeerOp();
   addEventListener("hashchange", teken);
   await teken();
 } catch {

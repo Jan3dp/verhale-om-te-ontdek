@@ -105,7 +105,7 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
       nuut[na] = e;
     }
     stukke = nuut;
-    klank.woesj(0.5);
+    klank.swiep(0.5);
     const t = setTimeout(() => besig?.(), beweeg() ? 170 : 0);
     besig = () => {
       clearTimeout(t);

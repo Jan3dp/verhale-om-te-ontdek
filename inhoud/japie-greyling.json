@@ -2,6 +2,7 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "japie-greyling",
+  "recordings": ["perde", "ritsel", "blaai", "kraak", "stamp", "skrop", "plas"],
   "sounds": {
     "doef": "perde"
   },

@@ -2,7 +2,7 @@
 import { el, laai, lees, stoor, wortel } from "./gedeel.js";
 import { effek } from "./effekte.js";
 import * as voorlees from "./voorlees.js";
-import { klank, speel } from "./klank.js";
+import { klank, klankAan, laai as laaiKlanke, speel } from "./klank.js";
 import { klankskakel, klankwoord, vanself } from "./klankwoord.js";
 import { beesspel, dekspel, kyksoek, reddingspel, swemtoneel, volgordespel, vraespel } from "./speletjies.js";
 import { leef } from "./lewend.js";
@@ -14,7 +14,7 @@ import { karossoek, oefenspel, wonder } from "./racheltjie.js";
 const SPELE = { kraal: beesspel, dek: dekspel, vrae: vraespel, hart: hartspel, oefening: oefenspel };
 addEventListener("beforeinstallprompt", (e) => e.preventDefault()); // geen “installeer”-balk in ’n verhaal nie; js/installeer.js doen dit
 // Tonele sonder eie effek-kode: wat ’n mens hoor as die kind die prent raak of vee.
-const RAAKKLANK = { wind: ["wind", 2.2], streel: ["proes", 1.2], lig: ["gloei", 1] };
+const RAAKKLANK = { wind: ["wind", 3.6], streel: ["proes", 1.2], lig: ["gloei", 1] };
 let id, main, beeldgids; // word deur bou() gestel
 const klem = (v, laag, hoog) => Math.min(hoog, Math.max(laag, v));
 
@@ -309,6 +309,9 @@ export async function bou(verhaalId, houer) {
     ].filter(Boolean));
     // Die luidspreker wys net waar daar iets is om te hoor.
     document.getElementById("klank")?.toggleAttribute("hidden", !main.querySelector(".hoorbaar") && !d.scenes.some((t) => t.room?.piano));
+    // Haal die opnames eers as die eerste prente klaar is.
+    const klanke = () => { if (klankAan()) laaiKlanke(d.recordings ?? []); };
+    if (document.readyState === "complete") klanke(); else addEventListener("load", klanke, { once: true });
   } catch (fout) {
     console.error(fout);
     main.append(el("p", { class: "nota", role: "alert", text: "Die verhaal wil nie nou oopmaak nie. Probeer asseblief weer." }));

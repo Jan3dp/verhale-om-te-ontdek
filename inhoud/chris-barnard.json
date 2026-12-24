@@ -2,6 +2,7 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "chris-barnard",
+  "recordings": ["hart", "moeg", "woesj", "skrop", "krr"],
   "title": "Chris Barnard",
   "subtitle": "Die nag toe ’n nuwe hart begin klop het",
   "kind_label": "Ware verhaal",
@@ -1537,7 +1538,8 @@
     "Journal of Thoracic and Cardiovascular Surgery: Barnard se lewe",
     "Time, Augustus 1969: Philip Blaiberg",
     "Guinness World Records, 2024: die langste lewe met ’n nuwe hart",
-    "Oorsigte van hartoorplantings wêreldwyd en in Amerika"
+    "Oorsigte van hartoorplantings wêreldwyd en in Amerika",
+    "PhysioNet/Computing in Cardiology Challenge 2016: die opnames van regte harte wat klop (ODC Attribution License)"
   ],
   "caregiver_info": [
     "Hierdie verhaal is waar. Die groot gebeure en Denise se pa se woorde kom uit bronne; sy woorde is vertaal. Chris se gesprek met Louis en die opdragte in die speletjie is ons s’n, en die operasie is vereenvoudig.",
