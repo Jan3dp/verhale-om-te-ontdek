@@ -242,6 +242,8 @@ function konteks() {
   if (!klankAan() || document.hidden) return null;
   try {
     if (!ac) {
+      // ’n iPhone met die stil-skakelaar aan maak Web Audio stom, maar nie ’n video nie. Vra dus dieselfde as ’n video.
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
       ac = new AudioContext();
       bus = ac.createDynamicsCompressor(); // keer dat baie klanke saam kraak
       bus.threshold.value = -10;

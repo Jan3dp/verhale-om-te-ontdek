@@ -77,3 +77,17 @@ export async function laai(pad) {
 
 /** Maak van "/verhale/x/" ’n relatiewe adres, sodat die werf ook in ’n subgids werk. */
 export const adres = (roete) => wortel + roete.replace(/^\//, "");
+
+export const STER = "M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.9z";
+export const REG = "M5 12.500l4.500 4.500L19 7.500";
+export function ikoon(klas, d) {
+  const NS = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", "0 0 24 24");
+  s.setAttribute("aria-hidden", "true");
+  s.setAttribute("class", klas);
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", d);
+  s.append(p);
+  return s;
+}

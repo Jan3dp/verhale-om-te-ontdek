@@ -1,23 +1,10 @@
-import { el, laai, adres, lees, wortel } from "./gedeel.js";
+import { el, ikoon, laai, adres, lees, REG, STER, wortel } from "./gedeel.js";
 import * as aflaai from "./aflaai.js";
 import { isApp, wysInstalleer } from "./installeer.js";
 
 const lys = document.getElementById("kentekens");
 wysInstalleer(document.getElementById("installeer"));
-const NS = "http://www.w3.org/2000/svg";
-function ikoon(klas, d) {
-  const s = document.createElementNS(NS, "svg");
-  s.setAttribute("viewBox", "0 0 24 24");
-  s.setAttribute("aria-hidden", "true");
-  s.setAttribute("class", klas);
-  const p = document.createElementNS(NS, "path");
-  p.setAttribute("d", d);
-  s.append(p);
-  return s;
-}
-const STER = "M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.9z";
 const PYL = "M12 4v11M7 10.500l5 5 5-5M5 20h14";
-const REG = "M5 12.500l4.500 4.500L19 7.500";
 
 /** Die aflaai-ry onder ’n kenteken. Dit staan apart van die ster, wat sê die verhaal is klaar gedoen. */
 async function aflaaiRy(s, li) {
@@ -28,12 +15,12 @@ async function aflaaiRy(s, li) {
   const wys = async () => {
     const t = await aflaai.toestand(s.id);
     if (t === "ja") {
-      ry.replaceChildren(el("p", { class: "afgelaai" }, ikoon("lyn", REG), "Afgelaai: werk sonder internet"));
+      ry.replaceChildren(el("p", { class: "afgelaai" }, ikoon("lyn", REG), "Werk sonder internet"));
       return;
     }
-    const grootte = aflaai.mb(aflaai.stel(plan).grepe);
-    const knop = el("button", { class: "laaiaf", type: "button", "aria-label": `Laai ${s.title} af, ${grootte}` },
-      ikoon("lyn", PYL), `${t === "oud" ? "Laai nuwe prente af" : "Laai af"} (${grootte})`);
+    const grootte = aflaai.mb(t === "oud" ? await aflaai.kort(s.id) : aflaai.stel(plan).grepe);
+    const knop = el("button", { class: "aflaaiknop", type: "button", "aria-label": `Laai ${s.title} af, ${grootte}` },
+      el("span", {}, ikoon("lyn", PYL), t === "oud" ? "Kry die nuwe goed" : "Laai af", el("small", { text: grootte })));
     knop.addEventListener("click", async () => {
       const balk = el("progress", { max: 1, value: 0, "aria-label": `Laai ${s.title} af` });
       ry.replaceChildren(balk);
@@ -54,6 +41,22 @@ async function aflaaiRy(s, li) {
   };
   await wys();
   return wys;
+}
+
+/** Kom die kind nou net van ’n klaar verhaal af, wys watter kenteken die ster gekry het. */
+function nuweSter(items) {
+  let id = null;
+  try {
+    id = sessionStorage.getItem("verhale-ontdek:nuwe-ster");
+    sessionStorage.removeItem("verhale-ontdek:nuwe-ster");
+  } catch { return; }
+  const kenteken = items.get(id)?.querySelector(".kenteken.ontdek");
+  if (!kenteken) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    kenteken.scrollIntoView({ block: "center", behavior: "instant" });
+    if (lees("beweging") === "af" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    kenteken.querySelector(".ster").animate([{ transform: "scale(0)" }, { transform: "scale(1.35)", offset: .6 }, { transform: "scale(.92)", offset: .8 }, { transform: "none" }], { duration: 900, delay: 350, easing: "ease-out", fill: "backwards" });
+  }));
 }
 
 let opruim = null;
@@ -104,6 +107,7 @@ try {
       ? `Jy het al ${stories.length} verhale klaar gedoen!`
       : `Jy het ${klaarTel} van die ${stories.length} verhale klaar gedoen.` }));
   }
+  nuweSter(items);
   if (aflaai.kan) {
     // Aflaai is ’n ekstra: as dit nie wil werk nie, werk die verhale steeds.
     try {
@@ -112,6 +116,8 @@ try {
       opruim = maakOpruim(stories, wysers);
       await opruim();
       await aflaai.houBy(isApp);
+      // Nuwe klanke en klein prentjies kom vanself by verhale wat reeds afgelaai is.
+      for (const id of await aflaai.vulAan()) await wysers.get(id)();
       if (isApp) await navigator.storage?.persist?.(); // vra die foon om aflaaie nie self uit te vee nie
     } catch (fout) {
       console.warn("Aflaai werk nie nou nie:", fout);

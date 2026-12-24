@@ -1,5 +1,5 @@
 // Bou ’n verhaal uit sy JSON-lêer. Dieselfde kode werk vir latere verhale.
-import { el, laai, lees, stoor, wortel } from "./gedeel.js";
+import { el, ikoon, laai, lees, REG, STER, stoor, wortel } from "./gedeel.js";
 import { effek } from "./effekte.js";
 import * as voorlees from "./voorlees.js";
 import { klank, klankAan, laai as laaiKlanke, speel } from "./klank.js";
@@ -214,28 +214,69 @@ function wagVirEinde(tonele, einde, klaar) {
   for (const t of oor) kyk.observe(t);
 }
 
+/** Die einde: ’n knoppie wat duidelik wys dat dit gewerk het, en ’n goue ster wat op die kenteken bly.
+ *  "completion_tone": "sag" in die JSON gee ’n stil gloed in plaas van sterretjies, vir stories waarin iemand sterf. */
 function maakEinde(d, tonele) {
-  const sleutel = `ontdek:${id}`;
+  const sleutel = `ontdek:${id}`, sag = d.completion_tone === "sag", naam = id;
+  const ster = ikoon("ster", STER);
+  const medalje = el("div", { class: "medalje" },
+    el("span", { class: "gloed" }), el("img", { src: beeldgids + d.badge_asset, alt: "", width: 440, height: 440, loading: "lazy" }), ster);
+  const woord = el("p", { class: "eindwoord" });
+  const sin = el("p", { class: "klein" });
+  const sê = el("div", { class: "eindsê", role: "status" }, woord, sin);
   const knop = el("button", { class: "groot", type: "button" });
-  const boodskap = el("p", { class: "klein", role: "status" });
+  const terug = el("a", { class: "groot lig", href: `${wortel}index.html` });
+  const einde = el("section", { class: "einde", "aria-label": "Einde van die verhaal" }, medalje, sê, knop, terug);
+  const beweeg = () => document.documentElement.dataset.beweging !== "af";
+  const onthou = () => {
+    try { sessionStorage.setItem("verhale-ontdek:nuwe-ster", naam); } catch { /* dan spring die ster net nie op die tuisblad nie */ }
+    return stoor(sleutel, "ja");
+  };
   const wys = (klaar) => {
-    knop.textContent = klaar ? d.completion_label : `Merk as ${d.completion_label.toLowerCase()}`;
+    einde.classList.toggle("vol", klaar);
     knop.classList.toggle("klaar", klaar);
-    knop.setAttribute("aria-pressed", String(klaar));
+    knop.replaceChildren(...(klaar ? [ikoon("lyn", REG), d.completion_label] : ["Ek is klaar!"]));
+    terug.classList.toggle("lig", !klaar);
+    terug.textContent = klaar ? "Gaan kyk na jou ster" : "Terug na verhale";
   };
-  wys(lees(sleutel) === "ja");
-  const merk = () => {
-    const gestoor = stoor(sleutel, "ja");
+  const vier = () => {
+    if (!beweeg()) return;
+    navigator.vibrate?.(sag ? 25 : [30, 60, 30]);
+    const gloed = medalje.firstChild;
+    for (const x of [gloed, ster]) x.getAnimations().forEach((q) => q.cancel());
+    if (sag) {
+      gloed.animate([{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "scale(1.12)", offset: .45 }, { opacity: .55, transform: "scale(1)" }], { duration: 3200, easing: "ease-in-out" });
+      ster.animate([{ opacity: 0, transform: "translateY(-26px)" }, { opacity: 1, transform: "none" }], { duration: 1500, easing: "ease-out" });
+      return;
+    }
+    gloed.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1.2)", offset: .4 }, { opacity: .55, transform: "scale(1)" }], { duration: 1500, easing: "ease-out" });
+    // Die ster vlieg van die knoppie af op die kenteken en land met ’n hop.
+    const r = ster.getBoundingClientRect(), k = knop.getBoundingClientRect();
+    const van = `translate(${k.x + k.width / 2 - r.x - r.width / 2}px, ${k.y + k.height / 2 - r.y - r.height / 2}px) scale(.4)`;
+    ster.animate([{ transform: van, easing: "cubic-bezier(.3, 0, .3, 1)" }, { transform: "scale(1.7) rotate(200deg)", offset: .55 }, { transform: "scale(.85) rotate(360deg)", offset: .75 }, { transform: "scale(1.15) rotate(360deg)", offset: .88 }, { transform: "rotate(360deg)" }], { duration: 1200 });
+    for (let i = 0; i < 16; i++) {
+      const s = ikoon("vonk", STER), h = (i / 16) * Math.PI * 2 + Math.random() * .3, ver = 95 + Math.random() * 60, x = Math.cos(h) * ver, y = Math.sin(h) * ver;
+      medalje.append(s);
+      s.animate([{ opacity: 0, transform: "translate(-50%, -50%) scale(.2)" }, { opacity: 1, transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(1)`, offset: .45 }, { opacity: 0, transform: `translate(calc(-50% + ${x * 1.15}px), calc(-50% + ${y * 1.15 + 70}px)) scale(.6) rotate(120deg)` }],
+        { duration: 1500 + Math.random() * 500, delay: 560, easing: "ease-out", fill: "backwards" }).finished.catch(() => {}).then(() => s.remove());
+    }
+  };
+  const vertel = (gestoor) => {
+    woord.textContent = sag ? "Dankie dat jy saam gelees het." : "Mooi so! Jy het die hele verhaal klaar gedoen.";
+    sin.textContent = gestoor ? "Hier is ’n ster. Dit bly by hierdie verhaal se kenteken." : "Hier is ’n ster. Hierdie blaaier kan dit net vir nou onthou.";
+  };
+  const eers = lees(sleutel) === "ja";
+  wys(eers);
+  if (eers) woord.textContent = "Jy het hierdie verhaal klaar gedoen.";
+  knop.addEventListener("click", () => {
+    const gestoor = onthou();
     wys(true);
-    boodskap.textContent = gestoor
-      ? "Mooi so! Jy kry ’n ster by hierdie verhaal se kenteken."
-      : "Mooi so! Hierdie blaaier kan die ster net vir nou onthou.";
-  };
-  knop.addEventListener("click", merk);
-  const einde = el("section", { class: "einde", "aria-label": "Einde van die verhaal" },
-    el("img", { src: beeldgids + d.badge_asset, alt: "", width: 440, height: 440, loading: "lazy" }),
-    knop, boodskap, el("a", { class: "groot lig", href: `${wortel}index.html`, text: "Terug na verhale" }));
-  if (lees(sleutel) !== "ja") wagVirEinde(tonele, knop, merk);
+    vertel(gestoor);
+    medalje.scrollIntoView({ block: "nearest", behavior: beweeg() ? "smooth" : "auto" });
+    vier();
+  });
+  // Wie alles gesien het maar nie druk nie, kry steeds die ster op die tuisblad. Die knoppie wag vir die kind.
+  if (!eers) wagVirEinde(tonele, knop, onthou);
   return einde;
 }
 

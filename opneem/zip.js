@@ -1,13 +1,6 @@
 // ’n Klein ZIP-skrywer. MP3 is reeds saamgepers, so alles word net so ingesit (metode 0).
-const TABEL = Uint32Array.from({ length: 256 }, (_, n) => {
-  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
-  return n >>> 0;
-});
-function crc(grepe) {
-  let c = ~0;
-  for (const g of grepe) c = TABEL[(c ^ g) & 255] ^ (c >>> 8);
-  return ~c >>> 0;
-}
+import { crc } from "./stem.js";
+
 function kop(teken, velde) {
   const uit = new DataView(new ArrayBuffer(4 + velde.reduce((s, [n]) => s + n, 0)));
   uit.setUint32(0, teken, true);

@@ -22,6 +22,7 @@
     ]
   },
   "completion_label": "Klaar gedoen",
+  "completion_tone": "sag",
   "caregiver_note": "Hierdie ou storie het ’n hartseer einde. Lees of luister gerus saam.",
   "narration_status": "teks gereed; geen klankopnames ingesluit nie",
   "sources_file": "redaksie/racheltjie/01_BRONNE.md",

@@ -25,6 +25,30 @@ async function haal(kas, pad) {
   await kas.put(vol(pad), r);
 }
 
+/** Lêers uit ’n vorige aflaai wat nog presies dieselfde is: pad -> antwoord. So kos ’n nuwe weergawe min data. */
+async function onveranderd(id, paaie) {
+  const { stories, merke } = await kryPlan();
+  const uit = new Map(), nou = kasnaam(id, stories[id].weergawe);
+  for (const n of await caches.keys()) {
+    if (!n.startsWith(kasnaam(id, "")) || n === nou) continue;
+    const kas = await caches.open(n);
+    for (const p of paaie) {
+      if (uit.has(p) || !merke?.[p]) continue;
+      const r = await kas.match(vol(p));
+      if (!r) continue;
+      const h = new Uint8Array(await crypto.subtle.digest("SHA-256", await r.clone().arrayBuffer()));
+      if ([...h.slice(0, 5)].map((x) => x.toString(16).padStart(2, "0")).join("") === merke[p][0]) uit.set(p, r);
+    }
+  }
+  return uit;
+}
+/** Hoeveel grepe nog moet kom om ’n ou aflaai by te bring. */
+export async function kort(id) {
+  const { stories, merke } = await kryPlan();
+  const { prente } = stel(stories[id]), het = await onveranderd(id, prente);
+  return prente.reduce((n, p) => n + (het.has(p) ? 0 : merke?.[p]?.[1] ?? 0), 0);
+}
+
 async function heel(naam) {
   if (!(await caches.has(naam))) return false;
   const kas = await caches.open(naam);
@@ -63,11 +87,12 @@ export async function laaiAf(id, vordering) {
   const alles = [...s.teks, ...stel(s).prente];
   const daar = new Set((await kas.keys()).map((q) => q.url));
   const kort = alles.filter((p) => !daar.has(vol(p)) || s.teks.includes(p));
+  const het = await onveranderd(id, kort.filter((p) => !s.teks.includes(p)));
   let gedoen = alles.length - kort.length;
   vordering(gedoen / alles.length);
   const werk = async () => {
     for (let p = kort.shift(); p; p = kort.shift()) {
-      await haal(kas, p);
+      if (het.has(p)) await kas.put(vol(p), het.get(p)); else await haal(kas, p);
       vordering(++gedoen / alles.length);
     }
   };
@@ -81,7 +106,7 @@ export async function veeUit(id) {
   for (const n of await caches.keys()) if (n.startsWith(kasnaam(id, ""))) await caches.delete(n);
 }
 
-/** Hou die blaaie en teks van afgelaaide verhale by. Prente word nooit vanself weer gelaai nie.
+/** Hou die blaaie en teks van afgelaaide verhale by. Prente en klanke: sien vulAan().
     `app`: oopgemaak vanaf die tuisskerm. Dan moet die tuisblad ook sonder afgelaaide verhale vanlyn oopmaak. */
 export async function houBy(app = false) {
   const { skil, stories } = await kryPlan();
@@ -96,4 +121,16 @@ export async function houBy(app = false) {
     }
   }
   await skryfSkil();
+}
+
+const VANSELF = 3e6; // meer as dit vra eers, want dit kan iemand se data kos
+/** Bring ou aflaaie vanself by as dit min data kos. Gee die verhale terug wat bygewerk is. */
+export async function vulAan() {
+  const klaar = [];
+  if (!navigator.onLine || navigator.connection?.saveData) return klaar;
+  for (const id of Object.keys((await kryPlan()).stories)) {
+    if ((await toestand(id)) !== "oud" || (await kort(id)) > VANSELF) continue;
+    try { await laaiAf(id, () => {}); klaar.push(id); } catch (fout) { console.warn("Kon nie bywerk nie:", id, fout); }
+  }
+  return klaar;
 }

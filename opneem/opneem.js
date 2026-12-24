@@ -1,6 +1,7 @@
-// ’n Eenvoudige opname-app: kies ’n storie, lees een kort stukkie op ’n slag, en stuur die opnames as een ZIP.
+// ’n Eenvoudige opname-app: kies ’n storie, lees een kort stukkie op ’n slag, en stuur die storie as een lêer.
 import * as stoor from "./stoor.js";
 import { verdeel, vinger } from "./blokke.js";
+import { stem } from "./stem.js";
 import { zip } from "./zip.js";
 
 const blad = document.getElementById("blad");
@@ -133,8 +134,8 @@ async function storieskerm(s, ek) {
 }
 
 /**
- * Een ZIP met alles wat tot nou toe vir die storie gelees is, en ’n inhoud.json wat sê watter woorde in watter lêer is.
- * Die ZIP moet klaar wees vóór sy druk, want die foon laat stuur net dadelik ná ’n druk toe.
+ * Een lêer met alles wat tot nou toe vir die storie gelees is, en watter woorde in watter stukkie is: op Android ’n MP3
+ * (sien stem.js), op iPhone ’n ZIP met ’n inhoud.json. Die lêer moet klaar wees vóór sy druk, want die foon laat stuur net dadelik ná ’n druk toe.
  */
 async function stuurvak(vak, s, gelees, alles, ek) {
   const wag = knop("Maak reg om te stuur …", null, "vol");
@@ -155,6 +156,10 @@ async function stuurvak(vak, s, gelees, alles, ek) {
   }
   lêers.push({ naam: "inhoud.json", data: new TextEncoder().encode(JSON.stringify({ weergawe: 1, opnames: inhoud }, null, 1)) });
   const lêer = new File([zip(lêers)], `stem_${s.id}.zip`, { type: "application/zip" });
+  // Chrome en ander blaaiers op Android weier om ’n ZIP te deel, maar ’n MP3 is reg. Wou die foon nie MP3’s maak nie, bly net die ZIP oor.
+  const apple = /^Apple/.test(navigator.vendor);
+  const heel = lêers.slice(0, -1).every((x) => x.naam.endsWith(".mp3"));
+  const deel = apple ? lêer : heel && new File([stem(`${s.titel}, voorgelees`, inhoud.map((o, n) => ({ ...o, data: lêers[n].data })))], `stem_${s.id}.mp3`, { type: "audio/mpeg" });
   const klaar = async () => {
     await Promise.all(pogings.map(([sleutel, id]) => stoor.verander(sleutel, (r) => {
       if (r.goed?.id === id) r.goed.gestuur = Date.now();
@@ -164,7 +169,7 @@ async function stuurvak(vak, s, gelees, alles, ek) {
   };
   const teks = gelees.every((k) => k.gestuur) ? "Stuur weer" : gelees.length === alles.length ? "Stuur die storie" : "Stuur wat klaar is";
 
-  // Chrome en ander blaaiers op Android weier om ’n ZIP te deel; daar moet dit eers op die foon gestoor word.
+  // As deel nie werk nie: stoor die ZIP en heg dit self aan.
   const perStoor = () => {
     const stappe = el("div", { class: "stappe", hidden: true },
       el("ol", {},
@@ -175,11 +180,11 @@ async function stuurvak(vak, s, gelees, alles, ek) {
     const a = el("a", { class: "knop vol", href: URL.createObjectURL(lêer), download: lêer.name, teks: "Stoor dit op die foon", op: () => { stappe.hidden = false; } });
     vak.replaceChildren(el("p", { teks: "Eers stoor jy dit op die foon, en dan stuur jy dit met WhatsApp." }), a, stappe);
   };
-  if (!/^Apple/.test(navigator.vendor) || !navigator.canShare?.({ files: [lêer] })) return perStoor();
+  if (!deel || !navigator.canShare?.({ files: [deel] })) return perStoor();
   const b = knop(teks, async () => {
     b.disabled = true;
     try {
-      await navigator.share({ files: [lêer] });
+      await navigator.share({ files: [deel] });
       await klaar();
       berig("Dankie! Kyk net gou in die ander app of dit regtig gestuur is.", 9000);
     } catch (fout) {
