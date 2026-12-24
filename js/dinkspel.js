@@ -1,16 +1,19 @@
 // Dinkspeletjies: ’n eie blok ná ’n toneel (`think` in die JSON). Alles is opsioneel, sonder tyd, punte of straf.
-// Woorde staan in die JSON. Die speletjie self word eers gebou as die kind naby kom, sodat sy prente nie vroeg laai nie.
+// Woorde staan in die JSON. In die storie staan net ’n kaart; die speletjie maak oor die hele skerm oop (js/volspel.js) en word eers dan gebou.
 import { el } from "./gedeel.js";
 import { brandpad } from "./brandpad.js";
+import { stil } from "./klank.js";
 import { kraalmuur } from "./kraalmuur.js";
 import { padoop } from "./padoop.js";
+import { volspel } from "./volspel.js";
 import * as voorlees from "./voorlees.js";
 import { wolkspel } from "./wolkspel.js";
 
 const SPELE = { brandpad: [brandpad, 640 / 830], wolke: [wolkspel, 900 / 1120], kraalmuur: [kraalmuur, 1], padoop: [padoop, 400 / 562] };
 const LUISTER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
 
-export function dinkspel(d, adres) {
+/** prent: die toneel se prent, vir die kaart in die storie. */
+export function dinkspel(d, adres, prent) {
   const [bou, v] = SPELE[d.kind] ?? [];
   if (!bou) return null;
   const id = `dink-${d.kind}`;
@@ -24,19 +27,24 @@ export function dinkspel(d, adres) {
   hoor.addEventListener("click", () => voorlees.begin({ teks: taal.textContent }, () => {}));
   voorlees.wagVirStem(() => { hoor.hidden = false; });
   const plek = el("div", { class: "dinkplek" });
-  const blok = el("section", { id, class: `toneel dinkspel ${id}`, "aria-labelledby": `${id}-kop` },
-    el("div", { class: "teks dinkkop" }, el("p", { class: "etiket", text: d.label }), el("h2", { id: `${id}-kop`, text: d.title })),
-    raam,
-    el("div", { class: "teks" }, el("div", { class: "opdrag" }, taal, hoor), plek, d.safety ? el("p", { class: "veiligheid", text: d.safety }) : null));
-  new IntersectionObserver((r, kyk) => {
-    if (!r.some((x) => x.isIntersecting)) return;
-    kyk.disconnect();
+  const bouNou = () => {
     try {
       bou({ W: d.words, raam, plek, adres, sê: (t) => { if (taal.textContent !== t) taal.textContent = t; } });
+      return true;
     } catch (fout) { // ’n ou aflaai met nuwe kode: laat die speletjie weg, die storie gaan aan
       console.warn(`${id} kan nie oopmaak nie:`, fout);
-      blok.remove();
+      setTimeout(() => blok.remove(), 200);
+      return false;
     }
-  }, { rootMargin: "100% 0px" }).observe(blok);
+  };
+  const blok = el("section", { id, class: `toneel dinkspel ${id}`, "aria-labelledby": `${id}-kop` }, volspel({
+    inhoud: [raam, el("div", { class: "teks" }, el("div", { class: "opdrag" }, taal, hoor), plek, d.safety ? el("p", { class: "veiligheid", text: d.safety }) : null)],
+    prent: el("img", { src: prent, alt: "", width: 1024, height: 1024, loading: "lazy", decoding: "async" }),
+    woorde: { title: d.title, text: d.text ?? "" },
+    etiket: d.label,
+    opskrif: `${id}-kop`,
+    eers: bouNou,
+    stop: () => { voorlees.stop(); stil(); },
+  }));
   return blok;
 }

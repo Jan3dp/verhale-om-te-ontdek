@@ -1,13 +1,14 @@
 // Bou ’n verhaal uit sy JSON-lêer. Dieselfde kode werk vir latere verhale.
-import { el, ikoon, laai, lees, REG, STER, stoor, wortel } from "./gedeel.js";
+import { el, ikoon, laai, lees, REG, STER, stoor, vulWenk, wortel } from "./gedeel.js";
 import { effek } from "./effekte.js";
 import * as voorlees from "./voorlees.js";
-import { klank, klankAan, laai as laaiKlanke, speel } from "./klank.js";
+import { klank, klankAan, laai as laaiKlanke, speel, stil } from "./klank.js";
 import { klankskakel, klankwoord, vanself } from "./klankwoord.js";
 import { beesspel, dekspel, kyksoek, reddingspel, swemtoneel, volgordespel, vraespel } from "./speletjies.js";
 import { leef } from "./lewend.js";
 import { hartspel } from "./hart.js";
 import { kamer } from "./kamer.js";
+import { volspel } from "./volspel.js";
 import { dinkspel } from "./dinkspel.js";
 import { karossoek, oefenspel, wonder } from "./racheltjie.js";
 
@@ -122,7 +123,16 @@ function maakToneel(toneel, bates, nommer, klanke) {
   const oorneem = toneel.arrive ? vanself(raam, toneel.arrive) : null;
 
   if (toneel.game) {
-    const spel = el("div", { class: "spel" }, raam, el("div", { class: "teks" }, ...(SPELE[toneel.game.kind] ?? reddingspel)(toneel, raam, gids)));
+    const dele = (SPELE[toneel.game.kind] ?? reddingspel)(toneel, raam, gids);
+    const spel = toneel.game.full
+      ? el("div", { class: "spel" }, volspel({
+        kop: dele[0].classList?.contains("stappe") ? dele.shift() : null,
+        inhoud: [raam, el("div", { class: "teks" }, ...dele)],
+        prent: el("img", { src: gids(toneel.game.full.card ?? toneel.asset_id), alt: toneel.alt, width: 1024, height: 1024, loading: "lazy", decoding: "async" }),
+        woorde: toneel.game.full,
+        stop: () => { voorlees.stop(); stil(); },
+      }))
+      : el("div", { class: "spel" }, raam, el("div", { class: "teks" }, ...dele));
     if (toneel.game.first) { // die speletjie kom voor die storieteks, anders verklap die teks die antwoorde
       const na = el("div", { class: "teks na" }, ...[...teks.children].slice(2));
       return el("section", { id: toneel.id, class: `toneel metspel eersspel ${toneel.id}`, "aria-labelledby": kopId }, teks, spel, na);
@@ -142,6 +152,7 @@ function maakToneel(toneel, bates, nommer, klanke) {
     teks.append(el("p", { class: "ontdekking", text: toneel.optional_text }), el("p", { class: "wenk stil", text: toneel.hint }));
   } else {
     const wenk = el("p", { class: "wenk", "aria-hidden": "true", text: toneel.hint });
+    if (!toneel.calm) vulWenk(wenk, toneel.hint); // ’n hartseer toneel nooi stil
     const raak = el("button", { class: "raak", type: "button", "aria-label": toneel.hint });
     raam.append(raak, el("div", { class: "wenkplek" }, wenk, antwoord));
     const swem = toneel.swim ? swemtoneel(toneel, raam, gids) : null;
@@ -336,7 +347,7 @@ export async function bou(verhaalId, houer) {
     const adres = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
     const tonele = d.scenes.map((t, i) => veiligToneel(t, bates, i, d.sounds));
     // ’n Dinkspeletjie staan as ’n eie blok reg ná sy toneel.
-    const blokke = tonele.flatMap((t, i) => [t, d.scenes[i].think ? dinkspel(d.scenes[i].think, adres) : null]);
+    const blokke = tonele.flatMap((t, i) => [t, d.scenes[i].think ? dinkspel(d.scenes[i].think, adres, adres(d.scenes[i].think.card ?? d.scenes[i].asset_id)) : null]);
     main.append(...[
       el("section", { class: "begin" },
         el("img", { src: beeldgids + d.badge_asset, alt: d.badge_alt, width: 440, height: 440 }),

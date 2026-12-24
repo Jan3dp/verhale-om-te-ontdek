@@ -1,5 +1,5 @@
 // Opsionele speletjies. Geen tyd, punte of straf nie, en die uitkoms is altyd dieselfde.
-import { el } from "./gedeel.js";
+import { el, vulWenk } from "./gedeel.js";
 import * as voorlees from "./voorlees.js";
 import { klank, speel } from "./klank.js";
 
@@ -7,7 +7,10 @@ const NS = "http://www.w3.org/2000/svg";
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
 // “Speel weer” luister eers ná ’n oomblik, sodat ’n kind wat vinnig tik nie die einde mis nie.
 const klaarTyd = new WeakMap();
-const merkKlaar = (knop) => klaarTyd.set(knop, performance.now());
+const merkKlaar = (knop) => {
+  klaarTyd.set(knop, performance.now());
+  knop.dispatchEvent(new Event("spelklaar", { bubbles: true })); // vir js/volspel.js
+};
 const magWeer = (knop) => performance.now() - (klaarTyd.get(knop) ?? -1e9) > 1500;
 const klem = (v, laag, hoog) => Math.min(hoog, Math.max(laag, v));
 
@@ -73,7 +76,7 @@ export function swemtoneel(toneel, raam, adres) {
 export function kyksoek(toneel, raam) {
   const f = toneel.find;
   const oor = new Set(f.items);
-  const pil = el("p", { class: "wenk soek", role: "status", text: toneel.hint });
+  const pil = vulWenk(el("p", { class: "wenk soek", role: "status" }), toneel.hint);
   const laag = raam.querySelector(".laag");
   for (const item of f.items) {
     // ’n Item kan op meer as een plek wees, soos twee paar skoene.
@@ -98,6 +101,7 @@ export function kyksoek(toneel, raam) {
       oor.delete(item);
       klank[item.sound ?? "vind"]();
       const [volgende] = oor;
+      pil.classList.remove("geel");
       pil.textContent = `${item.text} ${volgende ? f.next.replace("{}", volgende.label) : f.done}`;
     });
   }
@@ -530,29 +534,44 @@ export function dekspel(toneel, raam, adres) {
   return [taal, knop, tellers, el("p", { class: "veiligheid", text: g.safety })];
 }
 
-/** Wat sê Japie? Die kind kies ’n antwoord; daarna wys die prent wat hy regtig gesê het. Geen keuse is verkeerd nie. */
+/** Wat sê Japie? Die kaptein se vraag staan in sy borrel, met die keuses reg daaronder. Is dit nie wat Japie gesê het nie,
+ *  sê ons vriendelik hoekom en die kind probeer weer. Dan antwoord Japie self in sy borrel. */
 export function vraespel(toneel, raam) {
   const g = toneel.game;
-  const borrel = el("p", { class: "borrel", role: "status" });
-  raam.append(borrel);
+  const borrel = el("p", { class: "borrel" });
+  const hoorVraag = maakHoor();
   const taal = el("p", { class: "speltaal", role: "status" });
   const keuses = el("div", { class: "antwoorde", role: "group", "aria-label": toneel.hint });
   const knop = el("button", { class: "groot", type: "button" });
-  let nr = 0, tel = 0, doen = null;
+  const gesprek = el("div", { class: "gesprek" }, el("div", { class: "borrelry" }, borrel, hoorVraag), taal, keuses, knop);
+  let nr = 0, tel = 0, doen = null, gesê = "";
 
+  /** Vir kinders wat nog nie lees nie. Verskyn net as die toestel ’n Afrikaanse stem het. */
+  function maakHoor(teks) {
+    const b = el("button", { class: "hoor", type: "button", hidden: true, "aria-label": `${g.listen} ${teks ?? g.asks}` });
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
+    b.addEventListener("click", () => voorlees.begin({ teks: (teks ?? gesê).replace(/[“”]/g, "") }, () => {}));
+    voorlees.wagVirStem(() => { b.hidden = false; });
+    return b;
+  }
   const sê = (wie, teks) => {
-    borrel.className = `borrel ${wie === g.says ? "seun" : "kaptein"}`;
+    gesê = teks;
+    gesprek.classList.toggle("seun", wie === g.says);
     borrel.replaceChildren(el("span", { class: "wie", text: `${wie}: ` }), `“${teks}”`);
   };
   const wysKnop = (teks, werk) => { knop.textContent = teks; knop.hidden = false; doen = werk; };
+  const inSig = () => raam.scrollIntoView({ block: "nearest", behavior: document.documentElement.dataset.beweging === "aan" ? "smooth" : "auto" });
   function antwoord() {
     const laaste = nr === g.questions.length - 1;
+    keuses.replaceChildren();
     sê(g.says, g.questions[nr].answer);
-    if (laaste) { taal.textContent = g.done; merkKlaar(knop); }
+    taal.textContent = [g.right, laaste && g.done].filter(Boolean).join(" ");
+    if (laaste) merkKlaar(knop);
     knop.classList.toggle("lig", laaste);
     wysKnop(laaste ? g.again : g.next, () => {
       nr = laaste ? 0 : nr + 1;
       vra();
+      inSig();
       keuses.querySelector("button").focus({ preventScroll: true });
     });
   }
@@ -560,45 +579,44 @@ export function vraespel(toneel, raam) {
     tel += 1;
     if (tel > g.numbers.length) return antwoord();
     klank.klik();
-    borrel.className = "borrel seun tel";
-    borrel.textContent = `${g.numbers[tel - 1]} …`;
+    gesprek.classList.add("seun");
+    gesê = g.numbers[tel - 1];
+    borrel.textContent = `${gesê} …`;
     if (tel === g.numbers.length) knop.textContent = g.tell;
   }
   function vra() {
     const v = g.questions[nr];
+    const kanMis = v.choices.some((k) => k.right); // ’n ou aflaai se teks het dit nie; dan is elke keuse reg
     tel = 0;
     knop.hidden = true;
     knop.classList.remove("lig");
     sê(g.asks, v.ask);
-    taal.textContent = toneel.hint;
+    taal.replaceChildren(...(v.think ? [`${v.think} `] : []), el("b", { text: toneel.hint }));
     keuses.replaceChildren(...v.choices.map((k) => {
-      const b = el("button", { class: "antwoord", type: "button", "aria-pressed": "false", text: k.label });
+      const b = el("button", { class: "antwoord", type: "button", text: k.label });
       b.addEventListener("click", () => {
         voorlees.stop();
         klank.klik();
-        for (const a of keuses.querySelectorAll(".antwoord")) {
-          a.disabled = true;
-          a.setAttribute("aria-pressed", String(a === b));
+        if (kanMis && !k.right) {
+          taal.textContent = k.reply;
+          b.disabled = true;
+          keuses.querySelector("button.antwoord:enabled").focus({ preventScroll: true });
+          return;
         }
-        taal.textContent = k.reply;
-        // Net die gekose antwoord bly, sodat die prent en die knop saam op ’n foon pas.
-        for (const ry of keuses.children) ry.hidden = !ry.contains(b);
-        raam.scrollIntoView({ block: "nearest", behavior: document.documentElement.dataset.beweging === "aan" ? "smooth" : "auto" });
-        if (v.count) wysKnop(g.count, telSaam);
-        else antwoord();
+        if (v.count) {
+          keuses.replaceChildren();
+          taal.textContent = v.wait ?? k.reply;
+          wysKnop(g.count, telSaam);
+        } else antwoord();
+        inSig();
         knop.focus({ preventScroll: true });
       });
-      // Vir kinders wat nog nie lees nie. Verskyn net as die toestel ’n Afrikaanse stem het.
-      const hoor = el("button", { class: "hoor", type: "button", hidden: true, "aria-label": `${g.listen} ${k.label}` });
-      hoor.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
-      hoor.addEventListener("click", () => voorlees.begin({ teks: k.label.replace(/[“”]/g, "") }, () => {}));
-      voorlees.wagVirStem(() => { hoor.hidden = false; });
-      return el("div", { class: "antwoordry" }, b, hoor);
+      return el("div", { class: "antwoordry" }, b, maakHoor(k.label));
     }));
   }
   knop.addEventListener("click", () => { if (magWeer(knop)) doen?.(); });
   vra();
-  return [taal, keuses, knop, el("p", { class: "veiligheid", text: g.safety })];
+  return [gesprek, el("p", { class: "veiligheid", text: g.safety })];
 }
 
 function skommel(n) {

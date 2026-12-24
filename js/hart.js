@@ -406,6 +406,7 @@ export function hartspel(toneel, raam, adres) {
           begin(laaste ? 0 : i + 1);
           raam.scrollIntoView({ block: "nearest", behavior: beweeg() ? "smooth" : "auto" });
         }, laaste ? "lig" : "");
+        if (klaar.size === g.steps.length) raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
         if (hetFokus) knop.focus({ preventScroll: true });
       },
     });

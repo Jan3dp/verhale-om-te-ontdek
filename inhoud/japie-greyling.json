@@ -652,6 +652,7 @@
       ],
       "think": {
         "kind": "padoop",
+        "text": "Skuif alles uit die pad vir Pa se perd.",
         "label": "Dinkspeletjie",
         "title": "Maak die pad oop!",
         "safety": null,
@@ -807,8 +808,8 @@
       "screen_text": "Die kaptein vra waar die Boere is. Japie wil nie sê nie.",
       "narration": "“Wie is jy?” vra die kaptein.\n\n“Ek is my pa se seun,” sê Japie. “Die pa wat julle nie kon vang nie.”\n\n“Waarheen is hy?”\n\n“Terug na sy kommando toe.”\n\n“En waar is die kommando?”\n\nJapie kyk na die grond. Hy bly lank stil. Tel saam: een, twee, drie, vier, vyf, ses, sewe, agt, nege, tien.\n\n“Ek dink nie ek kan dit vir jou sê nie,” sê hy.",
       "asset_id": "vrae",
-      "interaction": "Wat sê Japie? Die kind kies by elke vraag ’n antwoord. Daarna wys die prent wat Japie volgens kaptein Seely gesê het. Geen antwoord is verkeerd nie; geen tyd of punte nie. By vraag drie tel die kind saam tot tien.",
-      "hint": "Wat sê Japie? Kies ’n antwoord.",
+      "interaction": "Wat sê Japie? Die kind kies by elke vraag ’n antwoord. ’n Wenk by elke vraag help die kind dink. Is dit nie wat Japie gesê het nie, sê die speletjie vriendelik hoekom, en die kind probeer weer. Dan wys Japie se borrel wat hy volgens kaptein Seely gesê het. Geen tyd of punte nie. By vraag drie tel die kind saam tot tien.",
+      "hint": "Wat sê Japie?",
       "optional_text": "",
       "fact_ids": [
         "J6"
@@ -817,7 +818,7 @@
       "audio_file": null,
       "effect": null,
       "view": {
-        "ratio": 1,
+        "ratio": 2,
         "x": 0.5,
         "y": 0.5,
         "zoom": 1
@@ -846,60 +847,65 @@
         "asks": "Die kaptein vra",
         "says": "Japie sê",
         "listen": "Luister na",
-        "safety": "Die keuses is ons eie woorde. Japie se antwoorde in die prent kom uit die kaptein se boek.",
+        "right": "Ja! Japie het so gesê.",
+        "safety": "Die ander keuses is ons eie woorde. Wat Japie in sy borrel sê, kom uit die kaptein se boek.",
         "questions": [
           {
             "ask": "Wie is jy?",
+            "think": "Japie is baie trots op sy pa.",
             "answer": "Ek is my pa se seun. Die pa wat julle nie kon vang nie.",
             "choices": [
               {
-                "label": "“Ek is Japie.”",
-                "reply": "Dit is waar. Maar Japie sê dit anders."
+                "label": "“Ek is ’n soldaat.”",
+                "reply": "Nee, Japie is nog ’n seun. Probeer weer!"
               },
               {
                 "label": "“Ek is my pa se seun.”",
-                "reply": "Ja! Japie is trots op sy pa."
+                "right": true
               },
               {
-                "label": "Bly stil",
-                "reply": "Dit kan ook. Maar Japie praat hard en duidelik."
+                "label": "“Ek is die kaptein.”",
+                "reply": "Nee, die kaptein staan voor hom! Probeer weer."
               }
             ]
           },
           {
             "ask": "Waarheen is hy?",
+            "think": "Pa is weg oorlog toe.",
             "answer": "Terug na sy kommando toe.",
             "choices": [
               {
-                "label": "“Weg!”",
-                "reply": "Dit is waar. Japie sê ’n bietjie meer."
+                "label": "“Terug na sy kommando toe.”",
+                "right": true
               },
               {
-                "label": "“Na sy kommando toe.”",
-                "reply": "Ja, net so. Maar hy sê nie waar dit is nie."
+                "label": "“Hy slaap in die huis.”",
+                "reply": "Nee, Pa is nie by die huis nie. Probeer weer!"
               },
               {
-                "label": "“Ek weet nie.”",
-                "reply": "Dit sou makliker wees. Maar Japie jok nie."
+                "label": "“Hy is winkel toe.”",
+                "reply": "Nee, Pa is weg oorlog toe. Probeer weer!"
               }
             ]
           },
           {
             "ask": "En waar is die kommando?",
+            "think": "As Japie dit sê, kry die soldate vir Pa.",
             "answer": "Ek dink nie ek kan dit vir jou sê nie.",
             "count": true,
+            "wait": "Ja! Maar eers bly Japie lank stil. Tel saam tot tien.",
             "choices": [
               {
                 "label": "“Daar, agter die bult.”",
-                "reply": "O nee, dan kry die soldate vir Pa! Dink saam met Japie. Tel tot tien."
+                "reply": "O nee, dan kry hulle vir Pa! Probeer weer."
               },
               {
-                "label": "“Ek weet nie.”",
-                "reply": "Dit sou makliker wees. Maar Japie sê reguit wat hy dink. Tel tot tien."
+                "label": "“Kom, ek wys julle.”",
+                "reply": "O nee, dan kry hulle vir Pa! Probeer weer."
               },
               {
-                "label": "“Ek kan nie sê nie.”",
-                "reply": "Ja. Japie kyk na die grond en dink lank. Tel tot tien."
+                "label": "“Ek kan dit nie vir jou sê nie.”",
+                "right": true
               }
             ]
           }

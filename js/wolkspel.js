@@ -201,6 +201,7 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
     lug.classList.add("klaar");
     lug.append(el("img", { class: "honderd", src: prent(DOEL), alt: W.hundred }));
     sê(W.done);
+    raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
     later(() => { pof(W.cough, "duiwel"); speel([["uche"]], { lyn: "storie" }); }, 1600);
     const i = ORDE.indexOf(vlak) + 1;
     groot.textContent = ORDE[i] ? vul(W.harder, NAAM[ORDE[i]]) : W.again;

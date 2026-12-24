@@ -117,7 +117,18 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .wenkplek { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; display: grid; justify-items: start; pointer-events: none; }
 .wenkplek > * { background: rgb(251 253 253 / .94); border-radius: 1.4rem; padding: .45rem 1rem; box-shadow: 0 2px 8px rgb(18 48 71 / .25); }
 .wenk { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; color: var(--koper); }
-.wenk:not(.stil)::before { content: ""; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 3px solid currentColor; }
+.wenk:not(.stil, .geel, .soek)::before { content: ""; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 3px solid currentColor; }
+/* Die geel knoppie: hier kan jy iets doen (vulWenk in js/gedeel.js) */
+.wenkplek > .geel { justify-self: center; padding: .35rem 1.3rem .35rem .7rem; border: 3px solid #fff; border-radius: 2rem; background: #ffd766; box-shadow: 0 4px 0 #c98f1d, 0 8px 16px rgb(18 48 71 / .45); }
+.geel { gap: .6rem; color: var(--vloot); line-height: 1.25; }
+.geel .doen { display: block; font-size: 1.12rem; }
+.geel .dan { display: block; font-weight: 600; }
+.handjie { flex: none; width: 2.5rem; height: 2.5rem; fill: #fff; stroke: var(--vloot); stroke-width: 1.5; stroke-linejoin: round; }
+[data-beweging="aan"] .geel .handjie { animation: tik 1.8s ease-in-out infinite; }
+[data-beweging="aan"] .geel .handjie.vee { animation-name: veeg; }
+@keyframes tik { 0%, 45%, 100% { transform: none; } 20% { transform: translateY(-5px) scale(.88); } 30% { transform: translateY(-5px) scale(1.05); } }
+@keyframes veeg { 0%, 100% { transform: translateX(-5px) rotate(-8deg); } 50% { transform: translateX(6px) rotate(8deg); } }
+.wenk.soek.geel { background: #ffd766; }
 .ontdek .wenk { display: none; }
 .wenk.soek { display: flex; min-height: 4.6rem; padding: .7rem 1.2rem; background: var(--sand); }
 .ontdekking:empty { display: none; }
@@ -195,7 +206,6 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 @keyframes rimpel { from { transform: scale(.2); opacity: .9; } to { transform: scale(1.2); opacity: 0; } }
 
 [data-beweging="aan"] .wakker .warmlig { animation: skuif 5s ease-in-out both; }
-[data-beweging="aan"] .storm .wenk::before { animation: klop 2.4s ease-in-out 5; }
 @keyframes verskyn { from { opacity: 0; } }
 @keyframes skuif { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes vul { from { background: transparent; transform: scale(.6); } }
@@ -268,20 +278,32 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .borrel { position: absolute; top: .7rem; left: .7rem; right: .7rem; width: fit-content; max-width: calc(100% - 1.4rem); padding: .5rem 1rem; border-radius: 1.3rem; background: rgb(251 253 253 / .96); box-shadow: 0 2px 8px rgb(18 48 71 / .25); font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 .borrel::after { content: ""; position: absolute; top: calc(100% - 1px); left: var(--punt, 1.6rem); border: .55rem solid transparent; border-top: .8rem solid rgb(251 253 253 / .96); border-bottom: 0; }
 .vrae .raam { scroll-margin-top: 3.9rem; }
-.antwoordry[hidden] { display: none; }
 .borrel.kaptein { margin-left: auto; --punt: calc(100% - 7rem); }
-.borrel.seun { --punt: 5rem; color: var(--koper); }
 .borrel .wie { display: block; font-size: .95rem; font-weight: 600; color: var(--vloot); }
-.borrel.tel { min-width: 8rem; font-size: 1.5rem; }
 @media (max-width: 400px) { .borrel { font-size: 1rem; padding: .4rem .8rem; } .borrel .wie { display: inline; } }
 .antwoorde { display: grid; gap: .6rem; width: 100%; }
 .antwoordry { display: flex; gap: .5rem; }
 .antwoord { flex: 1; min-height: 56px; padding: .4rem 1.1rem; border: 3px solid var(--seelig); border-radius: 1.2rem; background: var(--wit); font-weight: 700; text-align: left; }
-.antwoord:disabled { cursor: default; color: var(--vloot); }
-.antwoord:disabled[aria-pressed="false"] { opacity: .6; }
-.antwoord[aria-pressed="true"] { border-color: var(--see); background: var(--seelig); }
+.antwoord:disabled { cursor: default; opacity: .45; }
 .hoor { flex: none; width: 56px; padding: 0; border: 2px solid var(--see); border-radius: 1.2rem; background: var(--wit); display: grid; place-items: center; }
 .hoor svg { width: 1.7rem; fill: none; stroke: var(--see); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Die gesprek: die borrel hang oor die prent se onderkant, met sy punt op na die een wat praat */
+.vrae .spel > .teks { padding-top: 0; }
+.gesprek { container-type: inline-size; display: grid; gap: .45rem; width: 100%; margin-top: -1.3rem; position: relative; }
+.gesprek .groot { justify-self: start; }
+.borrelry { display: flex; flex-direction: row-reverse; align-items: flex-end; gap: .5rem; }
+.borrelry .hoor { height: 48px; }
+.gesprek.seun .borrelry { flex-direction: row; }
+.gesprek .borrel { position: relative; inset: auto; min-width: 58cqw; max-width: none; margin: 0; background: var(--wit); border: 3px solid var(--vloot); font-size: 1.3rem; }
+.gesprek .borrel::after { top: auto; bottom: 100%; left: auto; right: 24cqw; border: .7rem solid transparent; border-bottom: 1rem solid var(--vloot); border-top: 0; }
+.gesprek.seun .borrel { border-color: var(--koper); color: var(--koper); }
+.gesprek.seun .borrel::after { right: auto; left: 22cqw; border-bottom-color: var(--koper); }
+.gesprek .borrel .wie { display: block; }
+.gesprek .speltaal { display: block; min-height: 2.9rem; line-height: 1.35; }
+.gesprek .speltaal b { color: var(--see); }
+.gesprek .antwoorde { gap: .45rem; }
+.gesprek .antwoord { min-height: 52px; line-height: 1.25; }
+@media (max-width: 380px) { .gesprek .borrel { font-size: 1.15rem; padding: .3rem .8rem; } .gesprek .hoor { width: 48px; } .gesprek .antwoord { min-height: 48px; padding: .2rem .8rem; line-height: 1.2; } }
 .effek.pakkie { overflow: hidden; }
 .pakkie .helfte { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; box-shadow: 0 0 1rem rgb(40 22 5 / .5); }
 .pakkie .links { left: 0; }
@@ -546,9 +568,6 @@ img.doek.regs { left: auto; right: 0; transform: scaleX(-1); }
 .installeerhulp li + li, .installeerhulp p + p { margin-top: .4rem; }
 
 /* Dinkspeletjies: ’n eie blok ná ’n toneel (js/dinkspel.js) */
-.dinkspel .dinkkop { padding: 0 1.2rem .9rem; }
-.dinkspel .etiket { margin: 0; }
-.dinkspel .raam { scroll-margin-top: 3.9rem; }
 .dinkspel .raam.hoog { width: min(100%, max(17rem, calc((100svh - 9rem) * var(--v)))); }
 .dinkplek { display: grid; gap: .7rem; width: 100%; justify-items: start; }
 .dinkplek:empty { display: none; }
@@ -710,12 +729,7 @@ img.doek.regs { left: auto; right: 0; transform: scaleX(-1); }
 .dink-padoop .volgende { gap: .7rem; background: var(--see); border-color: var(--see); }
 .dink-padoop .volgende svg { width: 2rem; order: 2; }
 
-@media (min-width: 1000px) {
-  .dinkspel { grid-template-rows: auto 1fr; }
-  .dinkspel > .raam { grid-row: 1 / span 2; grid-column: 1; }
-  .dinkspel > .teks { grid-column: 2; align-self: start; }
-  .dinkspel > .dinkkop { align-self: end; padding-bottom: 0; }
-}
+@media (min-width: 1000px) { .dinkspel { display: block; max-width: 37rem; } }
 
 /* Tuisblad op die foon: twee kentekens langs mekaar. In em, sodat groot letters weer een in ’n ry gee. */
 @media (min-width: 18em) and (max-width: 39.99em) {
@@ -744,3 +758,38 @@ img.doek.regs { left: auto; right: 0; transform: scaleX(-1); }
   .aflaaiknop small { font-size: .74rem; }
   .afgelaai { gap: .15rem; font-size: .75rem; }
 }
+
+/* ’n Speletjie oor die hele skerm: die kaart in die storie, en die laag self (js/volspel.js) */
+.spelkaart { position: relative; display: grid; overflow: hidden; background: var(--vloot); color: #fff; }
+.spelkaart > * { grid-area: 1 / 1; }
+.spelkaart > img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.kaartsê { align-self: end; display: grid; justify-items: center; gap: .4rem; padding: 5rem 1.2rem 1.6rem; text-align: center; background: linear-gradient(transparent, rgb(12 34 51 / .82) 38%, rgb(12 34 51 / .94)); font-size: 1.1rem; }
+.kaartkop { font: 700 1.6rem/1.2 Georgia, "Noto Serif", "Times New Roman", serif; }
+.beginspel { gap: .5rem; margin-top: .5rem; min-width: 12rem; min-height: 68px; border-color: #fff; background: #ffd766; color: var(--vloot); font-size: 1.4rem; box-shadow: 0 6px 18px rgb(0 0 0 / .4); }
+.beginspel svg { display: block; width: 1.8rem; fill: currentColor; }
+html.speloop { overflow: hidden; }
+.volspel { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--mis); color: var(--vloot); text-align: start; }
+.volspel[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.volspel > header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: max(.4rem, env(safe-area-inset-top)) .7rem .4rem; }
+.maaktoe { flex: none; display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: var(--vloot); }
+.maaktoe svg { width: 2.1rem; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.volplek { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.volplek .raam, .volplek .raam.hoog { flex: none; width: min(100%, max(13rem, calc((100dvh - 18rem) * var(--v, 1)))); margin-inline: auto; border-radius: 1.2rem; }
+.volplek .teks { width: 100%; max-width: 34rem; padding-top: .5rem; gap: .5rem; }
+.volplek .opdrag .speltaal { min-height: 0; }
+.volplek .stapplek .pypry { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .4rem; width: 100%; }
+.volplek .stapplek .pypry .luister { padding: 0 .3rem; font-size: .95rem; }
+@media (max-height: 700px) { .volplek .raam.hoog + .teks .wie { display: none; } }
+@media (orientation: landscape) and (max-height: 640px), (min-width: 900px) {
+  .volplek { display: grid; grid-template-columns: auto minmax(16rem, 26rem); align-items: center; justify-content: center; column-gap: 1.5rem; padding-inline: 1rem; }
+  .volplek .raam, .volplek .raam.hoog { width: min(52vw, max(13rem, calc((100dvh - 6.5rem) * var(--v, 1)))); }
+}
+.volspel > .terugstorie { justify-self: center; margin: .4rem 0 max(.6rem, env(safe-area-inset-bottom)); background: var(--see); border-color: var(--see); }
+.spelkaart.klaar .beginspel { background: #fff; }
+.spelkaart .etiket { border-color: #ffd766; color: #ffd766; margin: 0; }
+.volplek .raam { scroll-margin: 0; }
+.dinkspel .spelkaart > img { aspect-ratio: 1.12; }
+@media (min-width: 640px) { .spelkaart { border-radius: 1.6rem; } }
+.volspel > header .kaartkop { font-size: clamp(1.15rem, 5.4vw, 1.6rem); }
+.volplek .knopry { flex-wrap: nowrap; }
+.volplek .knopry .luister { padding: 0 .9rem; }

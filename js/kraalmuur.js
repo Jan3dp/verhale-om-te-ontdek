@@ -345,6 +345,7 @@ export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
     }
     speel([["helder"], ["moe"]], { lyn: "muur", wag: .25 });
     k.klaar(stap.done);
+    k.raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
     k.knop(stap.again, () => begin(vlak));
   }
   function begin(v, dieselfde) {

@@ -1308,6 +1308,7 @@
       },
       "alt": "Die werf met die klipkraal. Die hek staan oop.",
       "game": {
+        "full": {"title": "Bring die beeste huis toe", "text": "Tel saam soos hulle by die kraal instap."},
         "kind": "kraal",
         "cows": [
           "koei-bont",
@@ -1342,6 +1343,7 @@
       },
       "think": {
         "kind": "kraalmuur",
+        "text": "Daar is ’n gat in die muur. Pak dit toe voor die storm kom.",
         "label": "Dinkspeletjie",
         "title": "Pak die kraalmuur",
         "safety": null,

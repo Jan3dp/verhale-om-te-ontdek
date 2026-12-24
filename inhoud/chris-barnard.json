@@ -1081,6 +1081,7 @@
       "alt": "’n Operasieteater in die nag. ’n Groot span in groen maak reg onder ’n helder lamp. Regs staan die masjien.",
       "game": {
         "kind": "hart",
+        "full": {"title": "Help die span", "text": "Was hande, maak die pype heel en maak die hart koud."},
         "label": "Kies ’n stap",
         "step": "Stap {}",
         "listen": "Luister na die opdrag",
@@ -1178,6 +1179,7 @@
       "alt": "Blou-groen lappe van bo gesien, met ’n sagte kol lig in die middel.",
       "game": {
         "kind": "hart",
+        "full": {"title": "Help vir Chris", "text": "Sit die nuwe hart in, steek vir steek."},
         "label": "Kies ’n stap",
         "step": "Stap {}",
         "listen": "Luister na die opdrag",
@@ -1244,6 +1246,7 @@
       "alt": "Blou-groen lappe van bo gesien, met ’n sagte kol lig in die middel.",
       "game": {
         "kind": "hart",
+        "full": {"card": "klop", "title": "Maak die hart wakker", "text": "Help die span. Luister mooi wanneer dit begin klop."},
         "label": "Kies ’n stap",
         "step": "Stap {}",
         "listen": "Luister na die opdrag",

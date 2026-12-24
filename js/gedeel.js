@@ -66,6 +66,18 @@ export function el(naam, eienskappe = {}, ...kinders) {
   return e;
 }
 
+const HAND = "M9 11.500V4.800a1.600 1.600 0 0 1 3.200 0V10l5 1c1.500.300 2.300 1.400 2.100 2.900l-.8 4.600c-.3 1.600-1.400 2.500-3 2.500h-3.600c-1.100 0-2-.4-2.700-1.300L5 14.800c-.6-.8-.4-1.800.3-2.300.7-.5 1.500-.4 2.200.2z";
+const DOEN = /^(Raak|Vee|Streel|Volg|Hang|Sit|Soek)\b/;
+/** ’n Wenk: ’n geel knoppie met ’n handjie wat tik (of vee). Die sin wat sê wat om te doen, staan groot; die res kleiner. */
+export function vulWenk(e, teks) {
+  const sinne = teks.match(/[^.!?]+[.!?]+/g) ?? [teks];
+  const vee = sinne.some((s) => /^(Vee|Volg)\b/.test(s.trim()));
+  e.classList.add("geel");
+  e.replaceChildren(ikoon(vee ? "handjie vee" : "handjie", HAND),
+    el("span", {}, ...sinne.map((s) => el("span", { class: DOEN.test(s.trim()) || sinne.length === 1 ? "doen" : "dan", text: `${s.trim()} ` }))));
+  return e;
+}
+
 export const wortel = document.body.dataset.wortel;
 
 export async function laai(pad) {

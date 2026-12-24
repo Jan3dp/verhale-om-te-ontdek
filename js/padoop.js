@@ -238,6 +238,7 @@ ${heining.join("")}<rect class="laan" x="${mx - e / 2 + 5}" y="${BO - 30}" width
       speel([["galop"]], { lyn: "klop" });
       const mx = x0 + e * V.x, onderaan = BO + e * (V.n - 2);
       const klaarmaak = () => {
+        raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
         if (hierdie !== beurt) return;
         werf.classList.add("weg");
         knopry.hidden = true; // die groot knoppie kom op dieselfde plek

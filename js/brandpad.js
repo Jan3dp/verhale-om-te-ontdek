@@ -212,6 +212,7 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
       kyk = -1;
       plaas(X(b.strand), Y(b.strand));
       sê(W.klaar);
+      raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
       klank.helder();
       const volgende = ORDE[ORDE.indexOf(vlak) + 1];
       ry.replaceChildren(...[knop(W.nog, () => begin(vlak), "groot"), volgende && knop(`${W.hoër} ${W.vlakke[volgende].toLowerCase()}`, () => begin(volgende)), knop(W.ander, kies)].filter(Boolean));

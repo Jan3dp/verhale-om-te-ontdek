@@ -662,6 +662,7 @@
       },
       "think": {
         "kind": "brandpad",
+        "text": "Vind die pad na die skip, en weer terug.",
         "label": "Dinkspeletjie",
         "title": "Pad deur die branders",
         "safety": "Dit is net ’n speletjie. By regte water roep ons ’n grootmens.",
@@ -716,6 +717,7 @@
       },
       "alt": "Tafelbaai met die houtskip op die see en die strand reg voor.",
       "game": {
+        "full": {"title": "Swem na die skip", "text": "Help Wolraad en Vonk om die mense te gaan haal."},
         "figure": "ruiter-los",
         "people": "matrose-los",
         "trips": 7,

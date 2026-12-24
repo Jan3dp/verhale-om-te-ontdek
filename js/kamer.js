@@ -1,7 +1,7 @@
 // Denise se kamer (Chris Barnard, toneel 4). Geen speletjie nie: ’n stil kamer waar ’n mens mag raak.
 // Klavier: ’n klawer gee sy eie noot, die res van die klavier speel ’n sagte wysie. Lamp: aan en af.
 // Rok: die lig gly een keer oor die rok. Gordyn: ’n uitgesnyde gordyn waai sag; die prent self rek nooit.
-import { el } from "./gedeel.js";
+import { el, vulWenk } from "./gedeel.js";
 import { klank, klankAan, speel, stil, WYSIE } from "./klank.js";
 
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
@@ -72,7 +72,7 @@ function gordyn(raam, los, agter, { x, y, w }) {
 export function kamer(toneel, raam, gids) {
   const { piano, lamp, dress, curtain } = toneel.room;
   const laag = raam.querySelector(".laag");
-  const wenk = el("p", { class: "wenk", "aria-hidden": "true", text: toneel.hint });
+  const wenk = vulWenk(el("p", { class: "wenk", "aria-hidden": "true" }), toneel.hint);
   const antwoord = el("p", { class: "ontdekking", "aria-live": "polite" });
   const sê = (teks) => {
     raam.closest("section").classList.add("ontdek");
