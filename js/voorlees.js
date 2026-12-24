@@ -2,6 +2,9 @@
 // Is geeneen beskikbaar nie, verskyn daar geen Luister-knoppie nie.
 let huidige = null;
 
+/** Lees iets nou voor? klank.js speel dan sagter. */
+export const besig = () => Boolean(huidige);
+
 export function stop() {
   huidige?.();
   huidige = null;
@@ -28,6 +31,7 @@ export function wagVirStem(terug) {
 
 export function begin({ teks, klank }, klaar) {
   stop();
+  dispatchEvent(new Event("voorleesbegin")); // maak ander klanke stil
   let gestop = false;
   const einde = () => {
     if (gestop) return;

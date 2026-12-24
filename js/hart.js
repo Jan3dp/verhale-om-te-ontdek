@@ -4,7 +4,7 @@
 import { el } from "./gedeel.js";
 import * as voorlees from "./voorlees.js";
 import { bloedpad } from "./bloedpad.js";
-import { klank, klankAan, stelKlank } from "./klank.js";
+import { klank, speel, stil } from "./klank.js";
 
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
 const klem = (v, laag, hoog) => Math.min(hoog, Math.max(laag, v));
@@ -123,8 +123,9 @@ function koud(k) {
     ys.forEach((e, i) => e.classList.toggle("in", n * 6.5 > i + 0.5)); // die blokkies val een vir een in
     h.koud(n);
     h.klop(n < 1 ? 0.9 + n * 2.2 : 0, 1 - n * 0.6);
+    if (n && n < 1) speel([[n > 0.5 ? "moeg" : "hart"]], { lyn: "hart", krag: 1 - n * 0.6, rus: 0.8 });
     skuif.style.setProperty("--n", `${n * 100}%`);
-    if (n === 1) { skuif.disabled = true; klank.helder(); k.klaar(); } else if (n) k.sê(n > 0.5 ? stap.slow : stap.start);
+    if (n === 1) { skuif.disabled = true; stil("hart"); klank.helder(); k.klaar(); } else if (n) k.sê(n > 0.5 ? stap.slow : stap.start);
   }
   skuif.addEventListener("input", stel);
   k.knop(stap.go, () => { skuif.value = Number(skuif.value) + 2; klank.klik(); stel(); });
@@ -274,8 +275,8 @@ function wakker(k) {
     flits.classList.add("aan");
     h.classList.add("bewe");
     k.sê(stap.shake);
-    k.later(() => { h.classList.remove("bewe"); woord.hidden = true; h.koud(0.25); h.een(); klank.doef(0.5); }, 1500);
-    k.later(() => { h.koud(0); h.klop(1.5, 0.6); klank.doef(0.6); k.klaar(); }, 2900);
+    k.later(() => { h.classList.remove("bewe"); woord.hidden = true; h.koud(0.25); h.een(); speel([["hart", 1]], { krag: 0.6 }); }, 1500);
+    k.later(() => { h.koud(0); h.klop(1.5, 0.6); speel([["hart"], ["hart"]], { krag: 0.75 }); k.klaar(); }, 2900);
   };
   k.knop(stap.go, doen);
 }
@@ -290,7 +291,8 @@ function masjienAf(k) {
   const masjien = (aan) => {
     teken.classList.toggle("aan", aan);
     teken.querySelector(".mteks").textContent = aan ? stap.on : stap.off;
-    if (aan) klank.woesj();
+    if (aan) speel([["woesj"], ["woesj"]], { lyn: "masjien" });
+    else stil("masjien");
   };
   let poging = 0, slae = 0;
   masjien(true);
@@ -299,7 +301,7 @@ function masjienAf(k) {
     if (slae >= stap.beats) return;
     slae += 1;
     h.een();
-    klank.doef(0.8 + slae * 0.04);
+    klank.hart(0.8 + slae * 0.03);
     const w = el("span", { class: "klank zap", text: stap.beat });
     w.style.left = `${slae % 2 ? 26 : 74}%`;
     k.bord.append(w);
@@ -309,7 +311,8 @@ function masjienAf(k) {
     h.klop(0.85, 1);
     k.knop(null);
     k.sê(stap.holds);
-    k.later(() => { k.bord.append(son); klank.helder(); k.klaar(); }, beweeg() ? 1800 : 600);
+    speel([["hart"], ["hart"], ["hart"], ["hart"], ["helder"]], { lyn: "hart" }); // nou klop dit alleen, en sterk
+    k.later(() => { k.bord.append(son); k.klaar(); }, beweeg() ? 1800 : 600);
   }
   function af() {
     poging += 1;
@@ -318,6 +321,7 @@ function masjienAf(k) {
       k.knop(null);
       h.klop(3, 0.3);
       k.sê(stap.weak);
+      speel([["moeg"], ["moeg"]], { lyn: "hart" });
       k.later(() => { masjien(true); h.klop(1.5 - poging * 0.2, 0.6 + poging * 0.1); k.sê(stap.tries[poging - 1]); k.knop(stap.again, af); }, 2600);
       return;
     }
@@ -345,11 +349,6 @@ export function hartspel(toneel, raam, adres) {
   voorlees.wagVirStem(() => { hoor.hidden = false; });
   const plek = el("div", { class: "stapplek" });
   const knop = el("button", { class: "groot", type: "button" });
-  const klankknop = el("button", { class: "luister klankknop", type: "button" });
-  const wysKlank = () => { klankknop.textContent = klankAan() ? g.sound_on : g.sound_off; klankknop.setAttribute("aria-pressed", String(klankAan())); };
-  klankknop.addEventListener("click", () => { stelKlank(!klankAan()); wysKlank(); });
-  addEventListener("klankverander", wysKlank);
-  wysKlank();
 
   const klaar = new Set();
   let klaarOm = -1e9, bord = null, doen = null, horlosies = [], nou = 0;
@@ -411,7 +410,7 @@ export function hartspel(toneel, raam, adres) {
   knop.addEventListener("click", () => { if (performance.now() - klaarOm > 900) doen?.(); });
   raam.addEventListener("dragstart", (ev) => ev.preventDefault());
   begin(0, true);
-  return [kieser, el("div", { class: "opdrag" }, el("div", {}, wie, taal), hoor), plek, knop, klankknop, el("p", { class: "veiligheid", text: g.safety })];
+  return [kieser, el("div", { class: "opdrag" }, el("div", {}, wie, taal), hoor), plek, knop, el("p", { class: "veiligheid", text: g.safety })];
 }
 
 // ---- Klein effekte vir die ander tonele ----
@@ -431,8 +430,9 @@ export function klop({ beat, says, optional_text }) {
       const ring = el("i", {});
       ring.style.cssText = `left:${beat.x}%;top:${beat.y}%;width:${beat.w}%;animation-delay:${i * beat.gap}s`;
       nuut.push(ring);
-      if (beat.sound === "doef") klank.doef(beat.loud ?? 0.8, i * beat.gap); else klank.krr(i * beat.gap);
     }
+    // “doef” staan nog in stories wat voor v10 afgelaai is
+    speel(Array(beat.times).fill([beat.sound === "doef" ? "hart" : beat.sound]), { lyn: "raak", krag: beat.loud ?? 1 });
     const woord = el("span", { class: "klank", text: beat.word });
     woord.style.cssText = `left:${beat.word_at[0]}%;top:${beat.word_at[1]}%`;
     nuut.push(woord);
@@ -461,12 +461,8 @@ export function harte({ hearts }) {
     if (n && (nou - laas < 600 || ev?.type === "pointermove")) return hearts.says[n - 1];
     laas = nou;
     if (n < grotes.length) grotes[n++].classList.add("aan");
-    klank.doef(0.7);
-    if (n === grotes.length) {
-      for (const k of kleintjies) k.classList.add("aan");
-      klank.doef(0.8, 0.9);
-      klank.doef(0.9, 1.8);
-    }
+    if (n === grotes.length) for (const k of kleintjies) k.classList.add("aan");
+    speel(Array(n === grotes.length ? 3 : 1).fill(["hart"]), { lyn: "raak" });
     return hearts.says[n - 1];
   };
   return e;
@@ -487,7 +483,7 @@ export function masjien({ machine, optional_text }, adres) {
   e.append(w, ...borrels, woord);
   let t = 0;
   e.raakEffek = () => {
-    if (!t) { klank.woesj(); klank.woesj(1.1); }
+    if (!t) speel([["woesj"], ["woesj"], ["woesj"]], { lyn: "raak" });
     e.classList.add("loop");
     clearTimeout(t);
     t = setTimeout(() => { t = 0; e.classList.remove("loop"); }, 5000);

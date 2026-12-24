@@ -1,42 +1,56 @@
 {
  "skil": {
-  "weergawe": "927d4f37b7",
+  "weergawe": "c22b178973",
   "lêers": [
    "beelde/chris-barnard/kenteken_chris.webp",
-   "beelde/ikoon.svg",
    "beelde/japie-greyling/kenteken_japie.webp",
    "beelde/racheltjie-de-beer/kenteken_racheltjie.webp",
    "beelde/van-hunks/kenteken_van_hunks.webp",
    "beelde/wolraad-woltemade/kenteken_wolraad.webp",
    "css/styl.css",
+   "ikoon/ikoon-48.png",
+   "ikoon/ikoon-96.png",
    "index.html",
    "inhoud/verhale.json",
    "js/aflaai.js",
    "js/bloedpad.js",
+   "js/borde.js",
+   "js/brandpad.js",
+   "js/dinkspel.js",
    "js/effekte.js",
    "js/gedeel.js",
    "js/hart.js",
+   "js/installeer.js",
+   "js/kamer.js",
    "js/klank.js",
+   "js/klankwoord.js",
+   "js/kraalmuur.js",
    "js/lewend.js",
+   "js/padoop.js",
+   "js/padoopborde.js",
    "js/racheltjie.js",
+   "js/reels.js",
    "js/speletjies.js",
    "js/tuis.js",
    "js/verhaal.js",
    "js/voorlees.js",
+   "js/wolkreels.js",
+   "js/wolkspel.js",
    "js/wolraad.js",
+   "manifest.webmanifest",
    "vanlyn.html",
    "inhoud/aflaai.json"
   ]
  },
  "stories": {
   "wolraad-woltemade": {
-   "weergawe": "52a103c8a2",
+   "weergawe": "cfd3faa765",
    "teks": [
     "inhoud/wolraad-woltemade.json",
     "verhale/wolraad-woltemade/index.html"
    ],
    "klein": {
-    "grepe": 691328,
+    "grepe": 952468,
     "prente": [
      "beelde/wolraad-woltemade/01_storm-640.webp",
      "beelde/wolraad-woltemade/01_storm-masker.webp",
@@ -57,11 +71,15 @@
      "beelde/wolraad-woltemade/14_mens_staan-78.webp",
      "beelde/wolraad-woltemade/15_mens_moeg-210.webp",
      "beelde/wolraad-woltemade/16_mens_troos-166.webp",
-     "beelde/wolraad-woltemade/17_lantern-120.webp"
+     "beelde/wolraad-woltemade/17_lantern-120.webp",
+     "beelde/wolraad-woltemade/18_Branders-1180.webp",
+     "beelde/wolraad-woltemade/19_Rots_drie-238.webp",
+     "beelde/wolraad-woltemade/19_Rots_een-197.webp",
+     "beelde/wolraad-woltemade/19_Rots_twee-121.webp"
     ]
    },
    "groot": {
-    "grepe": 1116634,
+    "grepe": 1377774,
     "prente": [
      "beelde/wolraad-woltemade/01_storm-1024.webp",
      "beelde/wolraad-woltemade/01_storm-masker.webp",
@@ -82,18 +100,22 @@
      "beelde/wolraad-woltemade/14_mens_staan-78.webp",
      "beelde/wolraad-woltemade/15_mens_moeg-210.webp",
      "beelde/wolraad-woltemade/16_mens_troos-166.webp",
-     "beelde/wolraad-woltemade/17_lantern-120.webp"
+     "beelde/wolraad-woltemade/17_lantern-120.webp",
+     "beelde/wolraad-woltemade/18_Branders-1180.webp",
+     "beelde/wolraad-woltemade/19_Rots_drie-238.webp",
+     "beelde/wolraad-woltemade/19_Rots_een-197.webp",
+     "beelde/wolraad-woltemade/19_Rots_twee-121.webp"
     ]
    }
   },
   "racheltjie-de-beer": {
-   "weergawe": "47de18edb2",
+   "weergawe": "d5d09c1359",
    "teks": [
     "inhoud/racheltjie-de-beer.json",
     "verhale/racheltjie-de-beer/index.html"
    ],
    "klein": {
-    "grepe": 864260,
+    "grepe": 1772534,
     "prente": [
      "beelde/racheltjie-de-beer/01_werf-640.webp",
      "beelde/racheltjie-de-beer/01_werf-masker.webp",
@@ -115,11 +137,60 @@
      "beelde/racheltjie-de-beer/13_kraalmuur_los-1200.webp",
      "beelde/racheltjie-de-beer/14_spore_toe_los-1200.webp",
      "beelde/racheltjie-de-beer/15_karos_los-458.webp",
-     "beelde/racheltjie-de-beer/16_sonder_karos_los-1200.webp"
+     "beelde/racheltjie-de-beer/16_sonder_karos_los-1200.webp",
+     "beelde/racheltjie-de-beer/17_Muurkinders-1000.webp",
+     "beelde/racheltjie-de-beer/18_Muurkraal-795.webp",
+     "beelde/racheltjie-de-beer/19_Muurgras-750.webp",
+     "beelde/racheltjie-de-beer/20_Klip_i2_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_i2_1-140.webp",
+     "beelde/racheltjie-de-beer/20_Klip_i3_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_i3_1-140.webp",
+     "beelde/racheltjie-de-beer/20_Klip_j4_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_j4_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_j4_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_j4_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_k1_0-140.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l3_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l3_1-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l3_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l3_3-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l4_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l4_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l4_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l4_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_o4_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_p5_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_p5_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_p5_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_p5_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_q5_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_q5_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_q5_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_q5_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_s4_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_s4_1-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_t4_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_t4_1-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_t4_2-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_t4_3-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_u5_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_u5_1-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_u5_2-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_u5_3-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_v5_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_v5_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_v5_2-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_v5_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_w5_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_w5_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_w5_2-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_w5_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_z4_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_z4_1-252.webp"
     ]
    },
    "groot": {
-    "grepe": 1770486,
+    "grepe": 2678760,
     "prente": [
      "beelde/racheltjie-de-beer/01_werf-1200.webp",
      "beelde/racheltjie-de-beer/01_werf-masker.webp",
@@ -141,18 +212,67 @@
      "beelde/racheltjie-de-beer/13_kraalmuur_los-1200.webp",
      "beelde/racheltjie-de-beer/14_spore_toe_los-1200.webp",
      "beelde/racheltjie-de-beer/15_karos_los-458.webp",
-     "beelde/racheltjie-de-beer/16_sonder_karos_los-1200.webp"
+     "beelde/racheltjie-de-beer/16_sonder_karos_los-1200.webp",
+     "beelde/racheltjie-de-beer/17_Muurkinders-1000.webp",
+     "beelde/racheltjie-de-beer/18_Muurkraal-795.webp",
+     "beelde/racheltjie-de-beer/19_Muurgras-750.webp",
+     "beelde/racheltjie-de-beer/20_Klip_i2_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_i2_1-140.webp",
+     "beelde/racheltjie-de-beer/20_Klip_i3_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_i3_1-140.webp",
+     "beelde/racheltjie-de-beer/20_Klip_j4_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_j4_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_j4_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_j4_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_k1_0-140.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l3_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l3_1-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l3_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l3_3-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l4_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l4_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l4_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_l4_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_o4_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_p5_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_p5_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_p5_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_p5_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_q5_0-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_q5_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_q5_2-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_q5_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_s4_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_s4_1-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_t4_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_t4_1-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_t4_2-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_t4_3-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_u5_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_u5_1-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_u5_2-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_u5_3-252.webp",
+     "beelde/racheltjie-de-beer/20_Klip_v5_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_v5_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_v5_2-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_v5_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_w5_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_w5_1-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_w5_2-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_w5_3-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_z4_0-364.webp",
+     "beelde/racheltjie-de-beer/20_Klip_z4_1-252.webp"
     ]
    }
   },
   "van-hunks": {
-   "weergawe": "a1f7504337",
+   "weergawe": "5d75f4f0ee",
    "teks": [
     "inhoud/van-hunks.json",
     "verhale/van-hunks/index.html"
    ],
    "klein": {
-    "grepe": 939604,
+    "grepe": 1332108,
     "prente": [
      "beelde/van-hunks/01_Van_Hunks_op_sy_klip-640.webp",
      "beelde/van-hunks/02_Die_kaal_berg-640.webp",
@@ -172,11 +292,19 @@
      "beelde/van-hunks/10_tafeldoek_los-1254.webp",
      "beelde/van-hunks/11_hoed_weg-640.webp",
      "beelde/van-hunks/11_hoed_weg-masker.webp",
-     "beelde/van-hunks/12_hoed_los-176.webp"
+     "beelde/van-hunks/12_hoed_los-176.webp",
+     "beelde/van-hunks/13_Spelwolk_1-300.webp",
+     "beelde/van-hunks/13_Spelwolk_2-300.webp",
+     "beelde/van-hunks/13_Spelwolk_3-300.webp",
+     "beelde/van-hunks/13_Spelwolk_4-300.webp",
+     "beelde/van-hunks/13_Spelwolk_5-300.webp",
+     "beelde/van-hunks/13_Spelwolk_6-1200.webp",
+     "beelde/van-hunks/14_Spelberg-300.webp",
+     "beelde/van-hunks/15_Spellug-900.webp"
     ]
    },
    "groot": {
-    "grepe": 1983430,
+    "grepe": 2375934,
     "prente": [
      "beelde/van-hunks/01_Van_Hunks_op_sy_klip-640.webp",
      "beelde/van-hunks/02_Die_kaal_berg-1200.webp",
@@ -196,18 +324,26 @@
      "beelde/van-hunks/10_tafeldoek_los-1254.webp",
      "beelde/van-hunks/11_hoed_weg-1200.webp",
      "beelde/van-hunks/11_hoed_weg-masker.webp",
-     "beelde/van-hunks/12_hoed_los-176.webp"
+     "beelde/van-hunks/12_hoed_los-176.webp",
+     "beelde/van-hunks/13_Spelwolk_1-300.webp",
+     "beelde/van-hunks/13_Spelwolk_2-300.webp",
+     "beelde/van-hunks/13_Spelwolk_3-300.webp",
+     "beelde/van-hunks/13_Spelwolk_4-300.webp",
+     "beelde/van-hunks/13_Spelwolk_5-300.webp",
+     "beelde/van-hunks/13_Spelwolk_6-1200.webp",
+     "beelde/van-hunks/14_Spelberg-300.webp",
+     "beelde/van-hunks/15_Spellug-900.webp"
     ]
    }
   },
   "japie-greyling": {
-   "weergawe": "775327731f",
+   "weergawe": "4adad7b2b5",
    "teks": [
     "inhoud/japie-greyling.json",
     "verhale/japie-greyling/index.html"
    ],
    "klein": {
-    "grepe": 499692,
+    "grepe": 806142,
     "prente": [
      "beelde/japie-greyling/01_Japie-640.webp",
      "beelde/japie-greyling/02_Die_plaas_voor_sonop-640.webp",
@@ -218,11 +354,29 @@
      "beelde/japie-greyling/06_Teen_die_muur-640.webp",
      "beelde/japie-greyling/07_Die_hand-640.webp",
      "beelde/japie-greyling/08_Die_boek-640.webp",
-     "beelde/japie-greyling/09_pakpapier-640.webp"
+     "beelde/japie-greyling/09_pakpapier-640.webp",
+     "beelde/japie-greyling/10_Padoop_grond-800.webp",
+     "beelde/japie-greyling/10_Padoop_hooi-256.webp",
+     "beelde/japie-greyling/10_Padoop_hooi1-128.webp",
+     "beelde/japie-greyling/10_Padoop_hooi_s-128.webp",
+     "beelde/japie-greyling/10_Padoop_hout-384.webp",
+     "beelde/japie-greyling/10_Padoop_hout_s-128.webp",
+     "beelde/japie-greyling/10_Padoop_klip-295.webp",
+     "beelde/japie-greyling/10_Padoop_pa-147.webp",
+     "beelde/japie-greyling/10_Padoop_r1-121.webp",
+     "beelde/japie-greyling/10_Padoop_r2-114.webp",
+     "beelde/japie-greyling/10_Padoop_r3-114.webp",
+     "beelde/japie-greyling/10_Padoop_strook-1000.webp",
+     "beelde/japie-greyling/10_Padoop_trog-256.webp",
+     "beelde/japie-greyling/10_Padoop_trog_s-128.webp",
+     "beelde/japie-greyling/10_Padoop_vate-256.webp",
+     "beelde/japie-greyling/10_Padoop_vate_s-128.webp",
+     "beelde/japie-greyling/10_Padoop_wa-384.webp",
+     "beelde/japie-greyling/10_Padoop_wa_s-128.webp"
     ]
    },
    "groot": {
-    "grepe": 1390620,
+    "grepe": 1697070,
     "prente": [
      "beelde/japie-greyling/01_Japie-1200.webp",
      "beelde/japie-greyling/02_Die_plaas_voor_sonop-1200.webp",
@@ -233,18 +387,36 @@
      "beelde/japie-greyling/06_Teen_die_muur-1200.webp",
      "beelde/japie-greyling/07_Die_hand-1200.webp",
      "beelde/japie-greyling/08_Die_boek-1200.webp",
-     "beelde/japie-greyling/09_pakpapier-640.webp"
+     "beelde/japie-greyling/09_pakpapier-640.webp",
+     "beelde/japie-greyling/10_Padoop_grond-800.webp",
+     "beelde/japie-greyling/10_Padoop_hooi-256.webp",
+     "beelde/japie-greyling/10_Padoop_hooi1-128.webp",
+     "beelde/japie-greyling/10_Padoop_hooi_s-128.webp",
+     "beelde/japie-greyling/10_Padoop_hout-384.webp",
+     "beelde/japie-greyling/10_Padoop_hout_s-128.webp",
+     "beelde/japie-greyling/10_Padoop_klip-295.webp",
+     "beelde/japie-greyling/10_Padoop_pa-147.webp",
+     "beelde/japie-greyling/10_Padoop_r1-121.webp",
+     "beelde/japie-greyling/10_Padoop_r2-114.webp",
+     "beelde/japie-greyling/10_Padoop_r3-114.webp",
+     "beelde/japie-greyling/10_Padoop_strook-1000.webp",
+     "beelde/japie-greyling/10_Padoop_trog-256.webp",
+     "beelde/japie-greyling/10_Padoop_trog_s-128.webp",
+     "beelde/japie-greyling/10_Padoop_vate-256.webp",
+     "beelde/japie-greyling/10_Padoop_vate_s-128.webp",
+     "beelde/japie-greyling/10_Padoop_wa-384.webp",
+     "beelde/japie-greyling/10_Padoop_wa_s-128.webp"
     ]
    }
   },
   "chris-barnard": {
-   "weergawe": "6d4467d0b0",
+   "weergawe": "925da71059",
    "teks": [
     "inhoud/chris-barnard.json",
     "verhale/chris-barnard/index.html"
    ],
    "klein": {
-    "grepe": 924540,
+    "grepe": 1000024,
     "prente": [
      "beelde/chris-barnard/01_Die_dokter-640.webp",
      "beelde/chris-barnard/02_Die_Karoo-640.webp",
@@ -278,11 +450,15 @@
      "beelde/chris-barnard/21_pyp_reg_leeg-220.webp",
      "beelde/chris-barnard/21_pyp_reg_rooi-220.webp",
      "beelde/chris-barnard/22_Gordyn-420.webp",
-     "beelde/chris-barnard/23_Masjientjie-320.webp"
+     "beelde/chris-barnard/23_Masjientjie-320.webp",
+     "beelde/chris-barnard/24_Lamp_af-504.webp",
+     "beelde/chris-barnard/25_Rok_lig-460.webp",
+     "beelde/chris-barnard/26_Gordyn-340.webp",
+     "beelde/chris-barnard/27_Agter_gordyn-340.webp"
     ]
    },
    "groot": {
-    "grepe": 1710192,
+    "grepe": 1785676,
     "prente": [
      "beelde/chris-barnard/01_Die_dokter-1200.webp",
      "beelde/chris-barnard/02_Die_Karoo-1200.webp",
@@ -316,7 +492,11 @@
      "beelde/chris-barnard/21_pyp_reg_leeg-220.webp",
      "beelde/chris-barnard/21_pyp_reg_rooi-220.webp",
      "beelde/chris-barnard/22_Gordyn-420.webp",
-     "beelde/chris-barnard/23_Masjientjie-320.webp"
+     "beelde/chris-barnard/23_Masjientjie-320.webp",
+     "beelde/chris-barnard/24_Lamp_af-504.webp",
+     "beelde/chris-barnard/25_Rok_lig-460.webp",
+     "beelde/chris-barnard/26_Gordyn-340.webp",
+     "beelde/chris-barnard/27_Agter_gordyn-340.webp"
     ]
    }
   }

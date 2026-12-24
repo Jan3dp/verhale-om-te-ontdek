@@ -45,6 +45,10 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .balkregs { display: flex; gap: .3rem; }
 .balkknop { display: inline-flex; align-items: center; gap: .15rem; min-height: 48px; padding: 0 .5rem; border: 0; border-radius: .9rem; background: none; color: inherit; font-size: 1rem; font-weight: 600; text-decoration: none; }
 .balkknop svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#klank { min-width: 48px; justify-content: center; }
+#klank[hidden] { display: none; }
+#klank[aria-pressed="true"] .golf-af, #klank[aria-pressed="false"] .golf-aan { display: none; }
+#klank[aria-pressed="false"] { opacity: .75; }
 .skakel::before { content: ""; width: .8rem; height: .8rem; margin-right: .3rem; border: 2px solid var(--see); border-radius: 50%; }
 .skakel[aria-pressed="true"]::before { background: var(--see); }
 
@@ -87,6 +91,10 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .skerm { font-size: 1.35rem; line-height: 1.4; font-weight: 700; color: var(--see); }
 .vertel { display: none; gap: .85rem; font-size: 1.17rem; line-height: 1.68; }
 .klank { font-family: Georgia, "Noto Serif", "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.22em; line-height: 1; color: var(--koper); }
+.hoorbaar { padding-block: .35em; border-radius: .4em; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+[data-klank="aan"] .hoorbaar { text-decoration: underline dotted .1em; text-underline-offset: .24em; }
+[data-klank="aan"][data-beweging="aan"] .hoorbaar.klink { animation: klink .6s ease-out; }
+@keyframes klink { 30% { background: #ffd766; } }
 [data-lees="aan"] .vertel { display: grid; }
 .wenkplek { position: absolute; left: .7rem; right: .7rem; bottom: .7rem; display: grid; justify-items: start; pointer-events: none; }
 .wenkplek > * { background: rgb(251 253 253 / .94); border-radius: 1.4rem; padding: .45rem 1rem; box-shadow: 0 2px 8px rgb(18 48 71 / .25); }
@@ -156,6 +164,9 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .grootmense { max-width: 34rem; margin: 1rem auto 3rem; padding: 0 1.2rem; }
 .grootmense summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
 .grootmense p { margin: .5rem 0; }
+.begin .grootmense { width: 100%; margin: .3rem 0 0; padding: 0; }
+.begin .grootmense summary { justify-content: center; }
+.begin .grootmense[open] { padding: 0 1rem 1rem; border: 2px solid rgb(18 48 71 / .16); border-radius: 1rem; text-align: left; }
 
 /* Effekte: die rustoestand (.wakker) is ook sonder beweging verstaanbaar */
 .effek { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
@@ -307,7 +318,6 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .zapknop { background: #ffd766; border-color: #ffd766; color: #3a2300; }
 [data-beweging="aan"] .zapknop { animation: gloeiknop 1.4s ease-in-out infinite; }
 @keyframes gloeiknop { 50% { box-shadow: 0 0 20px 5px rgb(230 160 30 / .6); } }
-.klankknop { font-size: 1rem; }
 .spelbord { position: absolute; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .spelbord .tekening { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .laag .agterprent { position: absolute; inset: 0; }
@@ -382,8 +392,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .vlakke { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; align-content: center; padding: 0 4%; }
 .vlakke button { display: grid; justify-items: center; gap: .5rem; padding: .6rem .3rem .7rem; border: 3px solid var(--see); border-radius: 1.2rem; background: var(--wit); color: var(--see); font-size: 1.15rem; font-weight: 700; line-height: 1.2; box-shadow: 0 4px 14px rgb(4 25 26 / .45); }
 .vlakke svg { width: 100%; max-width: 8rem; aspect-ratio: 1; }
-.doek { position: absolute; top: 0; left: 0; width: 51%; height: 100%; }
-.doek.regs { left: auto; right: 0; transform: scaleX(-1); }
+img.doek:is(.links, .regs) { position: absolute; top: 0; left: 0; width: 51%; height: 100%; }
+img.doek.regs { left: auto; right: 0; transform: scaleX(-1); }
 .pypry { display: flex; flex-wrap: wrap; gap: .5rem; }
 .pypbord { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
 .pyp { outline: none; }
@@ -423,6 +433,24 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 @keyframes stroom { to { stroke-dashoffset: -.25; } }
 @keyframes pypborrel { 20% { opacity: .9; } to { transform: translateY(-48px); opacity: 0; } }
 .dankie .keuses { grid-template-columns: repeat(2, 1fr); }
+.kamer, .kamerplek { position: absolute; }
+.kamer { inset: 0; pointer-events: none; }
+.kamer img, .kamer i { position: absolute; }
+.kamer img, .gordynwaai { height: auto; }
+.gordynwaai { position: absolute; }
+.kamerplek { padding: 0; border: 0; background: none; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.kamerplek:focus-visible { outline: none; background: rgb(255 244 205 / .28); }
+.klawer { width: 7%; aspect-ratio: .9; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 224 140 / 1), rgb(255 186 80 / .6) 45%, transparent); mix-blend-mode: screen; }
+.lampskyn { width: 78%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 206 120 / .5), rgb(255 176 80 / .2) 45%, transparent); mix-blend-mode: soft-light; opacity: 0; }
+.kamer.aan .lampaf { opacity: 0; }
+.kamer.aan .lampskyn { opacity: 1; }
+.roklig { opacity: 0; }
+.roklig.skyn { opacity: 1; }
+[data-beweging="aan"] .klawer { animation: klawer .9s ease-out both; }
+[data-beweging="aan"] .lampaf, [data-beweging="aan"] .lampskyn { transition: opacity 1.1s ease-in-out; }
+[data-beweging="aan"] .roklig.skyn { -webkit-mask: linear-gradient(105deg, transparent 38%, #000 50%, transparent 62%) 100% 0 / 400% 100% no-repeat; mask: linear-gradient(105deg, transparent 38%, #000 50%, transparent 62%) 100% 0 / 400% 100% no-repeat; animation: rokgly 4.1s ease-in-out both; }
+@keyframes klawer { 15% { opacity: 1; } 0%, to { opacity: 0; } }
+@keyframes rokgly { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 .effek.harte { opacity: 1; }
 .harte i { position: absolute; width: 8.5%; aspect-ratio: 1; translate: -50% -50%; opacity: 0; }
 .harte i.klein { width: 4.2%; }
@@ -484,8 +512,189 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
   .eersspel > .teks { grid-column: 2; align-self: end; }
   .eersspel > .teks.na { align-self: start; }
 }
+@media (max-width: 430px) { a.balkknop { min-width: 48px; justify-content: center; font-size: 0; } a.balkknop svg { width: 1.6rem; } }
 @media (max-width: 379px) { .balkknop { font-size: .94rem; padding: 0 .35rem; } .balk { padding-inline: .2rem; } }
 #qr { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 1.6rem; }
 .qrkaart { display: grid; justify-items: center; align-content: start; gap: .8rem; width: 18rem; padding: 1.4rem 1rem; border-radius: 1.6rem; background: #fff; break-inside: avoid; }
 .qradres { font-size: .85rem; overflow-wrap: anywhere; }
 @media print { #qr .groot { display: none; } }
+
+/* Sit die app op jou toestel */
+.installeer { display: grid; justify-items: center; margin-top: 1rem; }
+.installeer .laaiaf { padding-left: .5rem; }
+.appikoon { width: 2rem; height: 2rem; border-radius: .5rem; }
+.installeerhulp { max-width: 30rem; margin-top: .8rem; text-align: left; font-size: 1rem; }
+.installeerhulp ol { margin: .5rem 0; padding-left: 1.4rem; }
+.installeerhulp li + li, .installeerhulp p + p { margin-top: .4rem; }
+
+/* Dinkspeletjies: ’n eie blok ná ’n toneel (js/dinkspel.js) */
+.dinkspel .dinkkop { padding: 0 1.2rem .9rem; }
+.dinkspel .etiket { margin: 0; }
+.dinkspel .raam { scroll-margin-top: 3.9rem; }
+.dinkspel .raam.hoog { width: min(100%, max(17rem, calc((100svh - 9rem) * var(--v)))); }
+.dinkplek { display: grid; gap: .7rem; width: 100%; justify-items: start; }
+.dinkplek:empty { display: none; }
+.dinkspel .luister { padding: 0 1rem; }
+.dinkspel .luister:disabled { opacity: .45; cursor: default; }
+.dink-brandpad .raam > svg, .dink-brandpad .agter { display: block; width: 100%; height: 100%; }
+.dink-brandpad .agter { object-fit: cover; object-position: 50% 47%; }
+.dink-brandpad .raam > svg { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; }
+.dink-brandpad .raam > svg:focus { outline: none; }
+.dink-brandpad .raam > svg:focus-visible { outline: 4px solid var(--koper); outline-offset: -4px; }
+.dink-brandpad .vlakke { inset: 24% 0 8%; }
+.dink-brandpad .luister.kyk { background: #ffd766; border-color: #ffd766; color: #3a2300; }
+.dink-wolke .vlakke { inset: 0 0 24%; }
+.dink-kraalmuur .vlakke { align-content: end; padding-bottom: 3%; }
+.dink-kraalmuur .vlakke svg { width: 58%; }
+@media (max-width: 480px) { .dink-wolke .pypry { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .dink-wolke .wolkleer, .dink-wolke .windpyle { max-width: none; } }
+.dink-brandpad .vakkies rect { fill: #dff3f2; fill-opacity: .07; stroke: #eafafa; stroke-opacity: .3; stroke-width: 1.6; }
+.dink-brandpad .strome .water { fill: none; stroke: #c4efee; stroke-opacity: .4; stroke-linecap: round; stroke-linejoin: round; }
+.dink-brandpad .pyle path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: .88; }
+.dink-brandpad .ring { fill: rgb(255 255 255 / .12); stroke: #fff; stroke-width: 5; stroke-dasharray: 15 10; }
+.dink-brandpad .klaar .ring { display: none; }
+.dink-brandpad .spoor { fill: none; stroke: #ffe39a; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .1 17; }
+.dink-brandpad .spoor.rand { stroke: #0e2f3e; stroke-width: 14; opacity: .75; }
+.dink-brandpad .spoor.oud { stroke: #fff; stroke-width: 6; opacity: .45; }
+.dink-brandpad .perd, .dink-brandpad .spoor { pointer-events: none; }
+.dink-brandpad .perd .mense { opacity: 0; transition: opacity .5s; }
+.dink-brandpad .terugtog .perd .mense { opacity: 1; }
+.dink-brandpad .klaar .perd .mense { opacity: 0; }
+.dink-brandpad .veilig { opacity: 0; transition: opacity .8s; pointer-events: none; }
+.dink-brandpad .klaar .veilig { opacity: 1; }
+.dink-brandpad .greep { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dink-brandpad .greep.vas { cursor: grabbing; }
+.dink-brandpad .kante { pointer-events: none; }
+.dink-brandpad .kante [data-kant] { opacity: 0; transition: opacity .2s; }
+.dink-brandpad .kante .kan { opacity: .8; }
+.dink-brandpad .kante circle { fill: #fff; fill-opacity: .9; }
+.dink-brandpad .kante path { fill: none; stroke: var(--see); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.dink-brandpad .kante .raai { opacity: 1; }
+.dink-brandpad .kante .raai circle { fill: #ffd766; fill-opacity: 1; stroke: #fff; stroke-width: 4; }
+[data-beweging="aan"] .dink-brandpad .kante .raai circle { animation: bp-klop 1s ease-in-out infinite; }
+[data-beweging="aan"] .dink-brandpad .pyle path { animation: bp-vloei 2.2s linear infinite; }
+[data-beweging="aan"] .dink-brandpad .perd .dein { animation: bp-dein 2.8s ease-in-out infinite; }
+[data-beweging="aan"] .dink-brandpad .skuim { animation: bp-skuim 3.4s ease-in-out infinite; }
+[data-beweging="aan"] .dink-brandpad .ring { animation: bp-ring 14s linear infinite; }
+[data-beweging="af"] .dink-brandpad :is(.mense, .veilig, .kante *) { transition: none !important; }
+@keyframes bp-klop { 50% { stroke-width: 13px; } }
+@keyframes bp-vloei { from { transform: translateX(calc(var(--stap) * -.45)); opacity: 0; } 25%, 75% { opacity: .92; } to { transform: translateX(calc(var(--stap) * .45)); opacity: 0; } }
+@keyframes bp-dein { 50% { transform: translateY(5px); } }
+@keyframes bp-skuim { 50% { opacity: .55; } }
+@keyframes bp-ring { to { stroke-dashoffset: -200; } }
+.dink-wolke .raam.wolkvee { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dink-wolke .lugbord { position: absolute; left: 3%; top: 2.4%; width: 94%; aspect-ratio: 1; }
+.dink-wolke .lugbord:focus-visible { border-radius: 1rem; }
+.dink-wolke .vak, .dink-wolke .wolk { position: absolute; padding: 1.2%; }
+.dink-wolke .vak::before { content: ""; display: block; height: 100%; border-radius: 22%; background: rgb(255 255 255 / .13); }
+.dink-wolke .vak.berg::before { display: none; }
+.dink-wolke .vak.berg img { width: 100%; height: 100%; border-radius: 22%; }
+.dink-wolke .wolk::before { content: ""; position: absolute; inset: 5%; border-radius: 22%; background: var(--kl); }
+.dink-wolke .wolk img { position: relative; width: 100%; height: 100%; pointer-events: none; }
+.dink-wolke .w1 { --kl: rgb(255 255 255 / .1); }
+.dink-wolke .w2 { --kl: rgb(45 112 150 / .5); }
+.dink-wolke .w3 { --kl: rgb(29 111 108 / .62); }
+.dink-wolke .w4 { --kl: rgb(38 66 138 / .62); }
+.dink-wolke .w5 { --kl: rgb(122 62 118 / .62); }
+.dink-wolke .wolk.w1 img { scale: .82; }
+.dink-wolke .wolk.w2 img { scale: .9; }
+.dink-wolke .wolk.kom { opacity: .42; }
+.dink-wolke .wolk.kom::before { background: none; border: 3px dashed #fff; inset: 13%; }
+.dink-wolke .wolk.kom img { scale: .5; }
+[data-beweging="aan"] .dink-wolke .wolk { transition: left .16s ease-out, top .16s ease-out; }
+[data-beweging="aan"] .dink-wolke .wolk.nuut { animation: ws-wolkgroei .3s ease-out; }
+[data-beweging="aan"] .dink-wolke .wolk.saam { animation: ws-wolksaam .32s ease-out; }
+[data-beweging="aan"] .dink-wolke .wolk.weg { transition: transform .8s ease-in, opacity .8s ease-in; transform: translate(190%, -60%) scale(1.3); opacity: 0; }
+.dink-wolke .honderd { position: absolute; left: 0; top: 2%; width: 100%; height: auto; pointer-events: none; z-index: 2; }
+[data-beweging="aan"] .dink-wolke .honderd { animation: ws-honderd 1.4s cubic-bezier(.2, .8, .3, 1); transform-origin: 30% 112%; }
+.dink-wolke .poef { position: absolute; z-index: 3; top: 84%; translate: -50% 0; padding: .1em .5em; border-radius: 1em; background: rgb(251 253 253 / .95); color: var(--koper); font: italic 700 1.5rem/1.3 Georgia, "Noto Serif", serif; opacity: 0; pointer-events: none; white-space: nowrap; }
+.dink-wolke .poef.vh { left: 31%; }
+.dink-wolke .poef.duiwel { left: 70%; }
+.dink-wolke .poef.wys { animation: ws-poefwys 1.7s ease-out; }
+[data-beweging="af"] .dink-wolke .poef.wys { animation-timing-function: step-end; }
+.dink-wolke .windwys { position: absolute; inset: 32%; opacity: .85; z-index: 2; pointer-events: none; }
+.dink-wolke .windwys svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px #123047) drop-shadow(0 0 1px #123047); }
+[data-beweging="aan"] .dink-wolke .windwys { animation: ws-windwys 1s ease-in-out infinite alternate; }
+.dink-wolke .windwys.links { --x: -14%; }
+.dink-wolke .windwys.regs { --x: 14%; }
+.dink-wolke .windwys.op { --y: -14%; }
+.dink-wolke .windwys.af { --y: 14%; }
+.dink-wolke .wolkleer { list-style: none; display: flex; width: 100%; max-width: 24rem; margin: 0; padding: .3rem; gap: .2rem; border-radius: 1rem; background: #5a92d3; }
+.dink-wolke .wolkleer li { flex: 1; opacity: .3; }
+.dink-wolke .wolkleer li.aan { opacity: 1; }
+.dink-wolke .wolkleer img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.dink-wolke .windpyle { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; width: 100%; max-width: 24rem; }
+.dink-wolke .windpyle button { min-height: 52px; border: 0; border-radius: 1.1rem; background: var(--vloot); }
+.dink-wolke .windpyle svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.dink-wolke .lugbord.klaar .wolk, .dink-wolke .lugbord.klaar .vak { opacity: 0; }
+[data-beweging="aan"] .dink-wolke .lugbord.klaar .wolk, [data-beweging="aan"] .dink-wolke .lugbord.klaar .vak { transition: opacity .9s; }
+@keyframes ws-wolkgroei { from { transform: scale(.1); opacity: .3; } }
+@keyframes ws-wolksaam { from { transform: scale(.72); } 55% { transform: scale(1.16); } }
+@keyframes ws-honderd { from { transform: scale(.05); opacity: .4; } }
+@keyframes ws-poefwys { 0% { opacity: 1; transform: scale(.5); } 15% { transform: scale(1.15); } 25%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ws-windwys { to { transform: translate(var(--x, 0), var(--y, 0)); } }
+.dink-kraalmuur .agterprent { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dink-kraalmuur .muurkeuse { object-position: 45% 50%; }
+.dink-kraalmuur .muurbord { display: block; width: 100%; height: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dink-kraalmuur .muurbord .vaste { filter: brightness(.66) saturate(.8); }
+.dink-kraalmuur .klip { cursor: grab; touch-action: none; transition: transform .28s cubic-bezier(.3, 1.3, .5, 1); outline: none; }
+.dink-kraalmuur .klip * { touch-action: none; }
+.dink-kraalmuur .klip.vas { cursor: grabbing; transition: none; }
+.dink-kraalmuur .klip .klipraak { fill: transparent; }
+.dink-kraalmuur .klip:focus-visible .klipraak { stroke: #ffd766; stroke-width: 5; }
+.dink-kraalmuur .muurlyne { fill: none; stroke: #ffe9b8; stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .95; pointer-events: none; }
+.dink-kraalmuur .muurlyne circle { fill: #ffe9b8; stroke: none; opacity: .6; }
+.dink-kraalmuur .klipspook { fill: #ffd766; fill-opacity: .5; pointer-events: none; }
+.dink-kraalmuur .muurkoei { transform: translateX(170px); opacity: 0; transition: transform 1.8s ease-out, opacity .3s; }
+.dink-kraalmuur .heel .muurkoei { transform: none; opacity: 1; }
+.dink-kraalmuur .heel .klip { cursor: default; }
+.dink-kraalmuur .heel .muurlyne { display: none; }
+[data-beweging="af"] .dink-kraalmuur .klip, [data-beweging="af"] .dink-kraalmuur .muurkoei { transition: none; }
+.dink-padoop .werf { position: absolute; left: 0; top: 0; width: 400px; transform-origin: 0 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dink-padoop .werf > svg { position: absolute; inset: 0; }
+.dink-padoop .werf img { width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.dink-padoop .laan { fill: #8cc4ff; fill-opacity: .17; stroke: #cfe6ff; stroke-opacity: .45; stroke-width: 1.5; }
+.dink-padoop .pyl { fill: none; stroke: #e6f2ff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .3; }
+[data-beweging="aan"] .dink-padoop .pyl { animation: po-pyl 1.55s linear infinite; }
+@keyframes po-pyl { 0%, 60%, 100% { opacity: .16; } 25% { opacity: .75; } }
+.dink-padoop .oop .laan { fill: #a6e58f; fill-opacity: .45; stroke: #d9ffcc; stroke-opacity: 1; }
+.dink-padoop .weg .pyle, .dink-padoop .weg .laan, .dink-padoop .r2 { opacity: 0; }
+.dink-padoop .weg .r2 { opacity: 1; }
+.dink-padoop .weg .perd { visibility: hidden; }
+.dink-padoop .perd, .dink-padoop .stuk { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; }
+.dink-padoop .perd span, .dink-padoop .stuk span { position: absolute; inset: 0; display: block; }
+.dink-padoop .perd { z-index: 3; }
+.dink-padoop .perd span { inset: 1% 0 3%; }
+.dink-padoop .perd img { object-fit: contain; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .5)); }
+.dink-padoop .stuk { z-index: 2; cursor: grab; touch-action: none; }
+.dink-padoop .stuk.vas { cursor: grabbing; z-index: 4; }
+.dink-padoop .stuk.vas span { filter: brightness(1.22); }
+[data-beweging="aan"] .dink-padoop .stuk:not(.vas) { transition: transform .26s ease-out; }
+.dink-padoop .stuk:focus-visible, .dink-padoop .perd:focus-visible { outline: 3px solid #ffd27a; outline-offset: -3px; border-radius: 10px; }
+.dink-padoop .stuk i { position: absolute; width: 0; height: 0; border: 8px solid transparent; opacity: 0; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .8)); }
+.dink-padoop .stuk.af1 .p1, .dink-padoop .stuk.af2 .p2 { opacity: .95; }
+.dink-padoop .lê .p1 { right: calc(100% - 4px); top: calc(50% - 8px); border-right-color: #fff; border-left-width: 0; }
+.dink-padoop .lê .p2 { left: calc(100% - 4px); top: calc(50% - 8px); border-left-color: #fff; border-right-width: 0; }
+.dink-padoop .staan .p1 { bottom: calc(100% - 4px); left: calc(50% - 8px); border-bottom-color: #fff; border-top-width: 0; }
+.dink-padoop .staan .p2 { top: calc(100% - 4px); left: calc(50% - 8px); border-top-color: #fff; border-bottom-width: 0; }
+.dink-padoop .wyshand { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
+.dink-padoop .skim { position: absolute; inset: 0; opacity: .5; }
+.dink-padoop .vinger { position: absolute; left: calc(50% - 20px); top: calc(50% - 8px); width: 58px; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .55)); }
+.dink-padoop .knopry { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.dink-padoop .vlakry { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: min(100%, 26rem); }
+.dink-padoop .vlakry button { display: grid; justify-items: center; align-content: end; gap: .2rem; min-height: 62px; padding: .4rem .2rem; border: 2px solid var(--see); border-radius: 1.1rem; background: var(--wit); color: var(--see); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.dink-padoop .vlakry button[aria-pressed="true"] { background: var(--see); color: #fff; }
+.dink-padoop .bale { display: flex; gap: .15rem; }
+.dink-padoop .bale img { width: 1.6rem; }
+.dink-padoop .raam { background: #2b2530; }
+.dink-padoop .luister { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; color: var(--see); }
+.dink-padoop .luister svg { width: 1.6rem; height: 1.8rem; }
+.dink-padoop .pylsvg, .dink-padoop .volgende svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.dink-padoop .volgende { gap: .7rem; background: var(--see); border-color: var(--see); }
+.dink-padoop .volgende svg { width: 2rem; order: 2; }
+
+@media (min-width: 1000px) {
+  .dinkspel { grid-template-rows: auto 1fr; }
+  .dinkspel > .raam { grid-row: 1 / span 2; grid-column: 1; }
+  .dinkspel > .teks { grid-column: 2; align-self: start; }
+  .dinkspel > .dinkkop { align-self: end; padding-bottom: 0; }
+}

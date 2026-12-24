@@ -1,0 +1,19 @@
+{
+  "name": "Verhale om te ontdek",
+  "short_name": "Verhale",
+  "description": "Kort Afrikaanse verhale vir jong kinders, om saam te lees.",
+  "lang": "af",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf5f6",
+  "theme_color": "#edf5f6",
+  "categories": ["kids", "education", "books"],
+  "icons": [
+    { "src": "ikoon/ikoon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikoon/ikoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikoon/ikoon-rond-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "ikoon/ikoon-rond-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

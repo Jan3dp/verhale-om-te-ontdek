@@ -84,7 +84,7 @@
       "source_filename": "08_van_hunks_sonder_rook.png",
       "web_filename": "08_van_hunks_sonder_rook.webp",
       "used_in": [
-        "pyp"
+        "rookpyp"
       ],
       "note": "Prent 1 sonder die rookwolk; die los wolk lê in die toneel daaroor.",
       "files": [
@@ -227,7 +227,7 @@
       "source_filename": "03_Die_gedekte_tafel.png",
       "web_filename": "03_Die_gedekte_tafel.webp",
       "used_in": [
-        "doek",
+        "tafeldoek",
         "volgorde"
       ],
       "note": "Pas presies oor prent 2.",
@@ -253,7 +253,7 @@
       "source_filename": "09_rookwolk_los.png",
       "web_filename": "09_rookwolk_los.webp",
       "used_in": [
-        "pyp",
+        "rookpyp",
         "wedstryd",
         "dorp",
         "dek"
@@ -304,6 +304,150 @@
       ],
       "temporary": false,
       "cutout": true
+    },
+    {
+      "id": "spelwolk-1",
+      "source_filename": "geteken met 3_spelwolke.py",
+      "web_filename": "13_Spelwolk_1.webp",
+      "used_in": [
+        "wedstryd"
+      ],
+      "note": "Wolk vir “Groter as joune!”: ’n skaap.",
+      "files": [
+        {
+          "file": "13_Spelwolk_1-300.webp",
+          "width": 300,
+          "height": 300
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "spelwolk-2",
+      "source_filename": "geteken met 3_spelwolke.py",
+      "web_filename": "13_Spelwolk_2.webp",
+      "used_in": [
+        "wedstryd"
+      ],
+      "note": "Wolk vir “Groter as joune!”: ’n ossewa.",
+      "files": [
+        {
+          "file": "13_Spelwolk_2-300.webp",
+          "width": 300,
+          "height": 300
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "spelwolk-3",
+      "source_filename": "geteken met 3_spelwolke.py",
+      "web_filename": "13_Spelwolk_3.webp",
+      "used_in": [
+        "wedstryd"
+      ],
+      "note": "Wolk vir “Groter as joune!”: ’n huis.",
+      "files": [
+        {
+          "file": "13_Spelwolk_3-300.webp",
+          "width": 300,
+          "height": 300
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "spelwolk-4",
+      "source_filename": "geteken met 3_spelwolke.py",
+      "web_filename": "13_Spelwolk_4.webp",
+      "used_in": [
+        "wedstryd"
+      ],
+      "note": "Wolk vir “Groter as joune!”: ’n skip.",
+      "files": [
+        {
+          "file": "13_Spelwolk_4-300.webp",
+          "width": 300,
+          "height": 300
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "spelwolk-5",
+      "source_filename": "geteken met 3_spelwolke.py",
+      "web_filename": "13_Spelwolk_5.webp",
+      "used_in": [
+        "wedstryd"
+      ],
+      "note": "Wolk vir “Groter as joune!”: tien olifante.",
+      "files": [
+        {
+          "file": "13_Spelwolk_5-300.webp",
+          "width": 300,
+          "height": 300
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "spelwolk-6",
+      "source_filename": "geteken met 3_spelwolke.py",
+      "web_filename": "13_Spelwolk_6.webp",
+      "used_in": [
+        "wedstryd"
+      ],
+      "note": "Wolk vir “Groter as joune!”: honderd olifante.",
+      "files": [
+        {
+          "file": "13_Spelwolk_6-1200.webp",
+          "width": 1200,
+          "height": 1090
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "spelberg",
+      "source_filename": "geteken met 3_spelwolke.py",
+      "web_filename": "14_Spelberg.webp",
+      "used_in": [
+        "wedstryd"
+      ],
+      "note": "Tafelberg in “Groter as joune!”.",
+      "files": [
+        {
+          "file": "14_Spelberg-300.webp",
+          "width": 300,
+          "height": 300
+        }
+      ],
+      "temporary": false,
+      "cutout": false
+    },
+    {
+      "id": "spellug",
+      "source_filename": "geteken met 3_spelwolke.py",
+      "web_filename": "15_Spellug.webp",
+      "used_in": [
+        "wedstryd"
+      ],
+      "note": "Die lug in “Groter as joune!”.",
+      "files": [
+        {
+          "file": "15_Spellug-900.webp",
+          "width": 900,
+          "height": 1120
+        }
+      ],
+      "temporary": false,
+      "cutout": false
     }
   ],
   "scenes": [
@@ -331,7 +475,7 @@
       "alt": "Tafelberg by die see, onder ’n blou lug sonder wolke."
     },
     {
-      "id": "pyp",
+      "id": "rookpyp",
       "title": "Van Hunks en sy pyp",
       "screen_text": "Van Hunks spog: niemand blaas groter wolke as hy nie.",
       "narration": "Teen die berg woon Jan van Hunks. Hy het ’n groot baard, ’n groot maag en ’n baie groot pyp.\n\nElke oggend stap hy teen die berg op. *Stamp, stamp, stamp.* Hy gaan sit op sy klip, steek sy pyp op, en … *Poef!* Daar trek ’n rookwolk.\n\nSies, dit stink! Die voëls vlieg weg. Die bokke nies. Maar Van Hunks blaas nog een, so groot soos ’n skaap. En nog een, so groot soos ’n ossewa!\n\n“Niemand blaas groter wolke as ek nie!” spog hy. “Niemand!”",
@@ -528,7 +672,69 @@
         "Paf! So groot soos honderd olifante!",
         "Uche! Van Hunks se oë traan.",
         "Uche! Die vreemdeling word groen."
-      ]
+      ],
+      "think": {
+        "kind": "wolke",
+        "label": "Dinkspeletjie",
+        "title": "Groter as joune!",
+        "safety": null,
+        "words": {
+          "start": "Wie blaas die grootste wolk? Kies hoe moeilik jy dit wil hê.",
+          "pick": "Kies hoe moeilik",
+          "levels": {
+            "maklik": "Maklik",
+            "medium": "Medium",
+            "moeilik": "Moeilik"
+          },
+          "begin": {
+            "maklik": "Vee oor die lug. Jy is die wind! Twee eenderse wolke word een groter wolk.",
+            "medium": "Tafelberg staan in die pad. Kyk waar die wolke gaan stop.",
+            "moeilik": "Hierdie lug is klein. Dink eers, en waai dan."
+          },
+          "clouds": [
+            "’n skaap",
+            "’n ossewa",
+            "’n huis",
+            "’n skip",
+            "tien olifante",
+            "honderd olifante"
+          ],
+          "made": "Wolke wat jy al gemaak het",
+          "blow": "Waai die wolke",
+          "blow_to": {
+            "links": "Waai na links",
+            "regs": "Waai na regs",
+            "op": "Waai op",
+            "af": "Waai af"
+          },
+          "try_to": {
+            "links": "Probeer na links waai.",
+            "regs": "Probeer na regs waai.",
+            "op": "Probeer op waai.",
+            "af": "Probeer af waai."
+          },
+          "undo": "Een terug",
+          "help": "Help my",
+          "restart": "Begin oor",
+          "other": "Kies weer",
+          "row": "Ry {}",
+          "mountain": "berg",
+          "empty": "leeg",
+          "stuck": "Soontoe kan niks skuif nie. Probeer ’n ander kant.",
+          "puff": "Poef!",
+          "paff": "Paf!",
+          "bigger": "’n Wolk so groot soos {}!",
+          "merged": "Twee word een: {}.",
+          "full": "Die lug is propvol! Van Hunks se neus kriewel …",
+          "cough": "Uche, uche!",
+          "cleared": "Uche, uche! Daar waai die klein wolkies weg. Nou is daar weer plek.",
+          "undone": "Een terug. Dink weer!",
+          "hundred": "Honderd wolkolifante vul die hele lug.",
+          "done": "POEF! Honderd olifante! Nou is daar genoeg wolk vir ’n tafeldoek.",
+          "harder": "Moeiliker: {}",
+          "again": "Speel weer"
+        }
+      }
     },
     {
       "id": "dorp",
@@ -579,7 +785,8 @@
           {
             "x": 84,
             "y": 66,
-            "text": "Haai, bok! Los daardie hoed!"
+            "text": "Haai, bok! Los daardie hoed!",
+            "sound": "me"
           }
         ]
       }
@@ -667,7 +874,7 @@
       }
     },
     {
-      "id": "doek",
+      "id": "tafeldoek",
       "title": "Kyk, die tafeldoek!",
       "screen_text": "Dit is net ’n storie. Maar die tafeldoek is regtig daar!",
       "narration": "Het dit regtig so gebeur? Nee, dit is net ’n storie. Die tafeldoek is nie rook nie. Maar hy is regtig daar!\n\nDie wind bring klam lug van die see af en stoot dit teen die berg op. Hoog bo word die lug koud, en dan word dit ’n wolk. Die wolk rol oor die rand. Laer af is dit warmer, en daar verdwyn hy weer.\n\nEn as die berg sy wit doek kry, sê party mense nog: “Kyk, Van Hunks en die duiwel is weer besig!” *Poef! Paf!*",
@@ -692,16 +899,19 @@
       "choices": [
         {
           "id": "skaap",
+          "sound": "me",
           "label": "’n Skaap",
           "reply": "Mê! ’n Sagte, wit wolkskaap."
         },
         {
           "id": "skip",
+          "sound": "wind",
           "label": "’n Skip",
           "reply": "Seil, wolkskip, seil!"
         },
         {
           "id": "olifant",
+          "sound": "olifant",
           "label": "’n Olifant",
           "reply": "Tel hulle! Is daar honderd?"
         }
@@ -722,6 +932,7 @@
     "Colvin sê sy storie kom van ’n ou Maleise verteller in die Kaap. Navorsers betwyfel dit. In sy weergawe het Van Hunks ook slawe. Ons laat dit uit die kinderstorie, maar steek dit nie vir jou weg nie.",
     "Sommige mense sê Duiwelspiek het sy naam by hierdie storie gekry. Dit klop waarskynlik nie, want die naam is ouer as die storie.",
     "Die speletjies is opsioneel en ’n kind kan nie verloor nie.",
+    "“Groter as joune!” is ’n dinkspeletjie: die kind is die wind en waai eenderse wolke teen mekaar. Een speletjie kan ’n rukkie duur. Julle kan enige tyd ophou.",
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die klanke en die verteltrant is ons s’n. Die prente is met KI gemaak."
   ],

@@ -1,7 +1,9 @@
 import { el, laai, adres, lees, wortel } from "./gedeel.js";
 import * as aflaai from "./aflaai.js";
+import { isApp, wysInstalleer } from "./installeer.js";
 
 const lys = document.getElementById("kentekens");
+wysInstalleer(document.getElementById("installeer"));
 const NS = "http://www.w3.org/2000/svg";
 function ikoon(klas, d) {
   const s = document.createElementNS(NS, "svg");
@@ -109,7 +111,8 @@ try {
       for (const s of stories) wysers.set(s.id, await aflaaiRy(s, items.get(s.id)));
       opruim = maakOpruim(stories, wysers);
       await opruim();
-      await aflaai.houBy();
+      await aflaai.houBy(isApp);
+      if (isApp) await navigator.storage?.persist?.(); // vra die foon om aflaaie nie self uit te vee nie
     } catch (fout) {
       console.warn("Aflaai werk nie nou nie:", fout);
     }

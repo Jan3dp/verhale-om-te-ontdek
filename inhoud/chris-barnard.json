@@ -702,14 +702,78 @@
       ],
       "temporary": false,
       "cutout": true
+    },
+    {
+      "id": "lampaf",
+      "source_filename": "05_Denise_se_kamer.png",
+      "web_filename": "24_Lamp_af.webp",
+      "used_in": [
+        "denise"
+      ],
+      "note": "Die lamp afgeskakel, bo-oor die prent. Vervaag as die kind dit aansteek.",
+      "files": [
+        {
+          "file": "24_Lamp_af-504.webp",
+          "width": 504
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "roklig",
+      "source_filename": "05_Denise_se_kamer.png",
+      "web_filename": "25_Rok_lig.webp",
+      "used_in": [
+        "denise"
+      ],
+      "note": "Die rok in warm lig.",
+      "files": [
+        {
+          "file": "25_Rok_lig-460.webp",
+          "width": 460
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "gordynlos",
+      "source_filename": "05_Denise_se_kamer.png",
+      "web_filename": "26_Gordyn.webp",
+      "used_in": [
+        "denise"
+      ],
+      "note": "Die gordyn uitgesny; dit waai sag bo-oor die prent.",
+      "files": [
+        {
+          "file": "26_Gordyn-340.webp",
+          "width": 340
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "gordynagter",
+      "source_filename": "05_Denise_se_kamer.png",
+      "web_filename": "27_Agter_gordyn.webp",
+      "used_in": [
+        "denise"
+      ],
+      "note": "Venster en muur net agter die gordyn se rand.",
+      "files": [
+        {
+          "file": "27_Agter_gordyn-340.webp",
+          "width": 340
+        }
+      ],
+      "temporary": false
     }
   ],
   "scenes": [
     {
       "id": "karoo",
       "title": "’n Seun in die Karoo",
-      "screen_text": "Chris word groot in die Karoo. Sy boetie se hart was siek.",
-      "narration": "Sit jou hand op jou bors. Voel jy dit? *Doef-doef, doef-doef.* Dit is jou hart. Hierdie is ’n ware storie oor ’n hart.\n\nLank gelede het daar in Beaufort-Wes ’n seun met die naam Chris Barnard gewoon. Sy pa was ’n predikant, en hulle het min geld gehad.\n\nChris se boetie Abraham is dood toe hy nog klein was. Sy hart was siek, en niemand het geweet hoe om dit reg te maak nie.",
+      "screen_text": "Chris word groot in die Karoo. Sy boetie het ’n hartsiekte gehad.",
+      "narration": "Sit jou hand op jou bors. Voel jy dit? *Doef-doef, doef-doef.* Dit is jou hart. Hierdie is ’n ware storie oor ’n hart.\n\nLank gelede het daar in Beaufort-Wes ’n seun met die naam Chris Barnard gewoon. Sy pa was ’n predikant, en hulle het min geld gehad.\n\nChris se boetie Abraham het ’n hartsiekte gehad. Sy hart was siek en kon nie goed klop nie. Niemand het geweet hoe om dit reg te maak nie, en Abraham is dood toe hy nog klein was.",
       "asset_id": "karoo",
       "interaction": "Raak die seun se hand; die hart klop. Die kind voel ook die eie hart.",
       "hint": "Sit jou hand op jou bors. Raak dan Chris se hand.",
@@ -739,7 +803,7 @@
         "times": 3,
         "gap": 0.8,
         "word": "Doef-doef!",
-        "sound": "doef"
+        "sound": "hart"
       }
     },
     {
@@ -804,6 +868,14 @@
         "zoom": 1
       },
       "alt": "Louis sit met kussings agter sy rug in ’n hospitaalbed. Hy glimlag moeg en hou sy hand op sy bors.",
+      "sounds": {
+        "doef": "moeg"
+      },
+      "arrive": {
+        "sound": "moeg",
+        "times": 3,
+        "loud": 0.8
+      },
       "beat": {
         "x": 49,
         "y": 55,
@@ -815,8 +887,7 @@
         "times": 2,
         "gap": 1.7,
         "word": "Doef … doef …",
-        "sound": "doef",
-        "loud": 0.5
+        "sound": "moeg"
       }
     },
     {
@@ -825,8 +896,8 @@
       "screen_text": "Denise sterf in ’n ongeluk. Haar pa sê ja: haar hart mag vir Louis help.",
       "narration": "Nou kom die hartseer deel. Kom sit nader, dan lees ons dit saam.\n\nDenise Darvall was vyf-en-twintig. Sy het van musiek gehou, en sy kon pragtige rokke maak. Een Saterdag het sy en haar ma ’n koek gaan koop. Toe hulle oor die straat stap, het ’n motor hulle raak gery. Haar ma is dadelik dood. Denise se brein was so seer dat sy nooit weer sou wakker word nie. Die dokters kon haar nie red nie.\n\nChris vra vir haar pa iets baie moeiliks. Mag Denise se hart vir Louis help?\n\nHaar pa dink vier minute lank. Hy dink aan sy dogter. Toe sê hy: “As daar vir haar geen hoop is nie, probeer dan om hierdie man te red.”\n\nDaardie nag is Denise dood. Haar hart was haar laaste geskenk.",
       "asset_id": "kamer",
-      "interaction": "Geen speletjie, beweging of beloning nie.",
-      "hint": "Lees of luister gerus saam.",
+      "interaction": "Geen speletjie, punte of beloning nie. Wie wil, mag aan die klavier, die lamp of die rok raak.",
+      "hint": "Raak die klavier of die lamp.",
       "optional_text": "",
       "fact_ids": [
         "C8",
@@ -842,7 +913,146 @@
         "y": 0.5,
         "zoom": 1
       },
-      "alt": "’n Stil kamer met ’n klavier, blomme en ’n lamp. Oor ’n stoel hang ’n blou rok wat nog nie klaar is nie. Op die tafeltjie staan ’n koek in ’n wit kartonhouer."
+      "alt": "’n Stil kamer met ’n klavier, blomme en ’n lamp. Oor ’n stoel hang ’n blou rok wat nog nie klaar is nie. Op die tafeltjie staan ’n koek in ’n wit kartonhouer.",
+      "room": {
+        "piano": {
+          "label": "Speel op Denise se klavier",
+          "text": "Denise het van musiek gehou.",
+          "keys": [
+            [
+              15.5,
+              50.3
+            ],
+            [
+              48,
+              46.8
+            ]
+          ],
+          "reach": 5.5,
+          "shape": [
+            [
+              0,
+              25
+            ],
+            [
+              47,
+              25
+            ],
+            [
+              47,
+              41
+            ],
+            [
+              53.5,
+              44
+            ],
+            [
+              53.5,
+              53
+            ],
+            [
+              47,
+              56
+            ],
+            [
+              46,
+              60
+            ],
+            [
+              0,
+              60
+            ]
+          ]
+        },
+        "lamp": {
+          "asset_id": "lampaf",
+          "label": "Lamp",
+          "on": "Nou brand die lamp vir Denise.",
+          "off": "Nou is die lamp weer af.",
+          "x": 0,
+          "y": 0,
+          "w": 42,
+          "glow": [
+            17,
+            15
+          ],
+          "shape": [
+            [
+              3,
+              1
+            ],
+            [
+              30,
+              1
+            ],
+            [
+              30,
+              25
+            ],
+            [
+              3,
+              25
+            ]
+          ]
+        },
+        "dress": {
+          "asset_id": "roklig",
+          "label": "Denise se rok",
+          "text": "Denise kon pragtige rokke maak.",
+          "x": 30,
+          "y": 36,
+          "w": 46,
+          "shape": [
+            [
+              55,
+              36
+            ],
+            [
+              75,
+              36
+            ],
+            [
+              74,
+              56
+            ],
+            [
+              69,
+              68
+            ],
+            [
+              58,
+              72
+            ],
+            [
+              54,
+              92
+            ],
+            [
+              29,
+              84
+            ],
+            [
+              31,
+              70
+            ],
+            [
+              42,
+              60
+            ],
+            [
+              55.5,
+              55
+            ]
+          ]
+        },
+        "curtain": {
+          "asset_id": "gordynlos",
+          "behind_id": "gordynagter",
+          "x": 71.667,
+          "y": 0,
+          "w": 28.333
+        }
+      }
     },
     {
       "id": "lang-nag",
@@ -873,8 +1083,6 @@
         "step": "Stap {}",
         "listen": "Luister na die opdrag",
         "next": "Volgende stap",
-        "sound_on": "Klank aan",
-        "sound_off": "Klank af",
         "safety": "Dit is net ’n speletjie, en die stappe is vereenvoudig. ’n Pasiënt slaap diep en voel niks nie.",
         "from": 1,
         "again": "Speel weer",
@@ -972,8 +1180,6 @@
         "step": "Stap {}",
         "listen": "Luister na die opdrag",
         "next": "Volgende stap",
-        "sound_on": "Klank aan",
-        "sound_off": "Klank af",
         "safety": "Dit is net ’n speletjie, en die stappe is vereenvoudig. ’n Pasiënt slaap diep en voel niks nie.",
         "from": 4,
         "again": "Speel weer",
@@ -1040,8 +1246,6 @@
         "step": "Stap {}",
         "listen": "Luister na die opdrag",
         "next": "Volgende stap",
-        "sound_on": "Klank aan",
-        "sound_off": "Klank af",
         "safety": "Dit is net ’n speletjie, en die stappe is vereenvoudig. ’n Pasiënt slaap diep en voel niks nie.",
         "from": 6,
         "again": "Speel weer",
@@ -1342,7 +1546,7 @@
     "Hamilton Naki was nie by die operasie nie, al word dit dikwels vertel. Sy werk was in die laboratorium, waar daar op honde en varke geoefen is.",
     "Praat gerus saam oor orgaanskenking. Vra: wat sou jy vir Denise se pa wou sê?",
     "Toneel 10 vertel van mense met wie dit goed gegaan het. In die eerste jare was dit nog swaar: min mense met ’n nuwe hart het langer as twee jaar geleef. Philip Blaiberg het negentien maande gekry. Die dokters het eers later geleer hoe om die nuwe hart beter te beskerm.",
-    "Die speletjies is opsioneel en ’n kind kan nie verloor nie. By Denise se toneel is daar geen speletjie nie. In stap 7 misluk die eerste twee pogings altyd, want so het dit regtig gebeur.",
+    "Die speletjies is opsioneel en ’n kind kan nie verloor nie. By Denise se toneel is daar geen speletjie nie, maar ’n kind mag sag aan haar klavier, lamp en rok raak. Dit wys wie sy was. Julle hoef niks te raak nie, en die luidspreker bo-aan maak dit stil. In stap 7 misluk die eerste twee pogings altyd, want so het dit regtig gebeur.",
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die prente is met KI gemaak en is nie portrette nie. Die mense en plekke het nie presies so gelyk nie."
   ],

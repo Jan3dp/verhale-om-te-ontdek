@@ -1,5 +1,7 @@
 // Klein, vaste effekte bo-oor die prente. Die groot beweging self is in lewend.js.
 // ’n Effek kan raakEffek(ev) hê: dit loop by elke aanraking en kan die antwoordteks teruggee.
+import { klank, speel as laatHoor } from "./klank.js";
+import { ontleed } from "./klankwoord.js";
 import { harte, klop, masjien } from "./hart.js";
 import { spoor } from "./racheltjie.js";
 import { lantern } from "./wolraad.js";
@@ -73,6 +75,7 @@ function gloei({ glow, optional_text }) {
     return { ...p, l };
   });
   e.raakEffek = (ev) => {
+    const brand = () => ligte.filter((p) => p.l.classList.contains("aan")).length, voor = brand();
     if (!ev || (ev.type === "click" && ev.detail === 0)) {
       for (const p of ligte) p.l.classList.add("aan");
     } else {
@@ -82,6 +85,7 @@ function gloei({ glow, optional_text }) {
       const naaste = ligte.reduce((a, b) => (ver(b) < ver(a) ? b : a));
       naaste.l.classList.add("aan");
     }
+    if (brand() > voor) klank.gloei();
     return ligte.every((p) => p.l.classList.contains("aan")) ? glow.done : optional_text;
   };
   return e;
@@ -105,7 +109,7 @@ function speel(e, klas, klaar) {
 }
 
 // ’n Los prent wat weggaan en weer terugkom: Van Hunks se rookwolk, of die duiwel se hoed.
-function komEnGaan(naam, uit, in_) {
+function komEnGaan(naam, uit, in_, geluid) {
   return ({ loose, says }, adres) => {
     const e = maak("div", naam);
     const ding = losprent(adres(loose.asset_id), loose);
@@ -115,6 +119,7 @@ function komEnGaan(naam, uit, in_) {
     e.raakEffek = () => {
       if (besig) return laaste;
       laaste = volgende();
+      geluid();
       if (!beweeg()) { ding.hidden = !ding.hidden; return laaste; }
       ding.hidden = false;
       besig = true;
@@ -137,11 +142,12 @@ function wedstryd({ puff, says }, adres) {
     const plek = puff.from[beurt % puff.from.length];
     laaste = says[beurt];
     const wolk = losprent(adres(puff.asset_id), { ...plek, w: 16 + beurt * 6 });
-    const klank = document.createElement("span");
-    klank.className = "klank";
-    klank.textContent = laaste.split(" ")[0];
-    klank.style.cssText = `left:${plek.x}%;top:${plek.y + 3}%`;
-    for (const d of [wolk, klank]) {
+    const woord = document.createElement("span");
+    woord.className = "klank";
+    woord.textContent = laaste.split(" ")[0];
+    woord.style.cssText = `left:${plek.x}%;top:${plek.y + 3}%`;
+    laatHoor(ontleed(woord.textContent) ?? [], { lyn: "raak", krag: 0.6 + beurt * 0.08 }); // al hoe groter wolke
+    for (const d of [wolk, woord]) {
       e.append(d);
       if (beweeg()) d.addEventListener("animationend", () => d.remove());
       else setTimeout(() => d.remove(), 1800);
@@ -189,6 +195,7 @@ function mis({ fog, optional_text }, adres) {
   wolk.src = adres(fog.asset_id);
   c.raakEffek = (ev) => {
     begin = true;
+    if (!klaar) laatHoor([["woesj"]], { lyn: "vee", krag: 0.5, rus: 0.8 });
     if (!ev || (ev.type === "click" && ev.detail === 0)) { // sleutelbord: alles gelyk
       oor.clear();
       klaar = true;
@@ -203,7 +210,7 @@ function mis({ fog, optional_text }, adres) {
       const x = van.x + ((p.x - van.x) * i) / stappe, y = van.y + ((p.y - van.y) * i) / stappe;
       vee(x, y);
       for (const s of oor) {
-        if (Math.hypot((s.x / 100) * B - x, (s.y / 100) * B - y) < B * 0.1) { oor.delete(s); laaste = s.text; }
+        if (Math.hypot((s.x / 100) * B - x, (s.y / 100) * B - y) < B * 0.1) { oor.delete(s); laaste = s.text; klank[s.sound ?? "vind"](); }
       }
     }
     vorige = p;
@@ -228,16 +235,17 @@ function hoewe({ hooves, says }) {
     const beurt = n++ % says.length;
     laaste = says[beurt];
     const [x, y] = hooves.spots[beurt];
-    const klank = document.createElement("span");
-    klank.className = "klank";
-    klank.textContent = hooves.sounds[beurt];
-    klank.style.cssText = `left:${x}%;top:${y - 26}%`;
+    const woord = document.createElement("span");
+    woord.className = "klank";
+    woord.textContent = hooves.sounds[beurt];
+    woord.style.cssText = `left:${x}%;top:${y - 26}%`;
+    laatHoor(Array(4).fill(["perde", 3]), { lyn: "raak", krag: 1 - beurt * 0.22 }); // hulle jaag al hoe verder weg
     const stof = hooves.spots.map(([sx, sy]) => {
       const p = document.createElement("i");
       p.style.cssText = `left:${sx}%;top:${sy}%`;
       return p;
     });
-    for (const d of [...stof, klank]) {
+    for (const d of [...stof, woord]) {
       e.append(d);
       if (beweeg()) d.addEventListener("animationend", () => d.remove());
       else setTimeout(() => d.remove(), 1800);
@@ -254,6 +262,7 @@ function fluister({ whisper }) {
   e.setAttribute("role", "status");
   e.raakEffek = () => {
     if (e.firstChild) return;
+    klank.sjuut();
     const b = document.createElement("p");
     b.className = "borrel kaptein";
     b.textContent = `“${whisper}”`;
@@ -292,7 +301,10 @@ function pakkie({ paper, optional_text, book }, adres) {
     const nou = performance.now();
     if (laaste && nou - laas < 600) return laaste; // een vee blaai net een keer
     laas = nou;
-    laaste = blaai && e.classList.contains("oop") ? blaai() : optional_text;
+    const oop = e.classList.contains("oop");
+    if (!oop) laatHoor([["ritsel"], ["ritsel"]]);
+    else if (blaai) klank.blaai();
+    laaste = blaai && oop ? blaai() : optional_text;
     e.classList.add("oop");
     return laaste;
   };
@@ -334,8 +346,8 @@ function boek(e, { pages, by, next, last, closed }) {
 
 const EFFEKTE = {
   lig: () => maak("div", "warmlig"), sneeu, spoor: (toneel, gids) => spoor(toneel, gids, sneeu), gloei, wedstryd, mis, hoewe, fluister, pakkie, klop, masjien, harte, lantern,
-  rookweg: komEnGaan("rookweg", "waai", "groei"),
-  hoedrol: komEnGaan("hoedrol", "rol", "terug"),
+  rookweg: komEnGaan("rookweg", "waai", "groei", () => laatHoor([["wind"], ["poef"]], { lyn: "raak" })),
+  hoedrol: komEnGaan("hoedrol", "rol", "terug", () => klank.rol()),
 };
 
 export const effek = (naam, toneel, adres) => (EFFEKTE[naam] ? EFFEKTE[naam](toneel, adres) : null);

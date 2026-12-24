@@ -2,6 +2,9 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "japie-greyling",
+  "sounds": {
+    "doef": "perde"
+  },
   "title": "Japie Greyling",
   "subtitle": "’n Seun wat nie wou sê nie",
   "kind_label": "Ware verhaal",
@@ -227,6 +230,330 @@
       ],
       "temporary": false,
       "cutout": true
+    },
+    {
+      "id": "po-grond",
+      "source_filename": "02_Die_plaas_voor_sonop.png en 03_Ruiters_in_die_donker.png",
+      "web_filename": "10_Padoop_grond.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Agtergrond vir “Maak die pad oop!”, uit die storie se prente gesny (5_prente_uit_verhaal.py).",
+      "files": [
+        {
+          "file": "10_Padoop_grond-800.webp",
+          "width": 800,
+          "height": 867
+        }
+      ],
+      "temporary": false,
+      "cutout": false
+    },
+    {
+      "id": "po-hooi",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_hooi.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_hooi-256.webp",
+          "width": 256,
+          "height": 128
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-hooi1",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_hooi1.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_hooi1-128.webp",
+          "width": 128,
+          "height": 120
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-hooi_s",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_hooi_s.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_hooi_s-128.webp",
+          "width": 128,
+          "height": 256
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-hout",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_hout.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_hout-384.webp",
+          "width": 384,
+          "height": 128
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-hout_s",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_hout_s.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_hout_s-128.webp",
+          "width": 128,
+          "height": 384
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-klip",
+      "source_filename": "02_Die_plaas_voor_sonop.png en 03_Ruiters_in_die_donker.png",
+      "web_filename": "10_Padoop_klip.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Klipheining vir “Maak die pad oop!”, uit die storie se prente gesny (5_prente_uit_verhaal.py).",
+      "files": [
+        {
+          "file": "10_Padoop_klip-295.webp",
+          "width": 295,
+          "height": 138
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-pa",
+      "source_filename": "02_Die_plaas_voor_sonop.png en 03_Ruiters_in_die_donker.png",
+      "web_filename": "10_Padoop_pa.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Pa op sy perd vir “Maak die pad oop!”, uit die storie se prente gesny (5_prente_uit_verhaal.py).",
+      "files": [
+        {
+          "file": "10_Padoop_pa-147.webp",
+          "width": 147,
+          "height": 287
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-r1",
+      "source_filename": "02_Die_plaas_voor_sonop.png en 03_Ruiters_in_die_donker.png",
+      "web_filename": "10_Padoop_r1.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Ruiter vir “Maak die pad oop!”, uit die storie se prente gesny (5_prente_uit_verhaal.py).",
+      "files": [
+        {
+          "file": "10_Padoop_r1-121.webp",
+          "width": 121,
+          "height": 190
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-r2",
+      "source_filename": "02_Die_plaas_voor_sonop.png en 03_Ruiters_in_die_donker.png",
+      "web_filename": "10_Padoop_r2.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Ruiter vir “Maak die pad oop!”, uit die storie se prente gesny (5_prente_uit_verhaal.py).",
+      "files": [
+        {
+          "file": "10_Padoop_r2-114.webp",
+          "width": 114,
+          "height": 190
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-r3",
+      "source_filename": "02_Die_plaas_voor_sonop.png en 03_Ruiters_in_die_donker.png",
+      "web_filename": "10_Padoop_r3.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Ruiter vir “Maak die pad oop!”, uit die storie se prente gesny (5_prente_uit_verhaal.py).",
+      "files": [
+        {
+          "file": "10_Padoop_r3-114.webp",
+          "width": 114,
+          "height": 190
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-strook",
+      "source_filename": "02_Die_plaas_voor_sonop.png en 03_Ruiters_in_die_donker.png",
+      "web_filename": "10_Padoop_strook.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Lug, huis en veld vir “Maak die pad oop!”, uit die storie se prente gesny (5_prente_uit_verhaal.py).",
+      "files": [
+        {
+          "file": "10_Padoop_strook-1000.webp",
+          "width": 1000,
+          "height": 430
+        }
+      ],
+      "temporary": false,
+      "cutout": false
+    },
+    {
+      "id": "po-trog",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_trog.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_trog-256.webp",
+          "width": 256,
+          "height": 128
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-trog_s",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_trog_s.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_trog_s-128.webp",
+          "width": 128,
+          "height": 256
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-vate",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_vate.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_vate-256.webp",
+          "width": 256,
+          "height": 128
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-vate_s",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_vate_s.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_vate_s-128.webp",
+          "width": 128,
+          "height": 256
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-wa",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_wa.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_wa-384.webp",
+          "width": 384,
+          "height": 128
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "po-wa_s",
+      "source_filename": "3_teken.js",
+      "web_filename": "10_Padoop_wa_s.webp",
+      "used_in": [
+        "perde"
+      ],
+      "note": "Vir “Maak die pad oop!”, met kode geteken (3_teken.js en 4_afrond.py).",
+      "files": [
+        {
+          "file": "10_Padoop_wa_s-128.webp",
+          "width": 128,
+          "height": 384
+        }
+      ],
+      "temporary": false,
+      "cutout": true
     }
   ],
   "scenes": [
@@ -293,6 +620,9 @@
         "zoom": 1
       },
       "alt": "Drie ruiters jaag in die donker oor ’n bult weg van die plaashuis.",
+      "arrive": {
+        "sound": "galop"
+      },
       "hooves": {
         "spots": [
           [
@@ -318,7 +648,38 @@
         "Doef-doef! Daar gaan Pa.",
         "Doef-doef! Vinnig, oor die bult!",
         "Kedoef! Hulle is amper weg."
-      ]
+      ],
+      "think": {
+        "kind": "padoop",
+        "label": "Dinkspeletjie",
+        "title": "Maak die pad oop!",
+        "safety": null,
+        "words": {
+          "levels": {
+            "maklik": "Maklik",
+            "medium": "Medium",
+            "moeilik": "Moeilik"
+          },
+          "pick": "Hoe moeilik?",
+          "board": "Die vol werf in die donker. Pa se perd wag onder, en die hek is bo.",
+          "horse": "Pa op sy perd. Hy wag dat die pad oop is.",
+          "things": {
+            "wa": "Die ossewa",
+            "hout": "Die houtstapel",
+            "hooi": "Twee hooibale",
+            "vate": "Twee vate",
+            "trog": "Die watertrog"
+          },
+          "start": "Maak die pad oop vir Pa!",
+          "show": "Kyk, so skuif jy dit.",
+          "blocked": "Die perd wil loop, maar daar is goed in die pad!",
+          "stuck": "Dit sit vas. Skuif eers iets anders.",
+          "done": "Die pad is oop! Doef-doef, daar gaan Pa!",
+          "help": "Wys my",
+          "restart": "Begin oor",
+          "another": "Nog een"
+        }
+      }
     },
     {
       "id": "soldate",
@@ -383,6 +744,7 @@
           },
           {
             "id": "perd",
+            "sound": "proes",
             "label": "die kaptein se bruin perd",
             "x": 72,
             "y": 44,
@@ -700,6 +1062,7 @@
     "Japie het ’n geheim bewaar om ander te beskerm. ’n Kind moet ook weet dat ’n geheim wat hom bang maak of seermaak, altyd vertel mag word. Daarom eindig die storie daarmee. Kinders in Suid-Afrika kan Childline gratis bel by 116.",
     "Volgens een bron het Japie gevra dat sy storie nooit as propaganda teen die Britte gebruik word nie. Ons probeer dit so vertel.",
     "Die speletjies is opsioneel en ’n kind kan nie verloor nie. By die muur is daar geen speletjie nie, net ’n uitnodiging om soos Japie te staan. Slaan dit gerus oor.",
+    "Die bronne vertel dat Japie se pa en twee ander ruiters net betyds weggejaag het. Dat die werf vol goed gestaan het, het ons vir “Maak die pad oop!” uitgedink. Kyk gerus eers of jou kind dit sonder hulp regkry.",
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die klanke en die verteltrant is ons s’n. Die prente is met KI gemaak. Ons weet nie hoe Japie, die kaptein of die huis regtig gelyk het nie."
   ],

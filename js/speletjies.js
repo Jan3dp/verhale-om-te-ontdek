@@ -1,6 +1,7 @@
 // Opsionele speletjies. Geen tyd, punte of straf nie, en die uitkoms is altyd dieselfde.
 import { el } from "./gedeel.js";
 import * as voorlees from "./voorlees.js";
+import { klank, speel } from "./klank.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
@@ -95,6 +96,7 @@ export function kyksoek(toneel, raam) {
     for (const k of raak) k.addEventListener("click", () => {
       for (const p of plekke) p.classList.add("gevind");
       oor.delete(item);
+      klank[item.sound ?? "vind"]();
       const [volgende] = oor;
       pil.textContent = `${item.text} ${volgende ? f.next.replace("{}", volgende.label) : f.done}`;
     });
@@ -162,6 +164,7 @@ export function reddingspel(toneel, raam, adres) {
     if (rit === g.trips) return;
     if (!saam && byDieSkip(plek)) {
       saam = true;
+      klank.klik();
       taal.textContent = g.at_ship[Math.round(swaar * (g.at_ship.length - 1))];
       wys();
     } else if (saam && byDieStrand(plek)) {
@@ -171,6 +174,7 @@ export function reddingspel(toneel, raam, adres) {
         merkKlaar(knop);
         doel = null;
       }
+      klank.vind();
       taal.textContent = g.counts[rit - 1];
       wys();
     }
@@ -183,9 +187,11 @@ export function reddingspel(toneel, raam, adres) {
     skuif(STRAND);
     wys();
   }
+  const plas = () => speel([["plas"], ["plas"], ["plas"]], { lyn: "swem", krag: 0.6, rus: 1.5 });
   function swem() {
     if (tog || rit === g.trips) return;
     doel = null;
+    plas();
     const na = saam ? STRAND : SKIP;
     if (!beweeg()) { skuif(na); kyk(); return; }
     tog = { van: plek, na, t: 0 };
@@ -264,6 +270,7 @@ export function reddingspel(toneel, raam, adres) {
     const dx = ev.clientX - greep.x, dy = ev.clientY - greep.y;
     if (!greep.geskuif && Math.hypot(dx, dy) < 6) return;
     greep.geskuif = true;
+    plas();
     doel = { x: klem(greep.van.x + (dx / greep.r.width) * 100, 17, 78), y: klem(greep.van.y + (dy / greep.r.height) * 100, 38, 78) };
     if (beweeg()) return wek();
     skuif(doel);
@@ -371,6 +378,7 @@ export function beesspel(toneel, raam, adres) {
     cancelAnimationFrame(besig);
     const koei = koeie[nr];
     koei.classList.remove("wag", "vas");
+    speel(Array(5).fill(["pote"]), { lyn: "pote", krag: 0.6 });
     plek = { x: parseFloat(koei.style.left), y: parseFloat(koei.style.top) };
     const [x, y, b] = STAANPLEKKE[nr];
     const pad = byDieHek(plek) ? [plek] : [plek, { x: 58, y: 66 }];
@@ -379,6 +387,7 @@ export function beesspel(toneel, raam, adres) {
       nr += 1;
       if (nr === totaal) merkKlaar(knop);
       taal.textContent = g.counts[nr - 1];
+      klank.moe(nr === totaal ? 1 : 0.7);
       wys();
       if (nr < totaal) kom();
     });
@@ -472,6 +481,7 @@ export function dekspel(toneel, raam, adres) {
     if (wolk || nr === totaal) return;
     raam.vlaag?.();
     nr += 1;
+    speel(nr === totaal ? [["fladder"], ["fladder"], ["helder"]] : [["wind"]], { lyn: "raak" });
     if (nr === totaal) merkKlaar(knop);
     taal.textContent = g.counts[nr - 1];
     wys();
@@ -549,6 +559,7 @@ export function vraespel(toneel, raam) {
   function telSaam() {
     tel += 1;
     if (tel > g.numbers.length) return antwoord();
+    klank.klik();
     borrel.className = "borrel seun tel";
     borrel.textContent = `${g.numbers[tel - 1]} …`;
     if (tel === g.numbers.length) knop.textContent = g.tell;
@@ -564,6 +575,7 @@ export function vraespel(toneel, raam) {
       const b = el("button", { class: "antwoord", type: "button", "aria-pressed": "false", text: k.label });
       b.addEventListener("click", () => {
         voorlees.stop();
+        klank.klik();
         for (const a of keuses.querySelectorAll(".antwoord")) {
           a.disabled = true;
           a.setAttribute("aria-pressed", String(a === b));
@@ -627,6 +639,7 @@ export function volgordespel(g, adres) {
           return;
         }
         volgende += 1;
+        klank[volgende === g.items.length ? "helder" : "vind"]();
         const plek = lys.children[nr];
         plek.classList.add("vol");
         plek.append(prent(item), el("p", { text: item.text }));

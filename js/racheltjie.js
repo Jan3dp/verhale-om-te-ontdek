@@ -1,5 +1,6 @@
 // Net vir Racheltjie de Beer: die karos, die spore in die sneeu, die oefening en die vraag oor die kalfie.
 import { el } from "./gedeel.js";
+import { klank } from "./klank.js";
 
 /** Spore wat vanself toesneeu, of die kind nou daaraan raak of nie. ’n Vinger laat hulle net saggies gloei.
  *  Die uitkoms is altyd dieselfde: die kind lei niemand verkeerd nie en kan ook niks verander nie. */
@@ -140,6 +141,7 @@ export function oefenspel(toneel, raam) {
       tel(0);
     } else if (s.calls) {
       for (const l of ligte[roepe]) l.classList.add("aan");
+      klank.gloei();
       const teks = s.calls[roepe];
       roepe += 1;
       if (roepe === s.calls.length) nr += 1;
@@ -182,6 +184,7 @@ export function karossoek(toneel, raam, gids, kyksoek) {
     om = true;
     raam.classList.add("karosom");
     plaas(k.home, 1);
+    klank.fladder(0.5);
     for (const v of vind) v.hidden = false;
     vind[0].click(); // merk dit as gevind en sê die woorde
     if (document.activeElement === karos) laag.querySelector(".vind:not(.gevind)")?.focus({ preventScroll: true });
@@ -228,6 +231,7 @@ export function wonder(w, gids) {
     b.addEventListener("click", () => {
       for (const a of knoppe) a.setAttribute("aria-pressed", String(a === b));
       antwoord.textContent = v.reply;
+      klank.klik();
     });
     return b;
   });

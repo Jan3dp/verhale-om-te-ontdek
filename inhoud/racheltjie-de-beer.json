@@ -2,6 +2,9 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "racheltjie-de-beer",
+  "sounds": {
+    "klop": "pote"
+  },
   "title": "Racheltjie de Beer",
   "subtitle": "’n Ou storie oor ’n sussie se liefde",
   "kind_label": "Ou storie",
@@ -369,6 +372,888 @@
       ],
       "temporary": false,
       "cutout": true
+    },
+    {
+      "id": "muur-kinders",
+      "source_filename": "02_racheltjie_en_boetie.png",
+      "web_filename": "17_Muurkinders.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Racheltjie en Boetie bo die muur; uit 02 gesny.",
+      "files": [
+        {
+          "file": "17_Muurkinders-1000.webp",
+          "width": 1000,
+          "height": 600
+        }
+      ],
+      "temporary": false,
+      "cutout": false
+    },
+    {
+      "id": "muur-kraal",
+      "source_filename": "01_werf.png",
+      "web_filename": "18_Muurkraal.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Wat ’n mens deur die gat sien; uit 01 gesny.",
+      "files": [
+        {
+          "file": "18_Muurkraal-795.webp",
+          "width": 795,
+          "height": 540
+        }
+      ],
+      "temporary": false,
+      "cutout": false
+    },
+    {
+      "id": "muur-gras",
+      "source_filename": "01_werf.png",
+      "web_filename": "19_Muurgras.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Gras waar die los klippe lê.",
+      "files": [
+        {
+          "file": "19_Muurgras-750.webp",
+          "width": 750,
+          "height": 420
+        }
+      ],
+      "temporary": false,
+      "cutout": false
+    },
+    {
+      "id": "klip-i2-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_i2_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_i2_0-252.webp",
+          "width": 252,
+          "height": 140
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-i2-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_i2_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_i2_1-140.webp",
+          "width": 140,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-i3-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_i3_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_i3_0-364.webp",
+          "width": 364,
+          "height": 140
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-i3-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_i3_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_i3_1-140.webp",
+          "width": 140,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-j4-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_j4_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_j4_0-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-j4-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_j4_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_j4_1-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-j4-2",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_j4_2.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_j4_2-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-j4-3",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_j4_3.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_j4_3-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-k1-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_k1_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_k1_0-140.webp",
+          "width": 140,
+          "height": 140
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-l3-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_l3_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_l3_0-252.webp",
+          "width": 252,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-l3-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_l3_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_l3_1-252.webp",
+          "width": 252,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-l3-2",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_l3_2.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_l3_2-252.webp",
+          "width": 252,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-l3-3",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_l3_3.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_l3_3-252.webp",
+          "width": 252,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-l4-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_l4_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_l4_0-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-l4-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_l4_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_l4_1-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-l4-2",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_l4_2.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_l4_2-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-l4-3",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_l4_3.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_l4_3-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-o4-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_o4_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_o4_0-252.webp",
+          "width": 252,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-p5-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_p5_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_p5_0-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-p5-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_p5_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_p5_1-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-p5-2",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_p5_2.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_p5_2-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-p5-3",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_p5_3.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_p5_3-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-q5-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_q5_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_q5_0-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-q5-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_q5_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_q5_1-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-q5-2",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_q5_2.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_q5_2-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-q5-3",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_q5_3.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_q5_3-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-s4-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_s4_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_s4_0-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-s4-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_s4_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_s4_1-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-t4-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_t4_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_t4_0-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-t4-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_t4_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_t4_1-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-t4-2",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_t4_2.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_t4_2-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-t4-3",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_t4_3.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_t4_3-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-u5-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_u5_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_u5_0-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-u5-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_u5_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_u5_1-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-u5-2",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_u5_2.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_u5_2-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-u5-3",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_u5_3.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_u5_3-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-v5-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_v5_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_v5_0-364.webp",
+          "width": 364,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-v5-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_v5_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_v5_1-364.webp",
+          "width": 364,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-v5-2",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_v5_2.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_v5_2-364.webp",
+          "width": 364,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-v5-3",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_v5_3.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_v5_3-364.webp",
+          "width": 364,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-w5-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_w5_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_w5_0-364.webp",
+          "width": 364,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-w5-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_w5_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_w5_1-364.webp",
+          "width": 364,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-w5-2",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_w5_2.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_w5_2-364.webp",
+          "width": 364,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-w5-3",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_w5_3.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_w5_3-364.webp",
+          "width": 364,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-z4-0",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_z4_0.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_z4_0-364.webp",
+          "width": 364,
+          "height": 252
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "klip-z4-1",
+      "source_filename": "01_werf.png en 02_racheltjie_en_boetie.png",
+      "web_filename": "20_Klip_z4_1.webp",
+      "used_in": [
+        "kraal"
+      ],
+      "note": "Klip vir “Pak die kraalmuur”, met 5_klippe.py gemaak.",
+      "files": [
+        {
+          "file": "20_Klip_z4_1-252.webp",
+          "width": 252,
+          "height": 364
+        }
+      ],
+      "temporary": false,
+      "cutout": true
     }
   ],
   "scenes": [
@@ -401,7 +1286,7 @@
       "id": "kraal",
       "title": "Kraal toe!",
       "screen_text": "Al die beeste moet in die kraal kom. Een kalfie is weg.",
-      "narration": "“Moe-oe-oe!” roep die koeie. Almal op die plaas help. Die lammers word huis toe gedra. Die beeste moet kraal toe, voor die storm hier is.\n\nRacheltjie weet hoe. Sy kan beeste aanja, en sy kan melk ook. *Klop, klop, klop* gaan die pote oor die harde grond.\n\nMaar wag. Een koei kom alleen aan. Sy het vandag ’n kalfie gekry, daar buite in die veld. Waar is die kalfie nou?",
+      "narration": "“*Moe-oe-oe!*” roep die koeie. Almal op die plaas help. Die lammers word huis toe gedra. Die beeste moet kraal toe, voor die storm hier is.\n\nRacheltjie weet hoe. Sy kan beeste aanja, en sy kan melk ook. *Klop, klop, klop* gaan die pote oor die harde grond.\n\nMaar wag. Een koei kom alleen aan. Sy het vandag ’n kalfie gekry, daar buite in die veld. Waar is die kalfie nou?",
       "asset_id": "werf",
       "interaction": "Beesspeletjie: die kind skuif tien koeie een vir een by die hek in, of druk die knoppie. Kan nie misluk nie; geen tyd, punte of straf nie. Die tiende koei se kalfie is weg. Die getal tien is vir die telwerk, nie uit die bron nie.",
       "hint": "Bring die beeste kraal toe. Tel saam!",
@@ -452,6 +1337,45 @@
         ],
         "label": "{} koeie is in die kraal",
         "safety": "Dit is net ’n speletjie. By regte beeste bly ons altyd by ’n grootmens."
+      },
+      "think": {
+        "kind": "kraalmuur",
+        "label": "Dinkspeletjie",
+        "title": "Pak die kraalmuur",
+        "safety": null,
+        "words": {
+          "start": "Oeps, daar is ’n gat in die kraalmuur! Help Racheltjie en Boetie om dit toe te pak voor die storm kom.",
+          "pick": "Kies hoe moeilik",
+          "board": "Die kraalmuur met ’n gat in",
+          "levels": {
+            "maklik": {
+              "label": "Maklik",
+              "start": "Sleep elke klip na sy plek in die gat. Een klip lê skeef: tik daarop, dan draai hy."
+            },
+            "medium": {
+              "label": "Medium",
+              "start": "Sleep die klippe in die gat. Tik op ’n klip om hom te draai."
+            },
+            "moeilik": {
+              "label": "Moeilik",
+              "start": "Al ses klippe moet in. Kyk mooi na die hoeke voor jy pak!"
+            }
+          },
+          "fits": "Mooi, daardie klip lê vas!",
+          "last": "Nog net een klip!",
+          "nofit": "Daar pas hy nie. Draai hom, of probeer ’n ander plek.",
+          "help": "Boetie, help!",
+          "helped": "Boetie het een klip ingepas.",
+          "moved": "Boetie het ’n paar klippe uitgehaal en een reg ingepas.",
+          "restart": "Begin weer",
+          "other": "Ander vlak",
+          "harder": "Probeer",
+          "again": "Nog ’n muur",
+          "stone": "Klip {n}, {t}. Enter draai, pyltjies skuif.",
+          "placed": "in die muur",
+          "loose": "op die gras",
+          "done": "Die muur is heel! Nou is die beeste veilig in die kraal."
+        }
       }
     },
     {
@@ -927,6 +1851,7 @@
     "By “En die kalfie?” is daar geen regte antwoord nie, want die ou storie sê nie. Luister net na jou kind se eie storie. As jou kind vra of dit so gebeur het, sê gerus: “Ons weet nie, maar ek hou van jou storie.”",
     "By Marais is dit een van die swart werkers op die plaas wat die spore volg en die kinders kry. Ons het hom behou, sonder die kwetsende woorde van die ou teks.",
     "Die speletjies is opsioneel en ’n kind kan nie verloor nie. Die tien koeie is net vir die telwerk; die ou storie noem nie ’n getal nie. By die miershoop en die hartseer oggend is daar geen speletjie nie.",
+    "“Pak die kraalmuur” is ’n legkaart met klippe. Elke muur kan reg kom, en “Boetie, help!” pas altyd een klip in. Die gat in die muur is ons eie idee; dit staan nie in die ou storie nie.",
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die klanke en die verteltrant is ons s’n. Die prente is met KI gemaak."
   ],

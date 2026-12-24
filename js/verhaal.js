@@ -2,12 +2,19 @@
 import { el, laai, lees, stoor, wortel } from "./gedeel.js";
 import { effek } from "./effekte.js";
 import * as voorlees from "./voorlees.js";
+import { klank, speel } from "./klank.js";
+import { klankskakel, klankwoord, vanself } from "./klankwoord.js";
 import { beesspel, dekspel, kyksoek, reddingspel, swemtoneel, volgordespel, vraespel } from "./speletjies.js";
 import { leef } from "./lewend.js";
 import { hartspel } from "./hart.js";
+import { kamer } from "./kamer.js";
+import { dinkspel } from "./dinkspel.js";
 import { karossoek, oefenspel, wonder } from "./racheltjie.js";
 
 const SPELE = { kraal: beesspel, dek: dekspel, vrae: vraespel, hart: hartspel, oefening: oefenspel };
+addEventListener("beforeinstallprompt", (e) => e.preventDefault()); // geen “installeer”-balk in ’n verhaal nie; js/installeer.js doen dit
+// Tonele sonder eie effek-kode: wat ’n mens hoor as die kind die prent raak of vee.
+const RAAKKLANK = { wind: ["wind", 2.2], streel: ["proes", 1.2], lig: ["gloei", 1] };
 let id, main, beeldgids; // word deur bou() gestel
 const klem = (v, laag, hoog) => Math.min(hoog, Math.max(laag, v));
 
@@ -73,16 +80,17 @@ function maakKeuses(toneel, antwoord) {
     b.addEventListener("click", () => {
       for (const ander of ry.children) ander.setAttribute("aria-pressed", String(ander === b));
       antwoord.textContent = k.reply;
+      klank[k.sound ?? "klik"]();
     });
     ry.append(b);
   }
   return ry;
 }
 
-/** Alinea’s uit gewone teks; *klankwoorde* kry hul eie styl. */
-function vertelling(teks) {
+/** Alinea’s uit gewone teks; *klankwoorde* kry hul eie styl en klank. */
+function vertelling(teks, klanke) {
   return el("div", { class: "vertel" }, ...teks.split("\n\n").map((alinea) =>
-    el("p", {}, ...alinea.split(/\*(.+?)\*/).map((deel, i) => (i % 2 ? el("em", { class: "klank", text: deel }) : deel)))));
+    el("p", {}, ...alinea.split(/\*(.+?)\*/).map((deel, i) => (i % 2 ? klankwoord(deel, klanke) : deel)))));
 }
 
 function luisterknop(toneel) {
@@ -100,7 +108,7 @@ function luisterknop(toneel) {
   return b;
 }
 
-function maakToneel(toneel, bates, nommer) {
+function maakToneel(toneel, bates, nommer, klanke) {
   const bate = bates.get(toneel.asset_id);
   const gids = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
   const raam = prent(toneel, bate, nommer === 0, gids);
@@ -108,9 +116,10 @@ function maakToneel(toneel, bates, nommer) {
   const teks = el("div", { class: "teks" },
     el("h2", { id: kopId, tabindex: "-1", text: toneel.title }),
     el("p", { class: "skerm", text: toneel.screen_text }),
-    vertelling(toneel.narration),
+    vertelling(toneel.narration, { ...klanke, ...toneel.sounds }),
     luisterknop(toneel));
   const antwoord = el("p", { class: "ontdekking", "aria-live": "polite" });
+  const oorneem = toneel.arrive ? vanself(raam, toneel.arrive) : null;
 
   if (toneel.game) {
     const spel = el("div", { class: "spel" }, raam, el("div", { class: "teks" }, ...(SPELE[toneel.game.kind] ?? reddingspel)(toneel, raam, gids)));
@@ -127,6 +136,8 @@ function maakToneel(toneel, bates, nommer) {
     teks.append(el("p", { class: "ontdekking", text: toneel.optional_text }));
     const soek = el("div", { class: "soekblok" }, raam, toneel.dress ? karossoek(toneel, raam, gids, kyksoek) : kyksoek(toneel, raam));
     return el("section", { id: toneel.id, class: `toneel ${toneel.id}`, "aria-labelledby": kopId }, soek, teks);
+  } else if (toneel.room) {
+    kamer(toneel, raam, gids);
   } else if (!toneel.effect && !toneel.swim) {
     teks.append(el("p", { class: "ontdekking", text: toneel.optional_text }), el("p", { class: "wenk stil", text: toneel.hint }));
   } else {
@@ -138,6 +149,9 @@ function maakToneel(toneel, bates, nommer) {
     if (toneel.calm) teks.append(el("p", { class: "ontdekking", text: toneel.optional_text }));
     const ontdek = (vanvoor, ev) => {
       if (!toneel.calm) raam.vlaag?.();
+      oorneem?.();
+      const [naam, rus] = RAAKKLANK[toneel.effect] ?? [];
+      if (naam) speel([[naam]], { lyn: "raak", rus });
       const sê = raam.raakEffek?.(ev) ?? toneel.optional_text;
       const art = raak.closest("section");
       if (vanvoor) {
@@ -158,11 +172,22 @@ function maakToneel(toneel, bates, nommer) {
     for (const s of ["pointerup", "pointercancel", "pointerleave"]) raak.addEventListener(s, () => { veeg = null; });
     raak.addEventListener("click", (ev) => {
       swem?.();
+      if (swem) speel(Array(8).fill(["plas"]), { lyn: "raak", krag: 0.7, wag: 0.5 });
       ontdek(true, ev);
       if (ev.detail > 0 && !toneel.calm) rimpel(raam, ev);
     });
   }
   return el("section", { id: toneel.id, class: `toneel ${toneel.id}`, "aria-labelledby": kopId }, raam, teks);
+}
+
+/** ’n Ou aflaai kan nuwe kode by ou teks kry. Wys dan net die prent en storie, eerder as om die hele verhaal te laat val. */
+function veiligToneel(toneel, bates, nommer, klanke) {
+  try {
+    return maakToneel(toneel, bates, nommer, klanke);
+  } catch (fout) {
+    console.warn(`Toneel ${toneel.id} wys sonder sy speletjie:`, fout);
+    return maakToneel({ ...toneel, effect: null, swim: null, game: null, find: null, room: null }, bates, nommer, klanke);
+  }
 }
 
 function rimpel(raam, ev) {
@@ -214,15 +239,19 @@ function maakEinde(d, tonele) {
   return einde;
 }
 
+// Waar “Vir grootmense” staan: true = bo, by die begin van die verhaal; false = heel onder, ná die einde.
+const GROOTMENSE_BO = true;
+
 function maakGrootmense(d) {
   return el("details", { class: "grootmense" },
-    el("summary", { text: "Vir grootmense" }),
+    el("summary", { text: GROOTMENSE_BO ? "Vir grootmense: meer oor die verhaal" : "Vir grootmense" }),
     ...d.caregiver_info.map((t) => el("p", { text: t })),
     el("p", { text: "Bronne wat ons gebruik het:" }),
     el("ul", {}, ...d.source_names.map((b) => el("li", { text: b }))));
 }
 
 function skakelaars() {
+  klankskakel();
   const html = document.documentElement;
   const stil = matchMedia("(prefers-reduced-motion: reduce)");
   const beweging = document.getElementById("beweging");
@@ -263,7 +292,10 @@ export async function bou(verhaalId, houer) {
   try {
     const d = await laai(`inhoud/${id}.json`);
     const bates = new Map(d.assets.map((a) => [a.id, a]));
-    const tonele = d.scenes.map((t, i) => maakToneel(t, bates, i));
+    const adres = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
+    const tonele = d.scenes.map((t, i) => veiligToneel(t, bates, i, d.sounds));
+    // ’n Dinkspeletjie staan as ’n eie blok reg ná sy toneel.
+    const blokke = tonele.flatMap((t, i) => [t, d.scenes[i].think ? dinkspel(d.scenes[i].think, adres) : null]);
     main.append(...[
       el("section", { class: "begin" },
         el("img", { src: beeldgids + d.badge_asset, alt: d.badge_alt, width: 440, height: 440 }),
@@ -271,9 +303,12 @@ export async function bou(verhaalId, houer) {
         d.kind_label ? el("p", { class: "etiket", text: d.kind_label }) : null,
         el("p", { class: "onder", text: d.subtitle }),
         el("p", { class: "nota" }, el("strong", { text: "Vir grootmense: " }), d.caregiver_note),
-        el("a", { class: "groot", href: `#${d.scenes[0].id}`, text: "Begin die verhaal" })),
-      ...tonele, d.wonder ? wonder(d.wonder, (naam) => beeldgids + bates.get(naam).files.at(-1).file) : null, d.order_game ? volgordespel(d.order_game, (naam) => beeldgids + bates.get(naam).files[0].file) : null, maakEinde(d, tonele), maakGrootmense(d),
+        el("a", { class: "groot", href: `#${d.scenes[0].id}`, text: "Begin die verhaal" }),
+        GROOTMENSE_BO ? maakGrootmense(d) : null),
+      ...blokke, d.wonder ? wonder(d.wonder, (naam) => beeldgids + bates.get(naam).files.at(-1).file) : null, d.order_game ? volgordespel(d.order_game, (naam) => beeldgids + bates.get(naam).files[0].file) : null, maakEinde(d, tonele), GROOTMENSE_BO ? null : maakGrootmense(d),
     ].filter(Boolean));
+    // Die luidspreker wys net waar daar iets is om te hoor.
+    document.getElementById("klank")?.toggleAttribute("hidden", !main.querySelector(".hoorbaar") && !d.scenes.some((t) => t.room?.piano));
   } catch (fout) {
     console.error(fout);
     main.append(el("p", { class: "nota", role: "alert", text: "Die verhaal wil nie nou oopmaak nie. Probeer asseblief weer." }));

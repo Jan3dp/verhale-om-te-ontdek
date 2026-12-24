@@ -81,10 +81,11 @@ export async function veeUit(id) {
   for (const n of await caches.keys()) if (n.startsWith(kasnaam(id, ""))) await caches.delete(n);
 }
 
-/** Hou die blaaie en teks van afgelaaide verhale by. Prente word nooit vanself weer gelaai nie. */
-export async function houBy() {
+/** Hou die blaaie en teks van afgelaaide verhale by. Prente word nooit vanself weer gelaai nie.
+    `app`: oopgemaak vanaf die tuisskerm. Dan moet die tuisblad ook sonder afgelaaide verhale vanlyn oopmaak. */
+export async function houBy(app = false) {
   const { skil, stories } = await kryPlan();
-  if (!(await caches.keys()).some((n) => n.startsWith(`${VOOR}storie:`))) return;
+  if (!app && !(await caches.keys()).some((n) => n.startsWith(`${VOOR}storie:`))) return;
   await registreer();
   if (await heel(SKIL + skil.weergawe)) return;
   for (const [id, s] of Object.entries(stories)) {

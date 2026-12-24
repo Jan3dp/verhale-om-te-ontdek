@@ -363,6 +363,78 @@
       ],
       "temporary": false,
       "cutout": true
+    },
+    {
+      "id": "branders",
+      "source_filename": "06_see_en_skip.png",
+      "web_filename": "18_Branders.webp",
+      "used_in": [
+        "redding"
+      ],
+      "note": "Agtergrond vir “Pad deur die branders”; uit 06 gesny en vergroot.",
+      "files": [
+        {
+          "file": "18_Branders-1180.webp",
+          "width": 1180,
+          "height": 1648
+        }
+      ],
+      "temporary": false,
+      "cutout": false
+    },
+    {
+      "id": "rots-een",
+      "source_filename": "van-hunks/02_Die_kaal_berg.png",
+      "web_filename": "19_Rots_een.webp",
+      "used_in": [
+        "redding"
+      ],
+      "note": "Rots uit Van Hunks se kaal berg gesny.",
+      "files": [
+        {
+          "file": "19_Rots_een-197.webp",
+          "width": 197,
+          "height": 76
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "rots-twee",
+      "source_filename": "van-hunks/02_Die_kaal_berg.png",
+      "web_filename": "19_Rots_twee.webp",
+      "used_in": [
+        "redding"
+      ],
+      "note": "Rots uit Van Hunks se kaal berg gesny.",
+      "files": [
+        {
+          "file": "19_Rots_twee-121.webp",
+          "width": 121,
+          "height": 28
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "rots-drie",
+      "source_filename": "van-hunks/02_Die_kaal_berg.png",
+      "web_filename": "19_Rots_drie.webp",
+      "used_in": [
+        "redding"
+      ],
+      "note": "Rots uit Van Hunks se kaal berg gesny.",
+      "files": [
+        {
+          "file": "19_Rots_drie-238.webp",
+          "width": 238,
+          "height": 49
+        }
+      ],
+      "temporary": false,
+      "cutout": true
     }
   ],
   "scenes": [
@@ -536,11 +608,11 @@
       "id": "wolraad",
       "title": "Hier kom Wolraad",
       "screen_text": "Wolraad Woltemade sien die gevaar. Hy wil help.",
-      "narration": "Baie mense staan op die strand en kyk. Daar is ook soldate wat wag hou. Hulle offisier waarsku die mense om weg te bly van die branders. Die see is te gevaarlik.\n\n*Klop-klop, klop-klop.* Daar kom ’n man op ’n perd aangery. Dit is Wolraad Woltemade. Hy is nie ’n koning nie. Hy is nie ’n kaptein nie. Hy is ’n melkboer. En hy is ’n pa.\n\nEen van die soldate op die strand is sy seun. Mense vertel dat Wolraad vir hom kos gebring het. So begin die dag: ’n pa wat vir sy kind iets te ete bring.\n\nMaar toe sien Wolraad die skip. Hy sien dat die mense hulp nodig het. Toe draai hy die perd se kop na die see. Stap vir stap gaan hulle saam na die water toe.",
+      "narration": "Baie mense staan op die strand en kyk. Daar is ook soldate wat wag hou. Hulle offisier waarsku die mense om weg te bly van die branders. Die see is te gevaarlik.\n\n*Klop-klop, klop-klop.* Daar kom ’n man op ’n perd aangery. Dit is Wolraad Woltemade. Die perd se naam is Vonk.\n\nWolraad is nie ’n koning nie. Hy is nie ’n kaptein nie. Hy is ’n melkboer. En hy is ’n pa.\n\nEen van die soldate op die strand is sy seun. Mense vertel dat Wolraad vir hom kos gebring het. So begin die dag: ’n pa wat vir sy kind iets te ete bring.\n\nMaar toe sien Wolraad die skip. Hy sien dat die mense hulp nodig het. Toe draai hy Vonk se kop na die see. Stap vir stap gaan hulle saam na die water toe.",
       "asset_id": "wolraad-perd",
       "interaction": "Lig speel rustig oor die see en wolke; ’n aanraking laat die wind ’n rukkie waai. Die perd en Wolraad bly stil staan. Geen vermenslikte spraak nie.",
-      "hint": "Streel die perd.",
-      "optional_text": "Ons weet nie seker wat die perd se naam was nie.",
+      "hint": "Streel Vonk.",
+      "optional_text": "Dit is Vonk. Hy is ’n sterk, dapper perd.",
       "fact_ids": [
         "F4",
         "F7",
@@ -561,11 +633,11 @@
     {
       "id": "redding",
       "title": "Terug na die strand",
-      "screen_text": "Die perd swem. Twee mense kom veilig terug.",
-      "narration": "*Plas! Plas!* Die water kom tot by die perd se knieë. Toe tot by die perd se maag. En toe is daar geen grond meer nie. Nou swem die perd!\n\nOp en af gaan hulle oor die branders, op en af, tot by die stukkende skip. Daar help Wolraad twee mense. Hou vas! Hou styf vas! Die perd draai om en swem terug.\n\nDit is harde werk. Die golwe trek en die golwe stoot. Maar die strand kom al hoe nader. En toe … sand! Twee mense staan weer op vaste grond.",
+      "screen_text": "Vonk swem. Twee mense kom veilig terug.",
+      "narration": "*Plas! Plas!* Die water kom tot by Vonk se knieë. Toe tot by sy maag. En toe is daar geen grond meer nie. Nou swem Vonk!\n\nOp en af gaan hulle oor die branders, op en af, tot by die stukkende skip. Daar help Wolraad twee mense. Hou vas! Hou styf vas! Vonk draai om en swem terug.\n\nDit is harde werk. Die golwe trek en die golwe stoot. Maar die strand kom al hoe nader. En toe … sand! Twee mense staan weer op vaste grond.",
       "asset_id": "see-skip",
       "interaction": "’n Aanraking wys hoe Wolraad, die perd en twee mense van die skip af strand toe swem. Die kind stuur nie self nie; dit gebeur altyd dieselfde.",
-      "hint": "Raak die perd. Kyk hoe hulle swem.",
+      "hint": "Raak vir Vonk. Kyk hoe hulle swem.",
       "optional_text": "Party mense vertel van ’n tou. Ander sê hulle het aan die perd vasgehou.",
       "fact_ids": [
         "F4",
@@ -585,16 +657,48 @@
       "swim": {
         "figure": "ruiter-los",
         "people": "matrose-los"
+      },
+      "think": {
+        "kind": "brandpad",
+        "label": "Dinkspeletjie",
+        "title": "Pad deur die branders",
+        "safety": "Dit is net ’n speletjie. By regte water roep ons ’n grootmens.",
+        "words": {
+          "kies": "Kies eers: maklik, medium of moeilik?",
+          "vlakke": {
+            "maklik": "Maklik",
+            "medium": "Medium",
+            "moeilik": "Moeilik"
+          },
+          "begin": "Help Wolraad en Vonk na die skip toe. Trek Vonk met jou vinger.",
+          "weg": "Mooi! Kyk waar die strome jou kan help.",
+          "stroom": "Sjoe! Die stroom dra Vonk saam.",
+          "teen": "Die stroom is te sterk. Vonk kan nie daarteen swem nie.",
+          "rots": "’n Rots! Kies ’n ander pad.",
+          "rand": "Bly tussen die strand en die skip.",
+          "skip": "Twee mense hou vas! Nou terug strand toe. Pas op: die strome stoot nog dieselfde kant toe.",
+          "klaar": "Twee mense is veilig. Jy het die pad heen én terug gevind!",
+          "wenk": "Probeer hierdie kant toe.",
+          "vas": "Van hier af is daar nie ’n pad nie. Gaan ’n tree terug.",
+          "terug": "Tree terug",
+          "help": "Help my",
+          "oor": "Begin oor",
+          "ander": "Ander vlak",
+          "nog": "Nog ’n pad",
+          "hoër": "Probeer",
+          "bord": "Die see met strome en rotse. Gebruik die pyltjies op die sleutelbord om te swem.",
+          "start": "Kies eers: maklik, medium of moeilik?"
+        }
       }
     },
     {
       "id": "weer",
       "title": "Keer op keer",
-      "screen_text": "Wolraad en die perd gaan weer. En weer.",
-      "narration": "Is Wolraad nou klaar? Nee. Daar is nog mense op die skip.\n\nHy draai die perd om. Terug in die koue water. Terug deur die branders. Terug na die skip. En weer kom twee mense saam strand toe.\n\nToe nog ’n keer. En nog ’n keer! Die man is nat. Die perd is nat. Die wind waai en waai. Maar elke keer staan daar twee mense meer op die strand. Sewe keer, vertel die ou verhaal. Help jy tel?",
+      "screen_text": "Wolraad en Vonk gaan weer. En weer.",
+      "narration": "Is Wolraad nou klaar? Nee. Daar is nog mense op die skip.\n\nHy draai Vonk om. Terug in die koue water. Terug deur die branders. Terug na die skip. En weer kom twee mense saam strand toe.\n\nToe nog ’n keer. En nog ’n keer! Wolraad is nat. Vonk is nat. Die wind waai en waai. Maar elke keer staan daar twee mense meer op die strand. Sewe keer, vertel die ou verhaal. Help jy tel?",
       "asset_id": "see-skip",
       "interaction": "Reddingspeletjie (op die eienaar se versoek, 23 Desember 2026): die kind skuif Wolraad en die perd sewe keer na die skip en terug, elke keer met twee mense. Dit kan nie misluk nie en die uitkoms bly altyd veertien. Elke rit word swaarder: groter branders en ’n stadiger perd, sodat die kind self voel hoe moeg hulle word. Die geredde mense kom een vir een op die strand aan en bly daar, tot al veertien daar is. Geen tyd, punte of straf nie. ’n Knoppie doen dieselfde. Blaai kan dit enige tyd verbysteek. Die laaste, noodlottige poging is nie deel van die speletjie nie.",
-      "hint": "Skuif die perd na die skip.",
+      "hint": "Skuif Vonk na die skip.",
       "optional_text": "Sewe groepies van twee is veertien.",
       "fact_ids": [
         "F5"
@@ -624,11 +728,11 @@
         "counts": [
           "Twee mense is veilig.",
           "Nou is vier mense veilig. Die golwe word groter.",
-          "Nou is ses mense veilig. Die perd blaas hard.",
-          "Nou is agt mense veilig. Die perd word moeg.",
+          "Nou is ses mense veilig. Vonk blaas hard.",
+          "Nou is agt mense veilig. Vonk word moeg.",
           "Nou is tien mense veilig. Kyk hoe hoog is die golwe nou!",
-          "Nou is twaalf mense veilig. Die perd swem al hoe stadiger.",
-          "Veertien mense is veilig! Sewe groepies van twee is veertien. Wolraad en die perd is baie, baie moeg."
+          "Nou is twaalf mense veilig. Vonk swem al hoe stadiger.",
+          "Veertien mense is veilig! Sewe groepies van twee is veertien. Wolraad en Vonk is baie, baie moeg."
         ],
         "safety": "Dit is net ’n speletjie. By regte water roep ons ’n grootmens.",
         "ashore": [
@@ -747,7 +851,7 @@
       "id": "veertien",
       "title": "Veertien mense is gered",
       "screen_text": "Veertien mense is veilig op die strand.",
-      "narration": "Twee, vier, ses, agt, tien, twaalf … *veertien!* Veertien mense is uit die see.\n\nHulle sit op die sand, koud en nat en bewerig. Een sit sy hand op ’n ander se skouer. Hulle hoef niks te sê nie. Hulle is veilig.\n\nDie storm raas nog. Maar veertien mense leef, want ’n man en ’n perd het keer op keer teruggegaan.",
+      "narration": "Twee, vier, ses, agt, tien, twaalf … *veertien!* Veertien mense is uit die see.\n\nHulle sit op die sand, koud en nat en bewerig. Een sit sy hand op ’n ander se skouer. Hulle hoef niks te sê nie. Hulle is veilig.\n\nDie storm raas nog. Maar veertien mense leef, want Wolraad en Vonk het keer op keer teruggegaan.",
       "asset_id": "strand-veilig",
       "interaction": "Raak die droë strand. ’n Klein warm lig beweeg oor die veilige grond; die vertelling hou die getal eenvoudig.",
       "hint": "Raak die veilige strand.",
@@ -769,8 +873,8 @@
     {
       "id": "hartseer",
       "title": "’n Hartseer einde",
-      "screen_text": "Wolraad en die perd het nie weer teruggekom nie.",
-      "narration": "Nou kom die hartseer deel. Kom sit nader, dan lees ons dit saam.\n\nDaar is nog mense op die skip. Wolraad en die perd gaan weer om te help. Maar hierdie keer is almal bang, en te veel mense gryp gelyk aan die perd vas. Die perd is moeg, en die see is te sterk. Hulle kom nie weer terug strand toe nie. Wolraad en die perd het verdrink.\n\nDit word stil op die strand. Net die golwe kom en gaan. Kom en gaan.",
+      "screen_text": "Wolraad en Vonk het nie weer teruggekom nie.",
+      "narration": "Nou kom die hartseer deel. Kom sit nader, dan lees ons dit saam.\n\nDaar is nog mense op die skip. Wolraad en Vonk gaan weer om te help. Maar hierdie keer is almal bang, en te veel mense gryp gelyk aan Vonk vas. Vonk is moeg, en die see is te sterk. Hulle kom nie weer terug strand toe nie. Wolraad en Vonk het verdrink.\n\nDit word stil op die strand. Net die golwe kom en gaan. Kom en gaan.",
       "asset_id": "stil-strand",
       "interaction": "Die kind mag ’n lantern op die stil strand neersit; dit word dan stadig aand. Raak weer om dieselfde lantern te skuif. Dit is nie ’n speletjie nie: geen telling, beloning of ontsluitvereiste, en die toneel is heel as die kind niks doen nie. Voorlees kan gestop of herhaal word.",
       "hint": "Jy kan ’n lantern hier neersit.",
@@ -796,7 +900,7 @@
           44,
           74
         ],
-        "text": "Die lantern brand vir Wolraad en die perd."
+        "text": "Die lantern brand vir Wolraad en Vonk."
       }
     },
     {
@@ -854,9 +958,10 @@
     "Die bronne verskil oor party dinge: of die perd geleen was, en of die mense aan ’n tou of aan die perd vasgehou het.",
     "By die laaste rit was die mense op die skip baie bang, en te veel van hulle het gelyk by die perd hulp gesoek. Dit was niemand se skuld nie. Sommige hervertellings noem ses mense, maar ons kon nie dié getal bevestig nie.",
     "Die speletjies is opsioneel. In die reddingspeletjie bring die kind altyd sewe keer twee mense terug, soos in die bekende verslag. Die golwe word elke keer groter en die perd swem stadiger, sodat ’n kind kan voel hoe moeg hulle raak. ’n Kind kan nie verloor nie, en die hartseer slot kom nie in daardie speletjie voor nie.",
+    "“Pad deur die branders” is ’n dinkspeletjie: die kind soek ’n pad vir Vonk deur strome en rotse, na die skip en terug. Dit is ons eie raaisel. Die plek van die strome en rotse is versin.",
     "By die hartseer einde kan ’n kind ’n lantern op die strand neersit. Dit is ons eie manier om te onthou; dit kom nie uit die bronne nie. Julle kan ook net stil saam kyk.",
     "Die prente is kunstenaarsindrukke wat met KI gemaak is. Ons weet nie presies hoe Wolraad, die perd of die skip gelyk het nie.",
-    "Baie mense noem die perd Vonk, maar die bronne wat ons gelees het, bevestig nie die naam nie.",
+    "Die naam Vonk kom uit latere oorvertellings. Die bronne wat ons gelees het, bevestig dit nie.",
     "Wolraad se seun was een van die soldate wat op die strand wag gehou het. Verskeie bronne vertel dat Wolraad vir hom kos gebring het, maar South African History Online sê net dat hy verbygery het. Daarom sê die storie: “Mense vertel …”."
   ],
   "order_game": {
@@ -874,8 +979,8 @@
       },
       {
         "asset_id": "wolraad-perd",
-        "label": "Wolraad staan by die perd",
-        "text": "Wolraad en die perd kom help."
+        "label": "Wolraad staan by Vonk",
+        "text": "Wolraad en Vonk kom help."
       },
       {
         "asset_id": "redding",
@@ -890,7 +995,7 @@
       {
         "asset_id": "stil-strand",
         "label": "’n Leë, stil strand",
-        "text": "Dan word dit stil. Ons onthou Wolraad en die perd."
+        "text": "Dan word dit stil. Ons onthou Wolraad en Vonk."
       }
     ]
   }

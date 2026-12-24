@@ -1,7 +1,7 @@
 // Stap 2 van “Die lang nag”: draai die pype totdat donker bloed by die masjien uitkom en rooi bloed terugloop.
 // Die kind kies eers een van drie vlakke. In die laaste twee kruis die pype op brûe. Niks lek nie en niks loop verkeerd nie.
 import { el } from "./gedeel.js";
-import { klank } from "./klank.js";
+import { klank, speel } from "./klank.js";
 
 // Ry en kolom as twee syfers; ry 0 is bo, by die masjien. op = donker bloed, af = rooi bloed. ’n Vakkie in albei is ’n brug.
 const VLAKKE = {
@@ -207,7 +207,7 @@ ${Object.values(sel).map(pyp).join("")}
     if (loop || !pad.k) return;
     loop = true;
     wys();
-    for (let i = 0; i < 3; i++) klank.woesj(0.1 + i * 1.1);
+    speel([["woesj"], ["woesj"], ["woesj"]], { lyn: "masjien" });
     const volgende = ORDE[ORDE.indexOf(vlak) + 1];
     if (volgende) {
       const b = el("button", { class: "luister", type: "button", text: `${stap.harder} ${stap.levels[volgende].label}` });
