@@ -716,3 +716,31 @@ img.doek.regs { left: auto; right: 0; transform: scaleX(-1); }
   .dinkspel > .teks { grid-column: 2; align-self: start; }
   .dinkspel > .dinkkop { align-self: end; padding-bottom: 0; }
 }
+
+/* Tuisblad op die foon: twee kentekens langs mekaar. In em, sodat groot letters weer een in ’n ry gee. */
+@media (min-width: 18em) and (max-width: 39.99em) {
+  .tuis main { padding-inline: .7rem; }
+  .kentekens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .6rem; margin: 1.2rem 0; }
+  .kentekens li { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding-bottom: 1rem; }
+  .kentekens li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .3rem); }
+  .kenteken { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; max-width: none; padding: .5rem .2rem 0; border-radius: 1.4rem; }
+  .kenteken > * { min-width: 0; }
+  .kenteken img { width: min(38vw, 13rem); border-width: 4px; box-shadow: 0 0 0 4px var(--koper), 0 6px 16px rgb(18 48 71 / .22); }
+  .kenteken.ontdek img { box-shadow: 0 0 0 5px var(--see), 0 6px 16px rgb(18 48 71 / .22); }
+  .kenteken .naam { grid-row: 2; margin-top: .9rem; font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .kenteken .medalje, .kenteken .status { grid-area: 1 / 1; }
+  .kenteken .status { position: relative; align-self: end; margin: 0 0 -.6rem; padding: .05rem .7rem; font-size: .85rem; white-space: nowrap; }
+  .kenteken .etiket { grid-row: 3; align-self: start; margin-top: .4rem; padding: 0 .7rem; font-size: .9rem; }
+  .kenteken .onder { grid-row: 4; margin-top: .4rem; font-size: 1rem; line-height: 1.35; }
+  .ster { width: 2.8rem; height: 2.8rem; padding: .35rem; border-width: 4px; right: -.3rem; top: -.2rem; }
+  .aflaai { grid-row: 5; align-self: start; }
+  .aflaaisê { grid-row: 6; }
+  .aflaaiknop { padding: 0; }
+  .aflaaiknop span { flex-wrap: wrap; justify-content: center; column-gap: .3rem; row-gap: 0; padding-inline: .6rem; }
+  .aflaai progress { width: 100%; max-width: 9rem; }
+}
+@media (min-width: 18em) and (max-width: 22em) {
+  .aflaaiknop span { gap: .2rem; padding-inline: .45rem; font-size: .8rem; }
+  .aflaaiknop small { font-size: .74rem; }
+  .afgelaai { gap: .15rem; font-size: .75rem; }
+}
