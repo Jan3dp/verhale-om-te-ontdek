@@ -8,6 +8,7 @@ Almal is gesny, sterker of sagter gemaak, en party is stadiger gemaak of saamgev
 | perde1, klop1, wind1, brander1, moe1, woesj1-2, krr1, krap1-3, stamp1-3 | [Moodist](https://github.com/remvze/moodist): horse-gallop, howling-wind, waves, cows, washing-machine, tuning-radio, walk-on-gravel | Volgens Moodist: Pixabay Content License of CC0; hulle sê nie watter een by watter lêer hoort nie |
 | sjoe1 | felix.blume, [freesound 217506](https://freesound.org/people/felix.blume/sounds/217506/), via [Blanket](https://github.com/rafaelmardojai/blanket) | CC0 |
 | boem1, plas1-2, kraak1, poef1, paf1, uche1, skrop1, ritsel1, blaai1 | [CC0 Public Domain Sounds](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds), via Robj1925/free-sfx-library | CC0 1.0 |
+| hoef1-2 | [BigSoundBank 0496](https://bigsoundbank.com/horse-steps-on-concrete-s0496.html): ’n perd stap op beton. Los trappe is nader aan mekaar gesit (gereedskap/klanke/hoef.py) | CC0 |
 | runnik1 | GoodListener, [freesound 322445](https://freesound.org/people/GoodListener/sounds/322445/), via [VoxeLibre](https://github.com/VoxeLibre/VoxeLibre) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | me1 | Blender Foundation, via [VoxeLibre](https://github.com/VoxeLibre/VoxeLibre); hoër gemaak | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | ketel1 | [CC0 Public Domain Sounds](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds): ’n skuiffluitjie, via Robj1925/free-sfx-library | CC0 1.0 |

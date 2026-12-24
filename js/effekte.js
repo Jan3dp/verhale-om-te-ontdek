@@ -2,6 +2,7 @@
 // ’n Effek kan raakEffek(ev) hê: dit loop by elke aanraking en kan die antwoordteks teruggee.
 import { klank, speel as laatHoor } from "./klank.js";
 import { ontleed } from "./klankwoord.js";
+import { bobbejaan, bosse, geenpad, gladdeklip, langgesig } from "./dewet.js";
 import { harte, klop, masjien } from "./hart.js";
 import { spoor } from "./racheltjie.js";
 import { lantern } from "./wolraad.js";
@@ -346,6 +347,7 @@ function boek(e, { pages, by, next, last, closed }) {
 
 const EFFEKTE = {
   lig: () => maak("div", "warmlig"), sneeu, spoor: (toneel, gids) => spoor(toneel, gids, sneeu), gloei, wedstryd, mis, hoewe, fluister, pakkie, klop, masjien, harte, lantern,
+  geenpad, bobbejaan, langgesig, bosse, gladdeklip,
   rookweg: komEnGaan("rookweg", "waai", "groei", () => laatHoor([["wind"], ["poef"]], { lyn: "raak" })),
   hoedrol: komEnGaan("hoedrol", "rol", "terug", () => klank.rol()),
 };

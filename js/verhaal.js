@@ -72,11 +72,12 @@ const KEUSE_IKONE = {
   help: "M4 11l8-7 8 7M6 10v9h12v-9M10 19v-5h4v5",
 };
 
-function maakKeuses(toneel, antwoord) {
+function maakKeuses(toneel, antwoord, gids) {
   const ry = el("div", { class: "keuses", role: "group", "aria-label": toneel.hint });
   for (const k of toneel.choices) {
     const b = el("button", { class: "keuse", type: "button", "aria-pressed": "false" });
-    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KEUSE_IKONE[k.id] ?? ""}"/></svg>`;
+    if (k.asset_id) b.append(el("img", { src: gids(k.asset_id), alt: "", width: 200, height: 200, loading: "lazy" }));
+    else b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KEUSE_IKONE[k.id] ?? ""}"/></svg>`;
     b.append(k.label);
     b.addEventListener("click", () => {
       for (const ander of ry.children) ander.setAttribute("aria-pressed", String(ander === b));
@@ -140,7 +141,7 @@ function maakToneel(toneel, bates, nommer, klanke) {
     return el("section", { id: toneel.id, class: `toneel metspel ${toneel.id}`, "aria-labelledby": kopId }, teks, spel);
   }
   if (toneel.effect === "keuses") {
-    teks.append(el("p", { class: "wenk stil", text: toneel.hint }), maakKeuses(toneel, antwoord), antwoord);
+    teks.append(el("p", { class: "wenk stil", text: toneel.hint }), maakKeuses(toneel, antwoord, gids), antwoord);
     antwoord.textContent = toneel.optional_text;
   } else if (toneel.find) {
     teks.append(el("p", { class: "ontdekking", text: toneel.optional_text }));

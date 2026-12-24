@@ -793,3 +793,49 @@ html.speloop { overflow: hidden; }
 .volspel > header .kaartkop { font-size: clamp(1.15rem, 5.4vw, 1.6rem); }
 .volplek .knopry { flex-wrap: nowrap; }
 .volplek .knopry .luister { padding: 0 .9rem; }
+
+/* Christiaan de Wet: los figure bo-oor die prente (js/dewet.js) */
+.effek.dewet { opacity: 1; overflow: hidden; }
+.effek.dewet .klank { position: absolute; translate: -50% -50%; padding: .1em .5em; border-radius: 1em; background: rgb(251 253 253 / .94); font-size: clamp(1.15rem, 5vw, 1.5rem); line-height: 1.3; white-space: nowrap; }
+.effek.geenpad .klank { opacity: 0; }
+.effek.geenpad .klank.wys { opacity: 1; }
+[data-beweging="aan"] .effek.geenpad .klank.wys { animation: opspring .5s ease-out; }
+@keyframes opspring { from { transform: scale(.4) rotate(-8deg); } 55% { transform: scale(1.15) rotate(3deg); } to { transform: none; } }
+.effek.bobbejaan .gat { position: absolute; translate: -50% -100%; overflow: hidden; }
+.laag .effek.bobbejaan .gat img { position: static; display: block; width: 100%; height: auto; }
+.effek.bobbejaan .klank { translate: -50% 0; }
+[data-beweging="aan"] .effek.bobbejaan .gat img { animation: uitkom .7s ease-out; }
+[data-beweging="aan"] .effek.bobbejaan .klank { animation: opspring .5s .35s ease-out backwards; }
+@keyframes uitkom { from { transform: translateY(100%); } to { transform: none; } }
+.laag .effek.langgesig img { width: auto; translate: -50% 0; opacity: 0; filter: drop-shadow(0 6px 5px rgb(40 25 10 / .35)); }
+.laag .effek.langgesig img.wys { opacity: 1; }
+.effek.bosse .struik { position: absolute; translate: -50% -100%; }
+.laag .effek.bosse .struik img { position: static; display: block; width: 100%; height: auto; transform-origin: 50% 95%; }
+.laag .effek.bosse .struik .loer { position: absolute; width: 40%; left: 34%; top: 34%; opacity: 0; }
+[data-beweging="aan"] .effek.bosse .loer { transition: transform .8s ease-out, opacity .15s; }
+.laag .effek.bosse .uit .loer { opacity: 1; transform: translateY(-78%); }
+.laag .effek.gladdeklip .paar { width: 38%; translate: -50% -100%; transform-origin: 50% 100%; filter: drop-shadow(0 5px 4px rgb(40 25 10 / .3)); }
+[data-beweging="aan"] .effek.gladdeklip .paar { transition: opacity .7s; }
+.effek.gladdeklip .oor { opacity: 0; }
+.keuse img { width: min(100%, 6.2rem); height: auto; border-radius: 50%; }
+
+/* “Verby die soldate” (js/soldate.js) */
+.dink-soldate .raam { background: #b99a6d; }
+.dink-soldate .veld { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.dink-soldate .veld:focus { outline: none; }
+.dink-soldate .veld:focus-visible { outline: 4px solid var(--koper); outline-offset: -4px; }
+.dink-soldate canvas { display: block; width: 100%; height: 100%; }
+.dink-soldate .volplek .raam.hoog { width: min(100%, max(13rem, calc((100dvh - 17rem) * var(--v, 1)))); border-radius: .8rem; }
+.dink-soldate .volplek .teks { padding-inline: .7rem; }
+.dink-soldate .volplek .speltaal { min-height: 2.9rem; line-height: 1.3; }
+.dink-soldate .knopry { display: flex; gap: .5rem; width: 100%; }
+.dink-soldate .knopry[hidden] { display: none; }
+.dink-soldate .knopry .luister { flex: 1 1 0; padding: 0 .4rem; color: var(--see); white-space: nowrap; }
+.dink-soldate .volgende { justify-self: stretch; background: var(--see); border-color: var(--see); }
+.dink-soldate .vlakry { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; width: 100%; }
+.dink-soldate .vlakry button { min-height: 48px; padding: .2rem; border: 2px solid var(--see); border-radius: 1.1rem; background: var(--wit); color: var(--see); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.dink-soldate .vlakry button[aria-pressed="true"] { background: var(--see); color: #fff; }
+@media (max-width: 350px) { .dink-soldate .vlakry button { font-size: .88rem; } }
+@media (orientation: landscape) and (max-height: 640px), (min-width: 900px) {
+  .dink-soldate .volplek .raam.hoog { width: min(52vw, max(13rem, calc((100dvh - 6.5rem) * var(--v, 1)))); }
+}

@@ -146,6 +146,7 @@ const OPNAMES = {
   plas: { lêers: 2, na: 0.6 }, stamp: { lêers: 3, na: 0.6 }, krap: { lêers: 3, na: 0.55 }, skrop: { lêers: 1, na: 0.32 },
   ketel: { lêers: 1, heel: true }, zap: { lêers: 1, heel: true }, boems: { lêers: 1, heel: true }, // zap laai eers 0.75 s op
   fladder: { lêers: 1, heel: true }, pfff: { lêers: 1, heel: true },
+  hoef: { lêers: 2, heel: true }, // hoewe wat op klip gly en vastrap
   poef: { lêers: 1, na: 1.3 }, paf: { lêers: 1, na: 0.75 }, uche: { lêers: 1, na: 1.05 }, woesj: { lêers: 2, na: 1.1 },
 };
 const bande = new Map(); // lêer -> die klank self, of ’n belofte daarvan

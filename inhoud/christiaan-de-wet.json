@@ -1,0 +1,1345 @@
+{
+  "schema_version": 1,
+  "language": "af",
+  "story_id": "christiaan-de-wet",
+  "recordings": [
+    "perde",
+    "wind",
+    "sjoe",
+    "ritsel",
+    "hoef",
+    "runnik"
+  ],
+  "sounds": {
+    "doef": "perde"
+  },
+  "title": "De Wet en die bobbejaanpad",
+  "subtitle": "Die dag toe ’n hele kommando soos bobbejane moes klim",
+  "kind_label": "Ware verhaal",
+  "route": "/verhale/christiaan-de-wet/",
+  "badge_asset": "kenteken_christiaan.webp",
+  "badge_alt": "Christiaan de Wet met sy perd",
+  "badge_crop": {
+    "asset_id": "christiaan",
+    "box": [
+      300,
+      100,
+      960,
+      760
+    ]
+  },
+  "completion_label": "Klaar gedoen",
+  "caregiver_note": "Hierdie ware verhaal speel in ’n oorlog af. Die ruiters is in gevaar, maar niemand kry in die storie seer nie.",
+  "narration_status": "teks gereed; geen klankopnames ingesluit nie",
+  "sources_file": "redaksie/christiaan-de-wet/01_BRONNE.md",
+  "fact_ids": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16"
+  ],
+  "assets": [
+    {
+      "id": "christiaan",
+      "source_filename": "01_Christiaan.png",
+      "web_filename": "01_Christiaan.webp",
+      "used_in": [
+        "kenteken"
+      ],
+      "note": "Karakterverwysing en bron van die kenteken.",
+      "files": [
+        {
+          "file": "01_Christiaan-640.webp",
+          "width": 640
+        },
+        {
+          "file": "01_Christiaan-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "broers",
+      "source_filename": "02_Twee_broers.png",
+      "web_filename": "02_Twee_broers.webp",
+      "used_in": [
+        "broers",
+        "volgorde"
+      ],
+      "note": "Heeltemal stil. Piet is ver en met sy rug na ons.",
+      "files": [
+        {
+          "file": "02_Twee_broers-640.webp",
+          "width": 640
+        },
+        {
+          "file": "02_Twee_broers-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "veld",
+      "source_filename": "03_Soldate_oral.png",
+      "web_filename": "03_Soldate_oral.webp",
+      "used_in": [
+        "soldate-oral",
+        "volgorde"
+      ],
+      "note": "Tente en soldate klein in die verte. Geen gewere nie.",
+      "files": [
+        {
+          "file": "03_Soldate_oral-640.webp",
+          "width": 640
+        },
+        {
+          "file": "03_Soldate_oral-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "berg",
+      "source_filename": "04_Die_groot_berg.png",
+      "web_filename": "04_Die_groot_berg.webp",
+      "used_in": [
+        "groot-berg"
+      ],
+      "note": "Geen mense nie.",
+      "files": [
+        {
+          "file": "04_Die_groot_berg-640.webp",
+          "width": 640
+        },
+        {
+          "file": "04_Die_groot_berg-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "04_Die_groot_berg-masker.webp",
+        "horizon": 0.35,
+        "ground": "gras",
+        "pace": 0.7
+      }
+    },
+    {
+      "id": "hut",
+      "source_filename": "05_Die_man_by_die_hut.png",
+      "web_filename": "05_Die_man_by_die_hut.webp",
+      "used_in": [
+        "man-by-hut",
+        "volgorde"
+      ],
+      "note": "Die twee mans is ewe groot en ewe belangrik. De Wet het sy hoed afgehaal.",
+      "files": [
+        {
+          "file": "05_Die_man_by_die_hut-640.webp",
+          "width": 640
+        },
+        {
+          "file": "05_Die_man_by_die_hut-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "voet",
+      "source_filename": "06_By_die_voet_van_die_berg.png",
+      "web_filename": "06_By_die_voet_van_die_berg.webp",
+      "used_in": [
+        "lang-gesig",
+        "volgorde"
+      ],
+      "note": "Oop plek voor vir Adriaan.",
+      "files": [
+        {
+          "file": "06_By_die_voet_van_die_berg-640.webp",
+          "width": 640
+        },
+        {
+          "file": "06_By_die_voet_van_die_berg-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "kloof",
+      "source_filename": "07_Op_teen_die_berg.png",
+      "web_filename": "07_Op_teen_die_berg.webp",
+      "used_in": [
+        "klim",
+        "volgorde"
+      ],
+      "note": "Die manne lei hul perde.",
+      "files": [
+        {
+          "file": "07_Op_teen_die_berg-640.webp",
+          "width": 640
+        },
+        {
+          "file": "07_Op_teen_die_berg-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "klip",
+      "source_filename": "08_Die_gladde_klip.png",
+      "web_filename": "08_Die_gladde_klip.webp",
+      "used_in": [
+        "gladde-klip"
+      ],
+      "note": "Geen mense nie; die man en perd is los.",
+      "files": [
+        {
+          "file": "08_Die_gladde_klip-640.webp",
+          "width": 640
+        },
+        {
+          "file": "08_Die_gladde_klip-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "bo",
+      "source_filename": "09_Bo.png",
+      "web_filename": "09_Bo.webp",
+      "used_in": [
+        "bo-op",
+        "volgorde"
+      ],
+      "note": "Oop veld sonder soldate.",
+      "files": [
+        {
+          "file": "09_Bo-640.webp",
+          "width": 640
+        },
+        {
+          "file": "09_Bo-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "09_Bo-masker.webp",
+        "horizon": 0.5,
+        "ground": "gras",
+        "wind": true
+      }
+    },
+    {
+      "id": "plaas",
+      "source_filename": "10_Aand_by_die_plaas.png",
+      "web_filename": "10_Aand_by_die_plaas.webp",
+      "used_in": [
+        "dankie"
+      ],
+      "note": "Aandete by die plaas.",
+      "files": [
+        {
+          "file": "10_Aand_by_die_plaas-640.webp",
+          "width": 640
+        },
+        {
+          "file": "10_Aand_by_die_plaas-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "adriaan-lag",
+      "source_filename": "11_Vel_mense.png",
+      "web_filename": "11_Adriaan_lag.webp",
+      "used_in": [
+        "lang-gesig"
+      ],
+      "note": "Los figuur.",
+      "files": [
+        {
+          "file": "11_Adriaan_lag-325.webp",
+          "width": 325,
+          "height": 760
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "adriaan-lank",
+      "source_filename": "11_Vel_mense.png",
+      "web_filename": "11_Adriaan_lang_gesig.webp",
+      "used_in": [
+        "lang-gesig"
+      ],
+      "note": "Los figuur, ewe groot as die ander een.",
+      "files": [
+        {
+          "file": "11_Adriaan_lang_gesig-216.webp",
+          "width": 216,
+          "height": 758
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "dankie-dewet",
+      "source_filename": "11_Vel_mense.png",
+      "web_filename": "11_Dankie_De_Wet.webp",
+      "used_in": [
+        "dankie"
+      ],
+      "note": "Kop en skouers vir die knoppie.",
+      "files": [
+        {
+          "file": "11_Dankie_De_Wet-200.webp",
+          "width": 200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "dankie-man",
+      "source_filename": "11_Vel_mense.png",
+      "web_filename": "11_Dankie_man.webp",
+      "used_in": [
+        "dankie"
+      ],
+      "note": "Kop en skouers vir die knoppie.",
+      "files": [
+        {
+          "file": "11_Dankie_man-200.webp",
+          "width": 200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "dankie-adriaan",
+      "source_filename": "11_Vel_mense.png",
+      "web_filename": "11_Dankie_Adriaan.webp",
+      "used_in": [
+        "dankie"
+      ],
+      "note": "Kop en skouers vir die knoppie.",
+      "files": [
+        {
+          "file": "11_Dankie_Adriaan-200.webp",
+          "width": 200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "dankie-perd",
+      "source_filename": "12_Vel_manne_en_perde.png",
+      "web_filename": "12_Dankie_perd.webp",
+      "used_in": [
+        "dankie"
+      ],
+      "note": "Perdekop vir die knoppie.",
+      "files": [
+        {
+          "file": "12_Dankie_perd-200.webp",
+          "width": 200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "paar-bruin",
+      "source_filename": "12_Vel_manne_en_perde.png",
+      "web_filename": "12_Paar_bruin.webp",
+      "used_in": [
+        "gladde-klip"
+      ],
+      "note": "Los man met sy perd.",
+      "files": [
+        {
+          "file": "12_Paar_bruin-665.webp",
+          "width": 665,
+          "height": 400
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "paar-skimmel",
+      "source_filename": "12_Vel_manne_en_perde.png",
+      "web_filename": "12_Paar_skimmel.webp",
+      "used_in": [
+        "gladde-klip"
+      ],
+      "note": "Los man met sy perd.",
+      "files": [
+        {
+          "file": "12_Paar_skimmel-675.webp",
+          "width": 675,
+          "height": 400
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "paar-swart",
+      "source_filename": "12_Vel_manne_en_perde.png",
+      "web_filename": "12_Paar_swart.webp",
+      "used_in": [
+        "gladde-klip"
+      ],
+      "note": "Los man met sy perd.",
+      "files": [
+        {
+          "file": "12_Paar_swart-716.webp",
+          "width": 716,
+          "height": 400
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "bob-roep",
+      "source_filename": "13_Vel_bobbejane.png",
+      "web_filename": "13_Bobbejaan_roep.webp",
+      "used_in": [
+        "man-by-hut",
+        "klim"
+      ],
+      "note": "Los bobbejaan.",
+      "files": [
+        {
+          "file": "13_Bobbejaan_roep-256.webp",
+          "width": 256,
+          "height": 260
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "bob-sit",
+      "source_filename": "13_Vel_bobbejane.png",
+      "web_filename": "13_Bobbejaan_sit.webp",
+      "used_in": [
+        "man-by-hut",
+        "klim"
+      ],
+      "note": "Los bobbejaan.",
+      "files": [
+        {
+          "file": "13_Bobbejaan_sit-262.webp",
+          "width": 262,
+          "height": 260
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "bob-ma",
+      "source_filename": "13_Vel_bobbejane.png",
+      "web_filename": "13_Bobbejaan_ma.webp",
+      "used_in": [
+        "man-by-hut",
+        "klim"
+      ],
+      "note": "Los bobbejaan.",
+      "files": [
+        {
+          "file": "13_Bobbejaan_ma-359.webp",
+          "width": 359,
+          "height": 240
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-ry",
+      "source_filename": "14_Vel_speletjie_figure.png",
+      "web_filename": "14_De_Wet_ry.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_De_Wet_ry-220.webp",
+          "width": 220,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-man1",
+      "source_filename": "14_Vel_speletjie_figure.png",
+      "web_filename": "14_Man_1.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Man_1-109.webp",
+          "width": 109,
+          "height": 169
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-man2",
+      "source_filename": "14_Vel_speletjie_figure.png",
+      "web_filename": "14_Man_2.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Man_2-108.webp",
+          "width": 108,
+          "height": 169
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-man3",
+      "source_filename": "14_Vel_speletjie_figure.png",
+      "web_filename": "14_Man_3.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Man_3-106.webp",
+          "width": 106,
+          "height": 170
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-soldaat",
+      "source_filename": "14_Vel_speletjie_figure.png",
+      "web_filename": "14_Soldaat.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Soldaat-107.webp",
+          "width": 107,
+          "height": 170
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-hardloop",
+      "source_filename": "14_Vel_speletjie_figure.png",
+      "web_filename": "14_Soldaat_hardloop.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Soldaat_hardloop-181.webp",
+          "width": 181,
+          "height": 170
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-bobbejaan",
+      "source_filename": "13_Vel_bobbejane.png",
+      "web_filename": "13_Bobbejaan_sit.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "13_Bobbejaan_sit-262.webp",
+          "width": 262,
+          "height": 260
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-klip1",
+      "source_filename": "15_Vel_klippe_en_bosse.png",
+      "web_filename": "15_Klip_1.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Klip_1-195.webp",
+          "width": 195,
+          "height": 130
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-klip2",
+      "source_filename": "15_Vel_klippe_en_bosse.png",
+      "web_filename": "15_Klip_2.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Klip_2-198.webp",
+          "width": 198,
+          "height": 130
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-klip3",
+      "source_filename": "15_Vel_klippe_en_bosse.png",
+      "web_filename": "15_Klip_3.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Klip_3-199.webp",
+          "width": 199,
+          "height": 130
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-klip4",
+      "source_filename": "15_Vel_klippe_en_bosse.png",
+      "web_filename": "15_Klip_4.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Klip_4-186.webp",
+          "width": 186,
+          "height": 130
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-klip5",
+      "source_filename": "15_Vel_klippe_en_bosse.png",
+      "web_filename": "15_Klip_5.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Klip_5-194.webp",
+          "width": 194,
+          "height": 130
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-klip6",
+      "source_filename": "15_Vel_klippe_en_bosse.png",
+      "web_filename": "15_Klip_6.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Klip_6-191.webp",
+          "width": 191,
+          "height": 130
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-bos1",
+      "source_filename": "15_Vel_klippe_en_bosse.png",
+      "web_filename": "15_Bos_1.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Bos_1-355.webp",
+          "width": 355,
+          "height": 260
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-bos2",
+      "source_filename": "15_Vel_klippe_en_bosse.png",
+      "web_filename": "15_Bos_2.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Bos_2-372.webp",
+          "width": 372,
+          "height": 260
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-bos3",
+      "source_filename": "15_Vel_klippe_en_bosse.png",
+      "web_filename": "15_Bos_3.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Vir “Verby die soldate”, van die groen of magenta vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Bos_3-370.webp",
+          "width": 370,
+          "height": 260
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "vs-grond",
+      "source_filename": "16_Grond.png",
+      "web_filename": "16_Grond.webp",
+      "used_in": [
+        "klim"
+      ],
+      "note": "Paadjies vir “Verby die soldate”.",
+      "files": [
+        {
+          "file": "16_Grond-640.webp",
+          "width": 640
+        }
+      ],
+      "temporary": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": "broers",
+      "title": "Twee broers",
+      "screen_text": "Christiaan veg vir die Boere. Sy broer Piet draai teen hom.",
+      "narration": "Hou jy van klim? Dan is hierdie storie vir jou. Dit het regtig gebeur, meer as honderd jaar gelede.\n\nDit was oorlog. Die Boere en die Britse soldate het teen mekaar geveg. Generaal Christiaan de Wet was ’n Boer, en hy was baie moeilik om te vang.\n\nSy jonger broer Piet was ook ’n generaal. Hulle het aan dieselfde kant geveg.\n\nMaar toe gee Piet homself aan die Britse soldate oor. Later het hy hulle selfs teen sy eie broer gehelp.\n\nDit was verkeerd. ’n Mens draai nie teen jou eie broer nie. Christiaan het hom dit nooit vergewe nie.",
+      "asset_id": "broers",
+      "interaction": "Niks beweeg nie en daar is geen klank nie.",
+      "hint": "Lees of luister gerus saam.",
+      "optional_text": "",
+      "fact_ids": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "tone": "Stil en ernstig.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Christiaan staan by sy perd en kyk hoe Piet ver weg alleen wegry."
+    },
+    {
+      "id": "soldate-oral",
+      "title": "Soldate oral",
+      "screen_text": "Generaal De Wet wil terug na die Vrystaat toe. Maar daar is soldate oral.",
+      "narration": "’n Paar weke nadat Piet weg is, wil Christiaan terug na die Vrystaat toe. Meer as tweehonderd ruiters ry saam. *Doef-doef, doef-doef.*\n\nMaar kyk daar! Soldate. En daar! Nog soldate.",
+      "asset_id": "veld",
+      "interaction": "Elke aanraking laat die hoewe klap en stof opslaan.",
+      "hint": "Raak die veld. Hoor jy die perde?",
+      "optional_text": "Doef-doef! Die perde is al moeg.",
+      "fact_ids": [
+        "D4",
+        "D5"
+      ],
+      "tone": "Haastig.",
+      "audio_file": null,
+      "effect": "hoewe",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "De Wet ry voor sy manne oor die droë veld. Ver agter hulle, links en regs, is wit tente en soldate.",
+      "hooves": {
+        "spots": [
+          [
+            48,
+            92
+          ],
+          [
+            18,
+            74
+          ],
+          [
+            80,
+            72
+          ]
+        ],
+        "sounds": [
+          "Doef-doef!",
+          "Doef-doef!",
+          "Doef-doef!"
+        ]
+      },
+      "says": [
+        "Doef-doef! Die perde is al moeg.",
+        "Doef-doef! Verder, verder!",
+        "Doef-doef! Daar is soldate links en regs."
+      ]
+    },
+    {
+      "id": "groot-berg",
+      "title": "Die groot berg",
+      "screen_text": "Voor hulle staan ’n hoë berg. Waar is die pad?",
+      "narration": "Voor hulle staan die Magaliesberg. Dit is hoog en steil en vol klippe.\n\nDaar is paaie deur die berg. Maar die een is te ver, en by die ander een is daar seker soldate.\n\nDe Wet kyk links. Hy kyk regs. Hy kyk op, op, op.\n\nReg voor hom is daar geen pad nie.",
+      "asset_id": "berg",
+      "interaction": "Drie plekke op die berg sê hoekom daar nie ’n pad is nie. Die woorde bly staan.",
+      "hint": "Raak die berg. Sien jy ’n pad?",
+      "optional_text": "Nee. Net klippe en bosse.",
+      "fact_ids": [
+        "D6"
+      ],
+      "tone": "Verwonderd.",
+      "audio_file": null,
+      "effect": "geenpad",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Hoë, steil berg vol klippe en bosse. Links is die veld leeg en ver. Regs, in ’n nek, staan klein wit tente.",
+      "look": {
+        "done": "Nee. Net klippe en bosse.",
+        "spots": [
+          {
+            "x": 8,
+            "y": 44,
+            "lx": 15,
+            "word": "Te ver!",
+            "text": "Daardie pad is te ver."
+          },
+          {
+            "x": 92,
+            "y": 29,
+            "lx": 82,
+            "word": "Soldate!",
+            "text": "Daar is seker soldate."
+          },
+          {
+            "x": 57,
+            "y": 25,
+            "lx": 50,
+            "word": "Geen pad nie!",
+            "text": "Reg voor is daar geen pad nie."
+          }
+        ]
+      }
+    },
+    {
+      "id": "man-by-hut",
+      "title": "Die man wat die berg ken",
+      "screen_text": "’n Man sê net bobbejane kom oor die berg.",
+      "narration": "Naby die berg staan ’n hut. ’n Man kom uit. Hy woon hier, en hy ken die berg. De Wet vra hom vir raad.\n\n“Kan ’n mens hier oor?”\n\n“Nee,” sê die man. “Jy kan nie.”\n\n“Het niemand dit al ooit gedoen nie?”\n\n“Ja, maar dit was lank gelede.”\n\nDe Wet dink. “Loop die bobbejane hier oor?”\n\n“Ja,” sê die man. “Bobbejane, ja. Maar nie ’n mens nie.”\n\n*Bôggom!* roep iets hoog teen die krans.\n\n“Kom!” sê De Wet vir sy manne. “Waar ’n bobbejaan kan oor, kan ons ook oor!”",
+      "asset_id": "hut",
+      "interaction": "’n Los bobbejaan kom agter die rotse uit en roep. Elke keer sit hy op ’n ander plek.",
+      "hint": "Raak die krans. Wie roep daar?",
+      "optional_text": "Bôggom! Daar sit ’n bobbejaan.",
+      "fact_ids": [
+        "D7",
+        "D8"
+      ],
+      "tone": "Nuuskierig, met respek.",
+      "audio_file": null,
+      "effect": "bobbejaan",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "De Wet staan met sy hoed in sy hand by ’n hut. Die man wat daar woon, wys vir hom op teen die berg.",
+      "baboon": {
+        "word": "Bôggom!",
+        "spots": [
+          {
+            "asset_id": "bob-roep",
+            "x": 61,
+            "y": 15.5,
+            "w": 10,
+            "dx": -17,
+            "dy": -12,
+            "text": "Bôggom! Daar sit ’n bobbejaan."
+          },
+          {
+            "asset_id": "bob-ma",
+            "x": 89,
+            "y": 70.5,
+            "w": 21,
+            "dx": -8,
+            "dy": -23,
+            "text": "Bôggom! Daar is ’n ma met haar kleintjie."
+          },
+          {
+            "asset_id": "bob-sit",
+            "x": 89,
+            "y": 14,
+            "w": 11,
+            "dx": -19,
+            "dy": -13,
+            "text": "Bôggom! Hy kyk vir ons."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lang-gesig",
+      "title": "Die lang gesig",
+      "screen_text": "Adriaan dink die berg is te hoog.",
+      "narration": "Adriaan Matthijsen is die grapmaker onder die manne. Hy kyk op na die berg en sug.\n\n“O Rooi See!” sê hy.\n\nKen jy die storie van Moses? Hy en sy mense moes deur die see, en daar was ook geen pad nie.\n\n“Hulle het geglo, en hulle is deur,” sê De Wet. “Glo net, dan kom ons ook deur.”\n\nAdriaan sê niks. Hy trek net ’n lang gesig. De Wet is mos nie Moses nie!",
+      "asset_id": "voet",
+      "interaction": "Twee los figure ruil: Adriaan lag, en dan trek hy ’n lang gesig.",
+      "hint": "Raak vir Adriaan. Trek ook ’n lang gesig!",
+      "optional_text": "Ai, Adriaan! Kom, ons klim.",
+      "fact_ids": [
+        "D9"
+      ],
+      "tone": "Grappig.",
+      "audio_file": null,
+      "effect": "langgesig",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Die manne rus aan die voet van die berg. Voor staan Adriaan en lag.",
+      "faces": [
+        {
+          "asset_id": "adriaan-lag",
+          "x": 50,
+          "b": 21,
+          "h": 52,
+          "text": "Daar lag hy weer!"
+        },
+        {
+          "asset_id": "adriaan-lank",
+          "x": 50,
+          "b": 21,
+          "h": 52,
+          "sound": "sjoe",
+          "text": "Ai, Adriaan! Kom, ons klim."
+        }
+      ]
+    },
+    {
+      "id": "klim",
+      "title": "Op teen die berg",
+      "screen_text": "Dit is te steil om te ry. Die manne lei hulle perde.",
+      "narration": "Eers klim hulle in ’n kloof op. Die bosse steek hulle weg. *Ritsel, ritsel.*\n\nToe hou die bosse op. Nou kan die soldate hulle sien! Sal hulle skiet?\n\nDit word steiler. Niemand kan meer ry nie. Elke man klim af en lei sy perd.\n\n’n Man gly. ’n Perd gly. Hulle staan op en klim verder. Tree vir tree vir tree.",
+      "asset_id": "kloof",
+      "interaction": "Los bosse ritsel en wieg. By die derde aanraking loer ’n bobbejaan uit. Onder die teks is die speletjie.",
+      "hint": "Raak die bosse. Hoor jy hoe ritsel dit?",
+      "optional_text": "Ritsel, ritsel! Die bosse steek die manne weg.",
+      "fact_ids": [
+        "D10",
+        "D11"
+      ],
+      "tone": "Spannend.",
+      "audio_file": null,
+      "effect": "bosse",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "De Wet lei sy perd teen die steil kloof op. Sy manne en hul perde kom agterna, tussen klippe en bosse.",
+      "bushes": {
+        "says": [
+          "Ritsel, ritsel! Die bosse steek die manne weg.",
+          "Ritsel, ritsel! Stil, net die blare praat."
+        ],
+        "peek": "Kyk wie loer daar! Hy ken die pad.",
+        "spots": [
+          {
+            "asset_id": "vs-bos2",
+            "x": 20,
+            "y": 103,
+            "w": 46,
+            "peek": "bob-sit"
+          },
+          {
+            "asset_id": "vs-bos3",
+            "x": 90,
+            "y": 106,
+            "w": 36
+          }
+        ]
+      },
+      "think": {
+        "kind": "soldate",
+        "text": "Kry jou manne en bring hulle bo uit. Pasop vir die soldate!",
+        "label": "Speletjie",
+        "title": "Verby die soldate",
+        "safety": null,
+        "words": {
+          "board": "Paadjies teen die berg. Gebruik die pyltjies op die sleutelbord. Kry jou manne en bring hulle bo uit, verby die soldate.",
+          "levels": {
+            "eie": "Eie tyd",
+            "maklik": "Maklik",
+            "medium": "Medium",
+            "moeilik": "Moeilik"
+          },
+          "pick": "Hoe moeilik?",
+          "start": "Kry jou manne en bring hulle bo uit. Moenie dat ’n soldaat jou vang nie!",
+          "starts": {
+            "eie": "Kry jou manne. Die soldate loop net as jy loop.",
+            "moeilik": "Kry jou manne. Jaag ’n soldaat jou? Vinnig in ’n bos in!"
+          },
+          "man": "Kom saam! Nog {} manne.",
+          "man1": "Kom saam! Nog net een man.",
+          "almal": "Almal is by jou! Nou op na die bobbejaan toe.",
+          "wag": "Wag! Daar is nog {} manne.",
+          "wag1": "Wag! Daar is nog een man.",
+          "sien": "Hy sien jou! Vinnig, kruip in ’n bos weg!",
+          "gevang": "Hokaai! Die soldaat het jou. Terug na die bos toe!",
+          "veilig": "Jy is veilig in die bos. Kyk eers waar die soldate loop.",
+          "klaar": "Almal is verby die soldate! Waar ’n bobbejaan kan oor, kan ons ook oor!",
+          "pause": "Wag",
+          "resume": "Gaan aan",
+          "paused": "Ons rus ’n bietjie.",
+          "on": "Daar gaan ons weer!",
+          "restart": "Begin oor",
+          "mountain": "Nuwe berg",
+          "another": "Nog ’n berg"
+        }
+      }
+    },
+    {
+      "id": "gladde-klip",
+      "title": "So glad soos ys",
+      "screen_text": "Naby die top is die klip spieëlglad. Hou vas!",
+      "narration": "Amper bo! Maar nou kom die moeilikste deel.\n\nVoor hulle lê ’n groot plat klip. Dit is so glad soos ys. *Gly! Kletter!* Op staan hulle, en weer probeer hulle.\n\nOnder kyk die soldate. Maar hulle skiet nie. Hulle klim ook nie agterna nie.\n\nNog ’n tree. En nog een. En toe is daar niks meer berg oor nie.",
+      "asset_id": "klip",
+      "interaction": "’n Los man en sy perd gly ’n entjie terug en klim dan verder. Die derde keer is hulle oor. Dan kom die volgende paar.",
+      "hint": "Raak die klip. Hou vas!",
+      "optional_text": "Gly … en staan weer op. Mooi so!",
+      "fact_ids": [
+        "D12",
+        "D13"
+      ],
+      "tone": "Spannend, met ’n glimlag.",
+      "audio_file": null,
+      "effect": "gladdeklip",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Groot, gladde klip blink in die son, naby die top van die berg. Ver onder staan klein wit tente.",
+      "sounds": {
+        "gly": "hoef",
+        "kletter": "hoef"
+      },
+      "slab": {
+        "pairs": [
+          "paar-bruin",
+          "paar-skimmel",
+          "paar-swart"
+        ],
+        "steps": [
+          {
+            "path": [
+              [
+                25,
+                75,
+                -14
+              ],
+              [
+                48,
+                63,
+                -16,
+                0.5
+              ],
+              [
+                49,
+                63,
+                -9,
+                0.6
+              ],
+              [
+                36,
+                71,
+                -18
+              ]
+            ],
+            "ms": 2300,
+            "sound": "hoef",
+            "text": "Gly … en staan weer op."
+          },
+          {
+            "path": [
+              [
+                36,
+                71,
+                -18
+              ],
+              [
+                65,
+                52,
+                -16,
+                0.5
+              ],
+              [
+                66,
+                52,
+                -8,
+                0.6
+              ],
+              [
+                52,
+                61,
+                -18
+              ]
+            ],
+            "ms": 2300,
+            "sound": "hoef",
+            "also": "runnik",
+            "text": "Gly … en staan weer op. Mooi so!"
+          },
+          {
+            "path": [
+              [
+                52,
+                61,
+                -18
+              ],
+              [
+                74,
+                41,
+                -14,
+                0.6
+              ],
+              [
+                86,
+                25,
+                -4
+              ]
+            ],
+            "ms": 2800,
+            "sound": "hoef",
+            "text": "Nog ’n tree. En nog een. Hulle is oor!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-op",
+      "title": "Bo!",
+      "screen_text": "Hulle is bo! Aan die ander kant is geen soldate nie.",
+      "narration": "Hulle is bo!\n\nDe Wet was al op baie berge. Maar so moeg soos vandag was hy nog nooit. En tog is hy tevrede.\n\nHy kyk na die ander kant. Ver, ver lê die veld. En daar is nie een soldaat nie.\n\nHulle rus net ’n rukkie. Hulle mae is dolleeg! Toe klim hulle aan die ander kant af. By ’n plaas kry hulle aandete, en daar rus hulle.",
+      "asset_id": "bo",
+      "interaction": "’n Vee oor die prent laat die wind waai: lig loop oor die veld en lug.",
+      "hint": "Vee oor die veld. Sien jy soldate?",
+      "optional_text": "Nee, net veld, so ver as wat jy kan kyk.",
+      "fact_ids": [
+        "D14"
+      ],
+      "tone": "Verlig en wyd.",
+      "audio_file": null,
+      "effect": "wind",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "De Wet en sy manne staan met hul perde bo-op die berg en kyk ver oor die leë veld uit."
+    },
+    {
+      "id": "dankie",
+      "title": "Wie het gehelp?",
+      "screen_text": "Een goeie vraag het die pad gewys.",
+      "narration": "De Wet het die storie later self in ’n boek geskryf. Daarom weet ons vandag daarvan.\n\nMaar een ding het hy nie neergeskryf nie: die naam van die man by die hut. Dit is jammer. Sonder hom het De Wet nie van die bobbejane se pad geweet nie.\n\nAs jy eendag voor ’n groot berg staan, kyk mooi. Vra iemand wat weet. En dan, tree vir tree …\n\n*Bôggom!*",
+      "asset_id": "plaas",
+      "interaction": "Vier goeie keuses; geen verkeerde een nie.",
+      "hint": "Vir wie wil jy dankie sê?",
+      "optional_text": "Raak een van hulle.",
+      "fact_ids": [
+        "D15",
+        "D16"
+      ],
+      "tone": "Warm.",
+      "audio_file": null,
+      "effect": "keuses",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Aand by die plaas. De Wet, Adriaan en die manne eet om ’n vuur. Agter hulle vreet die perde hooi.",
+      "choices": [
+        {
+          "id": "dewet",
+          "asset_id": "dankie-dewet",
+          "label": "De Wet",
+          "reply": "Dankie, generaal! Jy het nog ’n vraag gevra."
+        },
+        {
+          "id": "man",
+          "asset_id": "dankie-man",
+          "label": "Die man by die hut",
+          "reply": "Dankie! Jy het die berg geken."
+        },
+        {
+          "id": "adriaan",
+          "asset_id": "dankie-adriaan",
+          "label": "Adriaan",
+          "reply": "Dankie, Adriaan! Jy was bang, en jy het tog geklim."
+        },
+        {
+          "id": "perde",
+          "asset_id": "dankie-perd",
+          "sound": "runnik",
+          "label": "Die perde",
+          "reply": "Dankie, perde! Julle was so moeg, en julle het aangehou."
+        }
+      ]
+    }
+  ],
+  "source_names": [
+    "Christiaan de Wet, Three Years’ War, hoofstuk 19 (op angloboerwar.com)",
+    "South African Military History Society: Piet de Wet",
+    "Wikipedia: Piet de Wet",
+    "Hoewe op klip: bigsoundbank.com (CC0)",
+    "Die perd se runnik: GoodListener, freesound.org, via VoxeLibre (CC BY 3.0)"
+  ],
+  "caregiver_info": [
+    "Hierdie verhaal kom uit generaal De Wet se eie boek, Three Years’ War, hoofstuk 19. Dit het in Augustus 1900 gebeur, tydens die Anglo-Boereoorlog. Hy was daar, maar dit is net sy kant van die storie. Ons het nie ’n tweede bron vir die gesprekke nie.",
+    "Die gesprek by die hut en die woorde oor die Rooi See volg sy boek, vertaal en vereenvoudig. Die bobbejaan wat roep, is ons s’n. So ook dat Adriaan bang was: De Wet skryf net van sy lang gesig. Dat die man by die hut daar woon, lei ons af. De Wet skryf dat manne en perde gegly en geval het, maar nie dat iemand seergekry het nie.",
+    "De Wet gee nie die man by die hut se naam nie. Hy noem hom op ’n manier wat vandag kwetsend is, en in die boek sê die man “baas” vir hom. Ons het dit uitgelaat. Praat gerus daaroor: wie se name word in ou stories vergeet?",
+    "Piet de Wet het in Julie 1900 oorgegee, omtrent ’n maand voor die tog oor die berg. Hy het gedink die oorlog is verlore en dat dit net meer ellende oor die mense sou bring. In Januarie 1901 het hy Christiaan in ’n ope brief gevra om op te hou. Later het hy gehelp om Boere te werf wat aan die Britse kant geveg het. Vir Christiaan was dit verraad, en die broers is nooit versoen nie. Die storie sê dit was verkeerd. Met ouer kinders kan julle praat oor hoekom Piet dit gedoen het, en wat hy anders kon doen.",
+    "Die Britse soldate is nie die “slegtes” nie. Hulle was ook ver van die huis af. As ’n kind vra hoekom hulle geveg het, kan julle sê: “Die Boere wou hulle eie lande regeer, en Brittanje wou daar baas wees.”",
+    "Die oorlog was baie swaarder as hierdie een dag. Plase is afgebrand, en duisende Boere- en swart mense, meestal kinders, is in kampe dood. Dit is nie in die storie nie, maar ouer kinders kan daarvoor reg wees.",
+    "Die speletjie is opsioneel en ’n kind kan nie verloor nie. Dit is uitgedink: in die ware verhaal het die soldate nie teen die berg agternagekom nie.",
+    "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
+    "Die prente is met KI gemaak. Ons weet nie hoe die man by die hut of Adriaan regtig gelyk het nie."
+  ],
+  "order_game": {
+    "title": "Onthou jy die verhaal?",
+    "first": "Watter prent kom eerste?",
+    "next": "Watter prent kom nou?",
+    "later": "Daardie prent kom later. Kyk weer.",
+    "done": "Dit is De Wet se verhaal. Vertel dit vir iemand.",
+    "again": "Speel weer",
+    "items": [
+      {
+        "asset_id": "broers",
+        "label": "Christiaan kyk hoe Piet wegry",
+        "text": "Piet draai teen sy broer."
+      },
+      {
+        "asset_id": "veld",
+        "label": "De Wet en sy manne ry oor die veld",
+        "text": "Daar is soldate oral."
+      },
+      {
+        "asset_id": "hut",
+        "label": "’n Man by ’n hut wys na die berg",
+        "text": "’n Man vertel van die bobbejane."
+      },
+      {
+        "asset_id": "voet",
+        "label": "Die manne rus aan die voet van die berg",
+        "text": "Adriaan trek ’n lang gesig."
+      },
+      {
+        "asset_id": "kloof",
+        "label": "De Wet lei sy perd teen die berg op",
+        "text": "Die manne lei hulle perde teen die berg op."
+      },
+      {
+        "asset_id": "bo",
+        "label": "Die manne staan bo-op die berg",
+        "text": "Hulle is bo!"
+      }
+    ]
+  }
+}

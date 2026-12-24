@@ -5,11 +5,12 @@ import { brandpad } from "./brandpad.js";
 import { stil } from "./klank.js";
 import { kraalmuur } from "./kraalmuur.js";
 import { padoop } from "./padoop.js";
+import { soldate } from "./soldate.js";
 import { volspel } from "./volspel.js";
 import * as voorlees from "./voorlees.js";
 import { wolkspel } from "./wolkspel.js";
 
-const SPELE = { brandpad: [brandpad, 640 / 830], wolke: [wolkspel, 900 / 1120], kraalmuur: [kraalmuur, 1], padoop: [padoop, 400 / 562] };
+const SPELE = { brandpad: [brandpad, 640 / 830], wolke: [wolkspel, 900 / 1120], kraalmuur: [kraalmuur, 1], padoop: [padoop, 400 / 562], soldate: [soldate, 9 / 13] };
 const LUISTER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
 
 /** prent: die toneel se prent, vir die kaart in die storie. */
