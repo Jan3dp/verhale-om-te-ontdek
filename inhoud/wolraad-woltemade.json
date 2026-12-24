@@ -30,7 +30,8 @@
     "F8",
     "F9",
     "F10",
-    "F11"
+    "F11",
+    "F12"
   ],
   "assets": [
     {
@@ -60,32 +61,7 @@
       "living": {
         "mask": "01_storm-masker.webp",
         "horizon": 0.49,
-        "flow": [
-          -0.003,
-          0.01
-        ],
-        "pivot": [
-          0.44,
-          0.57
-        ],
-        "puppets": [
-          {
-            "c": [
-              0.15,
-              0.375
-            ],
-            "r": [
-              0.075,
-              0.085
-            ],
-            "pivot": [
-              0.195,
-              0.36
-            ],
-            "speed": 2,
-            "wave": 0.004
-          }
-        ]
+        "wind": true
       }
     },
     {
@@ -114,66 +90,7 @@
       "temporary": false,
       "living": {
         "mask": "02_wolraad_en_perd-masker.webp",
-        "horizon": 0.375,
-        "flow": [
-          -0.008,
-          0.01
-        ],
-        "puppets": [
-          {
-            "c": [
-              0.366,
-              0.125
-            ],
-            "r": [
-              0.06,
-              0.075
-            ],
-            "pivot": [
-              0.364,
-              0.163
-            ],
-            "idle": 0.1,
-            "touch": 0.06,
-            "flick": 3.4
-          },
-          {
-            "c": [
-              0.425,
-              0.12
-            ],
-            "r": [
-              0.06,
-              0.065
-            ],
-            "pivot": [
-              0.42,
-              0.142
-            ],
-            "idle": -0.1,
-            "touch": -0.05,
-            "flick": 4.7,
-            "phase": 1.9
-          },
-          {
-            "c": [
-              0.06,
-              0.6
-            ],
-            "r": [
-              0.14,
-              0.32
-            ],
-            "pivot": [
-              0.074,
-              0.465
-            ],
-            "idle": 0.035,
-            "touch": 0.045,
-            "speed": 1.3
-          }
-        ],
-        "shaped": true
+        "horizon": 0.375
       }
     },
     {
@@ -226,11 +143,7 @@
       "temporary": false,
       "living": {
         "mask": "04_veilig_op_strand-masker.webp",
-        "horizon": 0.275,
-        "flow": [
-          -0.008,
-          0.008
-        ]
+        "horizon": 0.275
       }
     },
     {
@@ -259,10 +172,6 @@
       "living": {
         "mask": "05_stil_strand-masker.webp",
         "horizon": 0.375,
-        "flow": [
-          -0.008,
-          0.008
-        ],
         "pace": 0.55
       }
     },
@@ -288,15 +197,7 @@
       "temporary": false,
       "living": {
         "mask": "06_see_en_skip-masker.webp",
-        "horizon": 0.31,
-        "flow": [
-          0.003,
-          0.01
-        ],
-        "pivot": [
-          0.18,
-          0.315
-        ]
+        "horizon": 0.31
       }
     },
     {
@@ -338,36 +239,126 @@
       "cutout": true
     },
     {
-      "id": "paar-een",
-      "source_filename": "09_paar_een_los.png",
-      "web_filename": "09_paar_een_los.webp",
+      "id": "golf-een",
+      "source_filename": "11_golf_een.png",
+      "web_filename": "11_golf_een.webp",
       "used_in": [
         "weer"
       ],
-      "note": "Twee geredde mense, uit 04_veilig_op_strand.png gesny.",
+      "note": "Los brander, uit 06_see_en_skip.png gesny (gereedskap/uitsny/5_golwe.py).",
       "files": [
         {
-          "file": "09_paar_een_los-110.webp",
-          "width": 110,
-          "height": 200
+          "file": "11_golf_een-400.webp",
+          "width": 400,
+          "height": 86
         }
       ],
       "temporary": false,
       "cutout": true
     },
     {
-      "id": "paar-twee",
-      "source_filename": "10_paar_twee_los.png",
-      "web_filename": "10_paar_twee_los.webp",
+      "id": "golf-twee",
+      "source_filename": "12_golf_twee.png",
+      "web_filename": "12_golf_twee.webp",
       "used_in": [
         "weer"
       ],
-      "note": "Twee geredde mense, uit 04_veilig_op_strand.png gesny.",
+      "note": "Los brander, uit 01_storm.png gesny (gereedskap/uitsny/5_golwe.py).",
       "files": [
         {
-          "file": "10_paar_twee_los-231.webp",
-          "width": 231,
-          "height": 200
+          "file": "12_golf_twee-416.webp",
+          "width": 416,
+          "height": 72
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "mens-sit",
+      "source_filename": "04_veilig_op_strand.png",
+      "web_filename": "13_mens_sit.webp",
+      "used_in": [
+        "weer"
+      ],
+      "note": "’n Geredde mens wat sit, uit 04_veilig_op_strand.png gesny.",
+      "files": [
+        {
+          "file": "13_mens_sit-121.webp",
+          "width": 121,
+          "height": 190
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "mens-staan",
+      "source_filename": "04_veilig_op_strand.png",
+      "web_filename": "14_mens_staan.webp",
+      "used_in": [
+        "weer"
+      ],
+      "note": "’n Geredde mens wat staan; staan agter iemand wat sit, uit 04_veilig_op_strand.png gesny.",
+      "files": [
+        {
+          "file": "14_mens_staan-78.webp",
+          "width": 78,
+          "height": 177
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "mens-moeg",
+      "source_filename": "04_veilig_op_strand.png",
+      "web_filename": "15_mens_moeg.webp",
+      "used_in": [
+        "weer"
+      ],
+      "note": "’n Geredde mens wat rus, uit 04_veilig_op_strand.png gesny.",
+      "files": [
+        {
+          "file": "15_mens_moeg-210.webp",
+          "width": 210,
+          "height": 207
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "mens-troos",
+      "source_filename": "04_veilig_op_strand.png",
+      "web_filename": "16_mens_troos.webp",
+      "used_in": [
+        "weer"
+      ],
+      "note": "’n Geredde mens wat iemand troos, uit 04_veilig_op_strand.png gesny.",
+      "files": [
+        {
+          "file": "16_mens_troos-166.webp",
+          "width": 166,
+          "height": 204
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "lantern",
+      "source_filename": "racheltjie/05_ligte_in_die_nag.png",
+      "web_filename": "17_lantern.webp",
+      "used_in": [
+        "hartseer"
+      ],
+      "note": "Lantern uit Racheltjie se prent gesny. Dit is die kind se gebaar, nie deel van die geskiedenis nie.",
+      "files": [
+        {
+          "file": "17_lantern-120.webp",
+          "width": 120,
+          "height": 236
         }
       ],
       "temporary": false,
@@ -381,7 +372,7 @@
       "screen_text": "Die see is wild. ’n Skip is in gevaar.",
       "narration": "Lank, lank gelede, toe Kaapstad nog maar ’n klein dorpie was, kom daar ’n groot storm oor die see. Dit is winter. Dit is 1 Junie 1773.\n\n*Woeeee!* Hoor jy die wind? Dit ruk en pluk aan die skepe in Tafelbaai. Die golwe word al hoe hoër. Hulle rol nader en nader, en breek met ’n groot *plof* op die strand.\n\nTussen al die wit skuim lê ’n groot houtskip. Die skip se naam is De Jonge Thomas. ’n Anker hou die skip op sy plek. Maar hoe lank nog?",
       "asset_id": "storm",
-      "interaction": "Die see, wolke en skip beweeg rustig. ’n Vee of tik laat die wind ’n rukkie harder waai. Die Beweging-knoppie stop alles.",
+      "interaction": "Lig speel rustig oor die see en wolke. ’n Vee of tik laat die wind ’n rukkie harder waai. Die Beweging-knoppie stop alles.",
       "hint": "Vee oor die lug. Laat die wind waai!",
       "optional_text": "Sien jy die plat berg? Dit is Tafelberg.",
       "fact_ids": [
@@ -434,7 +425,25 @@
             "x": 15.3,
             "y": 37.5,
             "r": 6.5,
-            "text": "Daar is die vlag! Die skip kom van Nederland."
+            "text": "Daar is die vlag! Die skip kom van Nederland.",
+            "zone": [
+              [
+                9,
+                31
+              ],
+              [
+                22,
+                31
+              ],
+              [
+                22,
+                44
+              ],
+              [
+                9,
+                44
+              ]
+            ]
           },
           {
             "id": "venster",
@@ -442,7 +451,29 @@
             "x": 22.8,
             "y": 50.8,
             "r": 5.5,
-            "text": "Daar is die venstertjies van die skip!"
+            "text": "Daar is die venstertjies van die skip!",
+            "zone": [
+              [
+                17,
+                45.5
+              ],
+              [
+                29,
+                46
+              ],
+              [
+                34,
+                52
+              ],
+              [
+                34,
+                58
+              ],
+              [
+                18,
+                57
+              ]
+            ]
           },
           {
             "id": "seil",
@@ -450,7 +481,53 @@
             "x": 57.5,
             "y": 36.5,
             "r": 8,
-            "text": "Daar is die groot seil. Die wind druk daarteen."
+            "text": "Daar is die groot seil. Die wind druk daarteen.",
+            "zone": [
+              [
+                24,
+                20
+              ],
+              [
+                34,
+                11
+              ],
+              [
+                60,
+                19
+              ],
+              [
+                63,
+                30
+              ],
+              [
+                74,
+                43
+              ],
+              [
+                66,
+                46
+              ],
+              [
+                58,
+                45.5
+              ],
+              [
+                49,
+                44
+              ],
+              [
+                49,
+                27
+              ],
+              [
+                34,
+                42
+              ],
+              [
+                24,
+                42
+              ]
+            ]
           }
         ]
       }
@@ -459,15 +536,16 @@
       "id": "wolraad",
       "title": "Hier kom Wolraad",
       "screen_text": "Wolraad Woltemade sien die gevaar. Hy wil help.",
-      "narration": "Baie mense staan op die strand en kyk. Daar is soldate ook. Hulle offisier waarsku die mense om weg te bly van die branders. Die see is te gevaarlik.\n\n*Klop-klop, klop-klop.* Daar kom ’n man op ’n perd aangery. Dit is Wolraad Woltemade. Hy is nie ’n koning nie. Hy is nie ’n kaptein nie. Hy is ’n melkboer.\n\nWolraad kyk na die skip. Hy sien dat die mense hulp nodig het. Toe draai hy die perd se kop na die see. Stap vir stap gaan hulle saam na die water toe.",
+      "narration": "Baie mense staan op die strand en kyk. Daar is ook soldate wat wag hou. Hulle offisier waarsku die mense om weg te bly van die branders. Die see is te gevaarlik.\n\n*Klop-klop, klop-klop.* Daar kom ’n man op ’n perd aangery. Dit is Wolraad Woltemade. Hy is nie ’n koning nie. Hy is nie ’n kaptein nie. Hy is ’n melkboer. En hy is ’n pa.\n\nEen van die soldate op die strand is sy seun. Mense vertel dat Wolraad vir hom kos gebring het. So begin die dag: ’n pa wat vir sy kind iets te ete bring.\n\nMaar toe sien Wolraad die skip. Hy sien dat die mense hulp nodig het. Toe draai hy die perd se kop na die see. Stap vir stap gaan hulle saam na die water toe.",
       "asset_id": "wolraad-perd",
-      "interaction": "Die perd se ore ruk nou en dan en die stert swaai rustig. ’n Aanraking laat dit ’n rukkie meer gebeur. Geen vermenslikte spraak nie.",
+      "interaction": "Lig speel rustig oor die see en wolke; ’n aanraking laat die wind ’n rukkie waai. Die perd en Wolraad bly stil staan. Geen vermenslikte spraak nie.",
       "hint": "Streel die perd.",
       "optional_text": "Ons weet nie seker wat die perd se naam was nie.",
       "fact_ids": [
         "F4",
         "F7",
-        "F8"
+        "F8",
+        "F12"
       ],
       "tone": "Warmte en deernis; geen superheldpose nie.",
       "audio_file": null,
@@ -515,7 +593,7 @@
       "screen_text": "Wolraad en die perd gaan weer. En weer.",
       "narration": "Is Wolraad nou klaar? Nee. Daar is nog mense op die skip.\n\nHy draai die perd om. Terug in die koue water. Terug deur die branders. Terug na die skip. En weer kom twee mense saam strand toe.\n\nToe nog ’n keer. En nog ’n keer! Die man is nat. Die perd is nat. Die wind waai en waai. Maar elke keer staan daar twee mense meer op die strand. Sewe keer, vertel die ou verhaal. Help jy tel?",
       "asset_id": "see-skip",
-      "interaction": "Reddingspeletjie (op die eienaar se versoek, 23 Desember 2026): die kind skuif Wolraad en die perd sewe keer na die skip en terug, elke keer met twee mense. Dit kan nie misluk nie en die uitkoms bly altyd veertien. Geen tyd, punte of straf nie. ’n Knoppie doen dieselfde. Blaai kan dit enige tyd verbysteek. Die laaste, noodlottige poging is nie deel van die speletjie nie.",
+      "interaction": "Reddingspeletjie (op die eienaar se versoek, 23 Desember 2026): die kind skuif Wolraad en die perd sewe keer na die skip en terug, elke keer met twee mense. Dit kan nie misluk nie en die uitkoms bly altyd veertien. Elke rit word swaarder: groter branders en ’n stadiger perd, sodat die kind self voel hoe moeg hulle word. Die geredde mense kom een vir een op die strand aan en bly daar, tot al veertien daar is. Geen tyd, punte of straf nie. ’n Knoppie doen dieselfde. Blaai kan dit enige tyd verbysteek. Die laaste, noodlottige poging is nie deel van die speletjie nie.",
       "hint": "Skuif die perd na die skip.",
       "optional_text": "Sewe groepies van twee is veertien.",
       "fact_ids": [
@@ -538,20 +616,130 @@
         "go": "Swem na die skip",
         "back": "Swem strand toe",
         "again": "Speel weer",
-        "at_ship": "Twee mense hou vas. Nou terug strand toe!",
+        "at_ship": [
+          "Twee mense hou vas. Nou terug strand toe!",
+          "Twee mense hou styf vas. Die golwe stoot en trek!",
+          "Twee mense hou styf vas. Stadig, stadig terug strand toe."
+        ],
         "counts": [
           "Twee mense is veilig.",
-          "Nou is vier mense veilig.",
-          "Nou is ses mense veilig.",
-          "Nou is agt mense veilig.",
-          "Nou is tien mense veilig.",
-          "Nou is twaalf mense veilig.",
-          "Veertien mense is veilig! Sewe groepies van twee is veertien."
+          "Nou is vier mense veilig. Die golwe word groter.",
+          "Nou is ses mense veilig. Die perd blaas hard.",
+          "Nou is agt mense veilig. Die perd word moeg.",
+          "Nou is tien mense veilig. Kyk hoe hoog is die golwe nou!",
+          "Nou is twaalf mense veilig. Die perd swem al hoe stadiger.",
+          "Veertien mense is veilig! Sewe groepies van twee is veertien. Wolraad en die perd is baie, baie moeg."
         ],
         "safety": "Dit is net ’n speletjie. By regte water roep ons ’n grootmens.",
         "ashore": [
-          "paar-een",
-          "paar-twee"
+          {
+            "asset_id": "mens-sit",
+            "x": 90.29,
+            "y": 87.5,
+            "w": 6.2,
+            "z": 2
+          },
+          {
+            "asset_id": "mens-staan",
+            "x": 93.71,
+            "y": 83.06,
+            "w": 4.0,
+            "z": 1
+          },
+          {
+            "asset_id": "mens-moeg",
+            "x": 68.52,
+            "y": 90.0,
+            "w": 11.08,
+            "z": 1
+          },
+          {
+            "asset_id": "mens-troos",
+            "x": 74.72,
+            "y": 87.81,
+            "w": 8.76,
+            "z": 2
+          },
+          {
+            "asset_id": "mens-moeg",
+            "x": 86.52,
+            "y": 94.0,
+            "w": 12.24,
+            "z": 5,
+            "flip": true
+          },
+          {
+            "asset_id": "mens-troos",
+            "x": 82.24,
+            "y": 91.58,
+            "w": 9.68,
+            "z": 6,
+            "flip": true
+          },
+          {
+            "asset_id": "mens-sit",
+            "x": 54.68,
+            "y": 94.5,
+            "w": 7.04,
+            "z": 4,
+            "flip": true
+          },
+          {
+            "asset_id": "mens-staan",
+            "x": 53.29,
+            "y": 89.46,
+            "w": 4.54,
+            "z": 3,
+            "flip": true
+          },
+          {
+            "asset_id": "mens-moeg",
+            "x": 60.65,
+            "y": 99.0,
+            "w": 13.7,
+            "z": 8
+          },
+          {
+            "asset_id": "mens-staan",
+            "x": 65.16,
+            "y": 91.57,
+            "w": 5.08,
+            "z": 7
+          },
+          {
+            "asset_id": "mens-sit",
+            "x": 45.0,
+            "y": 100.3,
+            "w": 7.87,
+            "z": 7,
+            "flip": true
+          },
+          {
+            "asset_id": "mens-troos",
+            "x": 35.13,
+            "y": 99.74,
+            "w": 10.83,
+            "z": 8,
+            "flip": true
+          },
+          {
+            "asset_id": "mens-sit",
+            "x": 79.13,
+            "y": 101.0,
+            "w": 7.87,
+            "z": 9
+          },
+          {
+            "asset_id": "mens-troos",
+            "x": 86.04,
+            "y": 100.44,
+            "w": 10.83,
+            "z": 10
+          }
+        ],
+        "waves": [
+          "golf-een",
+          "golf-twee"
         ]
       }
     },
@@ -584,8 +772,8 @@
       "screen_text": "Wolraad en die perd het nie weer teruggekom nie.",
       "narration": "Nou kom die hartseer deel. Kom sit nader, dan lees ons dit saam.\n\nDaar is nog mense op die skip. Wolraad en die perd gaan weer om te help. Maar hierdie keer is almal bang, en te veel mense gryp gelyk aan die perd vas. Die perd is moeg, en die see is te sterk. Hulle kom nie weer terug strand toe nie. Wolraad en die perd het verdrink.\n\nDit word stil op die strand. Net die golwe kom en gaan. Kom en gaan.",
       "asset_id": "stil-strand",
-      "interaction": "Geen speletjie of ontsluitvereiste nie. ’n Stil toneel met gewone blaai; voorlees kan gestop of herhaal word.",
-      "hint": "Lees of luister gerus saam.",
+      "interaction": "Die kind mag ’n lantern op die stil strand neersit; dit word dan stadig aand. Raak weer om dieselfde lantern te skuif. Dit is nie ’n speletjie nie: geen telling, beloning of ontsluitvereiste, en die toneel is heel as die kind niks doen nie. Voorlees kan gestop of herhaal word.",
+      "hint": "Jy kan ’n lantern hier neersit.",
       "optional_text": "Dit is reg om hartseer te voel en met ’n grootmens te praat.",
       "fact_ids": [
         "F6",
@@ -593,14 +781,23 @@
       ],
       "tone": "Sag, duidelik en eerlik; geen doodstoneel in die prent nie.",
       "audio_file": null,
-      "effect": null,
+      "effect": "lantern",
       "view": {
         "ratio": 0.8,
         "x": 0.4,
         "y": 0.5,
         "zoom": 1
       },
-      "alt": "’n Leë, stil strand. ’n Dowwe ry spore loop na die see."
+      "alt": "’n Leë, stil strand. ’n Dowwe ry spore loop na die see.",
+      "calm": true,
+      "lantern": {
+        "asset_id": "lantern",
+        "place": [
+          44,
+          74
+        ],
+        "text": "Die lantern brand vir Wolraad en die perd."
+      }
     },
     {
       "id": "onthou",
@@ -648,16 +845,19 @@
     "Rijksmuseum, Amsterdam (afdruk uit 1775)",
     "Cape Town Museum",
     "Loxton Heritage Park",
-    "Wêreldwyd"
+    "Wêreldwyd",
+    "MaSS (Nederlandse erfenisdiens se skeepswrakke)"
   ],
   "caregiver_info": [
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die woorde met klank, soos “Woeeee!” en “Boem!”, is daar om saam te maak. Die gebeure kom uit ons bronne; die klanke en die verteltrant is ons s’n.",
     "Die bronne verskil oor party dinge: of die perd geleen was, en of die mense aan ’n tou of aan die perd vasgehou het.",
     "By die laaste rit was die mense op die skip baie bang, en te veel van hulle het gelyk by die perd hulp gesoek. Dit was niemand se skuld nie. Sommige hervertellings noem ses mense, maar ons kon nie dié getal bevestig nie.",
-    "Die speletjies is opsioneel. In die reddingspeletjie bring die kind altyd sewe keer twee mense terug, soos in die bekende verslag. ’n Kind kan nie verloor nie, en die hartseer slot kom nie in daardie speletjie voor nie.",
+    "Die speletjies is opsioneel. In die reddingspeletjie bring die kind altyd sewe keer twee mense terug, soos in die bekende verslag. Die golwe word elke keer groter en die perd swem stadiger, sodat ’n kind kan voel hoe moeg hulle raak. ’n Kind kan nie verloor nie, en die hartseer slot kom nie in daardie speletjie voor nie.",
+    "By die hartseer einde kan ’n kind ’n lantern op die strand neersit. Dit is ons eie manier om te onthou; dit kom nie uit die bronne nie. Julle kan ook net stil saam kyk.",
     "Die prente is kunstenaarsindrukke wat met KI gemaak is. Ons weet nie presies hoe Wolraad, die perd of die skip gelyk het nie.",
-    "Baie mense noem die perd Vonk, maar die bronne wat ons gelees het, bevestig nie die naam nie."
+    "Baie mense noem die perd Vonk, maar die bronne wat ons gelees het, bevestig nie die naam nie.",
+    "Wolraad se seun was een van die soldate wat op die strand wag gehou het. Verskeie bronne vertel dat Wolraad vir hom kos gebring het, maar South African History Online sê net dat hy verbygery het. Daarom sê die storie: “Mense vertel …”."
   ],
   "order_game": {
     "title": "Onthou jy die verhaal?",

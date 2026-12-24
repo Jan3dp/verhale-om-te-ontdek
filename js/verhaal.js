@@ -2,10 +2,12 @@
 import { el, laai, lees, stoor, wortel } from "./gedeel.js";
 import { effek } from "./effekte.js";
 import * as voorlees from "./voorlees.js";
-import { beesspel, dekspel, kyksoek, reddingspel, swemtoneel, volgordespel } from "./speletjies.js";
+import { beesspel, dekspel, kyksoek, reddingspel, swemtoneel, volgordespel, vraespel } from "./speletjies.js";
 import { leef } from "./lewend.js";
+import { hartspel } from "./hart.js";
+import { karossoek, oefenspel, wonder } from "./racheltjie.js";
 
-const SPELE = { kraal: beesspel, dek: dekspel };
+const SPELE = { kraal: beesspel, dek: dekspel, vrae: vraespel, hart: hartspel, oefening: oefenspel };
 let id, main, beeldgids; // word deur bou() gestel
 const klem = (v, laag, hoog) => Math.min(hoog, Math.max(laag, v));
 
@@ -56,6 +58,9 @@ const KEUSE_IKONE = {
   skaap: "M7 16a3 3 0 0 1-1-5.500A3.500 3.500 0 0 1 11 7a3.500 3.500 0 0 1 6 1.500A3 3 0 0 1 17 16zM9 16v4M15 16v4M18 10h2.500c.5 2-.5 4-2.500 4",
   skip: "M3 15h18l-3 5H6zM12 15V3M12 4l7 8h-7M12 6l-6 6h6",
   olifant: "M4 19v-7a5 5 0 0 1 5-5h6a4 4 0 0 1 4 4v5a1.500 1.500 0 0 0 3 0M4 19h3v-3h4v3h3v-4M13 7c-2 2-2 6 1 7c2-1 2-5 0-7M17 10.500v.1",
+  boek: "M12 6C9.500 4 6 4 3 5v14c3-1 6.500-1 9 1c2.500-2 6-2 9-1V5c-3-1-6.500-1-9 1zM12 6v14",
+  dokter: "M6 3v5a5 5 0 0 0 10 0V3M11 13v3a4.500 4.500 0 0 0 9 0v-2M20 14a2 2 0 1 0 0-4a2 2 0 0 0 0 4z",
+  musiek: "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0z",
   help: "M4 11l8-7 8 7M6 10v9h12v-9M10 19v-5h4v5",
 };
 
@@ -109,6 +114,10 @@ function maakToneel(toneel, bates, nommer) {
 
   if (toneel.game) {
     const spel = el("div", { class: "spel" }, raam, el("div", { class: "teks" }, ...(SPELE[toneel.game.kind] ?? reddingspel)(toneel, raam, gids)));
+    if (toneel.game.first) { // die speletjie kom voor die storieteks, anders verklap die teks die antwoorde
+      const na = el("div", { class: "teks na" }, ...[...teks.children].slice(2));
+      return el("section", { id: toneel.id, class: `toneel metspel eersspel ${toneel.id}`, "aria-labelledby": kopId }, teks, spel, na);
+    }
     return el("section", { id: toneel.id, class: `toneel metspel ${toneel.id}`, "aria-labelledby": kopId }, teks, spel);
   }
   if (toneel.effect === "keuses") {
@@ -116,7 +125,7 @@ function maakToneel(toneel, bates, nommer) {
     antwoord.textContent = toneel.optional_text;
   } else if (toneel.find) {
     teks.append(el("p", { class: "ontdekking", text: toneel.optional_text }));
-    const soek = el("div", { class: "soekblok" }, raam, kyksoek(toneel, raam));
+    const soek = el("div", { class: "soekblok" }, raam, toneel.dress ? karossoek(toneel, raam, gids, kyksoek) : kyksoek(toneel, raam));
     return el("section", { id: toneel.id, class: `toneel ${toneel.id}`, "aria-labelledby": kopId }, soek, teks);
   } else if (!toneel.effect && !toneel.swim) {
     teks.append(el("p", { class: "ontdekking", text: toneel.optional_text }), el("p", { class: "wenk stil", text: toneel.hint }));
@@ -125,8 +134,10 @@ function maakToneel(toneel, bates, nommer) {
     const raak = el("button", { class: "raak", type: "button", "aria-label": toneel.hint });
     raam.append(raak, el("div", { class: "wenkplek" }, wenk, antwoord));
     const swem = toneel.swim ? swemtoneel(toneel, raam, gids) : null;
+    // ’n Stil toneel (calm): geen windvlaag of rimpel nie, en die troosteks staan altyd daar.
+    if (toneel.calm) teks.append(el("p", { class: "ontdekking", text: toneel.optional_text }));
     const ontdek = (vanvoor, ev) => {
-      raam.vlaag?.();
+      if (!toneel.calm) raam.vlaag?.();
       const sê = raam.raakEffek?.(ev) ?? toneel.optional_text;
       const art = raak.closest("section");
       if (vanvoor) {
@@ -140,7 +151,7 @@ function maakToneel(toneel, bates, nommer) {
     let veeg = null;
     raak.addEventListener("pointerdown", (ev) => { veeg = ev.clientX; });
     raak.addEventListener("pointermove", (ev) => {
-      if (veeg === null || Math.abs(ev.clientX - veeg) < 40) return;
+      if (toneel.calm || veeg === null || Math.abs(ev.clientX - veeg) < 40) return;
       veeg = ev.clientX;
       ontdek(false, ev);
     });
@@ -148,7 +159,7 @@ function maakToneel(toneel, bates, nommer) {
     raak.addEventListener("click", (ev) => {
       swem?.();
       ontdek(true, ev);
-      if (ev.detail > 0) rimpel(raam, ev);
+      if (ev.detail > 0 && !toneel.calm) rimpel(raam, ev);
     });
   }
   return el("section", { id: toneel.id, class: `toneel ${toneel.id}`, "aria-labelledby": kopId }, raam, teks);
@@ -261,7 +272,7 @@ export async function bou(verhaalId, houer) {
         el("p", { class: "onder", text: d.subtitle }),
         el("p", { class: "nota" }, el("strong", { text: "Vir grootmense: " }), d.caregiver_note),
         el("a", { class: "groot", href: `#${d.scenes[0].id}`, text: "Begin die verhaal" })),
-      ...tonele, d.order_game ? volgordespel(d.order_game, (naam) => beeldgids + bates.get(naam).files[0].file) : null, maakEinde(d, tonele), maakGrootmense(d),
+      ...tonele, d.wonder ? wonder(d.wonder, (naam) => beeldgids + bates.get(naam).files.at(-1).file) : null, d.order_game ? volgordespel(d.order_game, (naam) => beeldgids + bates.get(naam).files[0].file) : null, maakEinde(d, tonele), maakGrootmense(d),
     ].filter(Boolean));
   } catch (fout) {
     console.error(fout);

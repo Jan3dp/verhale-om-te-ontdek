@@ -1,8 +1,13 @@
 // Opsionele speletjies. Geen tyd, punte of straf nie, en die uitkoms is altyd dieselfde.
 import { el } from "./gedeel.js";
+import * as voorlees from "./voorlees.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
+// “Speel weer” luister eers ná ’n oomblik, sodat ’n kind wat vinnig tik nie die einde mis nie.
+const klaarTyd = new WeakMap();
+const merkKlaar = (knop) => klaarTyd.set(knop, performance.now());
+const magWeer = (knop) => performance.now() - (klaarTyd.get(knop) ?? -1e9) > 1500;
 const klem = (v, laag, hoog) => Math.min(hoog, Math.max(laag, v));
 
 function mens() {
@@ -76,39 +81,58 @@ export function kyksoek(toneel, raam) {
       k.style.cssText = `left:${p.x}%;top:${p.y}%;width:${p.r * 2}%`;
       return k;
     });
-    for (const k of plekke) k.addEventListener("click", () => {
+    const raak = [...plekke];
+    laag.append(...plekke);
+    if (item.zone) { // die hele ding reageer op aanraking, nie net die sirkel nie
+      const v = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      v.setAttribute("viewBox", "0 0 100 100");
+      v.setAttribute("class", "raakvorm");
+      v.setAttribute("aria-hidden", "true");
+      v.innerHTML = `<polygon points="${item.zone.map((p) => p.join()).join(" ")}"/>`;
+      laag.append(v);
+      raak.push(v.firstChild);
+    }
+    for (const k of raak) k.addEventListener("click", () => {
       for (const p of plekke) p.classList.add("gevind");
       oor.delete(item);
       const [volgende] = oor;
       pil.textContent = `${item.text} ${volgende ? f.next.replace("{}", volgende.label) : f.done}`;
     });
-    laag.append(...plekke);
   }
   return pil;
 }
 
-// Waar die geredde pare op die sand sit: x, y (voete) en breedte in persentasie.
-const SITPLEKKE = [[94, 90, 5.2], [84, 92.5, 9.6], [73, 95.5, 5.4], [94.5, 98.5, 10.2], [62, 98.5, 5.6], [80, 100, 10], [51, 100, 5.6]];
+// Een brander: van ver af tot naby die strand. deel loop van 0 tot 1.
+const AANTAL_GOLWE = 5;
+const golfplek = (deel, i) => ({ x: 30 + ((i * 37) % 48) + deel * 9, y: 37 + deel * 36 });
 
-/** Bou die speletjie in die raam en gee die teksdele terug. */
+/** Bou die speletjie in die raam en gee die teksdele terug.
+    Elke rit is swaarder: groter branders, ’n stadiger perd. Dit kan steeds nie misluk nie. */
 export function reddingspel(toneel, raam, adres) {
   const g = toneel.game;
   const laag = raam.querySelector(".laag");
   const span = maakSpan(adres(g.figure), adres(g.people));
-  const pare = SITPLEKKE.slice(0, g.trips).map(([x, y, b], i) => {
-    const p = el("img", { class: "paar", src: adres(g.ashore[i % 2]), alt: "", loading: "lazy", draggable: "false" });
-    p.style.cssText = `left:${x}%;bottom:${100 - y}%;width:${b}%;z-index:${Math.round(y) - 80}${i % 4 > 1 ? ";scale:-1 1" : ""}`;
+  const dein = span.firstElementChild;
+  // Elke geredde mens is ’n eie prent en bly op die strand; hulle kom een vir een aan, twee per rit.
+  const mense = g.ashore.map(({ asset_id, x, y, w, z, flip }, i) => {
+    const p = el("img", { class: i % 2 ? "gered tweede" : "gered", src: adres(asset_id), alt: "", loading: "lazy", draggable: "false" });
+    p.style.cssText = `left:${x}%;bottom:${100 - y}%;width:${w}%;z-index:${z}${flip ? ";scale:-1 1" : ""}`;
     return p;
   });
+  const golwe = Array.from({ length: AANTAL_GOLWE }, (_, i) =>
+    el("img", { class: "golf", src: adres(g.waves[i % g.waves.length]), alt: "", width: 400, height: 80, loading: "lazy", draggable: "false" }));
   const teiken = el("div", { class: "teiken", "aria-hidden": "true" });
-  laag.append(...pare, teiken, span);
+  laag.append(...mense, ...golwe, teiken, span);
 
   const groepies = el("div", { class: "groepies", role: "img" });
   for (let i = 0; i < g.trips; i++) groepies.append(el("span", { class: "groepie" }, mens(), mens()));
   const taal = el("p", { class: "speltaal", role: "status" });
   const knop = el("button", { class: "groot swem", type: "button" });
 
-  let plek, rit, saam, besig = 0;
+  let plek, rit, saam;
+  let swaar = 0; // 0 by die eerste rit, 1 by die sewende
+  let tog = null; // die perd swem self: { van, na, t }
+  let doel = null; // die kind se vinger: die perd swem agterna
 
   function skuif(p) {
     plek = { x: klem(p.x, 17, 78), y: klem(p.y, 38, 78) };
@@ -118,6 +142,9 @@ export function reddingspel(toneel, raam, adres) {
   }
   function wys() {
     const klaar = rit === g.trips;
+    swaar = Math.min(1, rit / (g.trips - 1));
+    raam.vlaag?.basis(1.5 * swaar);
+    span.style.setProperty("--dein", 1 + 1.4 * swaar);
     span.classList.toggle("saam", saam);
     span.classList.toggle("uit", !saam && !klaar);
     span.classList.toggle("klaar", klaar);
@@ -128,18 +155,22 @@ export function reddingspel(toneel, raam, adres) {
     knop.textContent = klaar ? g.again : saam ? g.back : g.go;
     knop.classList.toggle("lig", klaar);
     [...groepies.children].forEach((k, i) => k.classList.toggle("vol", i < rit));
-    pare.forEach((p, i) => p.classList.toggle("hier", i < rit));
+    mense.forEach((p, i) => p.classList.toggle("hier", i < rit * 2));
     groepies.setAttribute("aria-label", `${rit * 2} mense is veilig op die strand`);
   }
   function kyk() {
     if (rit === g.trips) return;
     if (!saam && byDieSkip(plek)) {
       saam = true;
-      taal.textContent = g.at_ship;
+      taal.textContent = g.at_ship[Math.round(swaar * (g.at_ship.length - 1))];
       wys();
     } else if (saam && byDieStrand(plek)) {
       saam = false;
       rit += 1;
+      if (rit === g.trips) {
+        merkKlaar(knop);
+        doel = null;
+      }
       taal.textContent = g.counts[rit - 1];
       wys();
     }
@@ -147,43 +178,96 @@ export function reddingspel(toneel, raam, adres) {
   function begin() {
     rit = 0;
     saam = false;
+    tog = doel = null;
     taal.textContent = toneel.hint;
     skuif(STRAND);
     wys();
   }
   function swem() {
-    if (besig || rit === g.trips) return;
-    const van = plek;
+    if (tog || rit === g.trips) return;
+    doel = null;
     const na = saam ? STRAND : SKIP;
     if (!beweeg()) { skuif(na); kyk(); return; }
-    let t0 = null;
-    const stap = (nou) => {
-      t0 ??= nou;
-      const t = Math.min(1, (nou - t0) / 1900);
+    tog = { van: plek, na, t: 0 };
+    wek();
+  }
+
+  // Een lus vir die branders en die perd. Dit loop net terwyl die prent op die skerm is.
+  let raf = 0, laas = 0, tyd = 0, sigbaar = false;
+  function lus(nou) {
+    raf = 0;
+    if (!beweeg()) { // Beweging is afgeskakel: voltooi die rit dadelik
+      const na = tog?.na ?? doel;
+      tog = doel = null;
+      dein.style.translate = "";
+      if (na) { skuif(na); kyk(); }
+      return;
+    }
+    const dt = laas ? Math.min(0.05, (nou - laas) / 1000) : 0;
+    laas = nou;
+    tyd += dt * (0.1 + 0.07 * swaar);
+    let teen = 0; // hoe sterk ’n brander nou teen die perd druk
+    golwe.forEach((golf, i) => {
+      const deel = (tyd + i / AANTAL_GOLWE) % 1;
+      const p = golfplek(deel, i);
+      const breed = (24 + 34 * deel) * (0.5 + 0.7 * swaar);
+      golf.style.left = `${p.x}%`;
+      golf.style.top = `${p.y}%`;
+      golf.style.width = `${breed}%`;
+      golf.style.opacity = Math.min(1, 4 * deel, 5 * (1 - deel)) * Math.min(1, 1.6 * swaar);
+      golf.style.zIndex = p.y > plek.y - 1.5 ? 31 : 29; // verby die perd rol dit voor hom
+      const ver = Math.hypot((p.x - plek.x) / breed / 0.5, (p.y - plek.y) / 5);
+      teen = Math.max(teen, Math.exp(-ver * ver));
+    });
+    teen *= swaar;
+    dein.style.translate = `0 ${-16 * teen}%`; // die brander lig die perd op
+    const rem = 1 - 0.65 * teen;
+    if (tog) {
+      tog.t = Math.min(1, tog.t + (dt * rem) / (1.9 * (1 + 1.1 * swaar)));
+      const { van, na, t } = tog;
       const e = t * t * (3 - 2 * t);
       const kurwe = (k) => (1 - e) ** 2 * van[k] + 2 * e * (1 - e) * DRAAI[k] + e * e * na[k];
+      if (t === 1) tog = null;
       skuif({ x: kurwe("x"), y: kurwe("y") });
-      besig = t < 1 ? requestAnimationFrame(stap) : 0;
-      if (!besig) kyk();
-    };
-    besig = requestAnimationFrame(stap);
+      if (!tog) kyk();
+    } else if (doel) {
+      const dx = doel.x - plek.x, dy = doel.y - plek.y, ver = Math.hypot(dx, dy);
+      const tree = swaar ? dt * rem * (26 + 170 * (1 - swaar) ** 2) : ver; // die eerste rit volg die vinger presies
+      const deel = ver > tree ? tree / ver : 1;
+      if (deel === 1 && !greep) doel = null;
+      skuif({ x: plek.x + dx * deel, y: plek.y + dy * deel });
+      kyk();
+    }
+    wek();
   }
+  function wek() {
+    if (!raf && sigbaar && beweeg()) raf = requestAnimationFrame(lus);
+  }
+  new IntersectionObserver((r) => {
+    sigbaar = r.at(-1).isIntersecting;
+    laas = 0;
+    if (!sigbaar) { cancelAnimationFrame(raf); raf = 0; }
+    wek();
+  }).observe(raam);
+  new MutationObserver(() => { laas = 0; wek(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-beweging"] });
 
   let greep = null;
   span.addEventListener("pointerdown", (ev) => {
     if (rit === g.trips || !ev.isPrimary || ev.button > 0) return;
-    cancelAnimationFrame(besig);
-    besig = 0;
+    tog = doel = null;
     greep = { x: ev.clientX, y: ev.clientY, van: plek, r: laag.getBoundingClientRect(), geskuif: false };
     span.setPointerCapture(ev.pointerId);
     span.classList.add("vas");
   });
   span.addEventListener("pointermove", (ev) => {
-    if (!greep) return;
+    if (!greep || rit === g.trips) return;
     const dx = ev.clientX - greep.x, dy = ev.clientY - greep.y;
     if (!greep.geskuif && Math.hypot(dx, dy) < 6) return;
     greep.geskuif = true;
-    skuif({ x: greep.van.x + (dx / greep.r.width) * 100, y: greep.van.y + (dy / greep.r.height) * 100 });
+    doel = { x: klem(greep.van.x + (dx / greep.r.width) * 100, 17, 78), y: klem(greep.van.y + (dy / greep.r.height) * 100, 38, 78) };
+    if (beweeg()) return wek();
+    skuif(doel);
+    doel = null;
     kyk();
   });
   const los = (ev) => {
@@ -195,7 +279,7 @@ export function reddingspel(toneel, raam, adres) {
   };
   span.addEventListener("pointerup", los);
   span.addEventListener("pointercancel", los);
-  knop.addEventListener("click", () => (rit === g.trips ? begin() : swem()));
+  knop.addEventListener("click", () => (rit === g.trips ? magWeer(knop) && begin() : swem()));
 
   begin();
   return [taal, knop, groepies, el("p", { class: "veiligheid", text: g.safety })];
@@ -277,7 +361,9 @@ export function beesspel(toneel, raam, adres) {
     koei.classList.add("hier", "wag");
     vry = true;
     plek = { ...WAGPLEK };
-    loop(koei, [{ x: -20, y: 80 }, WAGPLEK], () => {});
+    const van = { x: -20, y: 80 };
+    sit(koei, van); // dadelik, anders het ’n baie vinnige tik nog geen plek om van te begin nie
+    loop(koei, [van, WAGPLEK], () => {});
   }
   function in_() {
     if (!vry) return;
@@ -291,6 +377,7 @@ export function beesspel(toneel, raam, adres) {
     const by = 15 + ((plek.y - 54) / 33) * 19;
     loop(koei, [...pad, { ...HEK, b: 15 }, { x, y, b }].map((p, i) => (i === 0 && pad.length === 1 ? { ...p, b: by } : p)), () => {
       nr += 1;
+      if (nr === totaal) merkKlaar(knop);
       taal.textContent = g.counts[nr - 1];
       wys();
       if (nr < totaal) kom();
@@ -337,7 +424,7 @@ export function beesspel(toneel, raam, adres) {
     koei.addEventListener("pointerup", los);
     koei.addEventListener("pointercancel", los);
   });
-  knop.addEventListener("click", () => (nr === totaal ? begin() : in_()));
+  knop.addEventListener("click", () => (nr === totaal ? magWeer(knop) && begin() : in_()));
 
   begin();
   return [taal, knop, koppe, el("p", { class: "veiligheid", text: g.safety })];
@@ -385,6 +472,7 @@ export function dekspel(toneel, raam, adres) {
     if (wolk || nr === totaal) return;
     raam.vlaag?.();
     nr += 1;
+    if (nr === totaal) merkKlaar(knop);
     taal.textContent = g.counts[nr - 1];
     wys();
     const van = rand, na = plek(nr);
@@ -426,10 +514,79 @@ export function dekspel(toneel, raam, adres) {
   });
   raam.addEventListener("click", () => { if (!geveeg) waai(); });
   for (const s of ["pointerup", "pointercancel", "pointerleave"]) raam.addEventListener(s, () => { veeg = null; });
-  knop.addEventListener("click", () => (nr === totaal ? begin() : waai()));
+  knop.addEventListener("click", () => (nr === totaal ? magWeer(knop) && begin() : waai()));
 
   begin();
   return [taal, knop, tellers, el("p", { class: "veiligheid", text: g.safety })];
+}
+
+/** Wat sê Japie? Die kind kies ’n antwoord; daarna wys die prent wat hy regtig gesê het. Geen keuse is verkeerd nie. */
+export function vraespel(toneel, raam) {
+  const g = toneel.game;
+  const borrel = el("p", { class: "borrel", role: "status" });
+  raam.append(borrel);
+  const taal = el("p", { class: "speltaal", role: "status" });
+  const keuses = el("div", { class: "antwoorde", role: "group", "aria-label": toneel.hint });
+  const knop = el("button", { class: "groot", type: "button" });
+  let nr = 0, tel = 0, doen = null;
+
+  const sê = (wie, teks) => {
+    borrel.className = `borrel ${wie === g.says ? "seun" : "kaptein"}`;
+    borrel.replaceChildren(el("span", { class: "wie", text: `${wie}: ` }), `“${teks}”`);
+  };
+  const wysKnop = (teks, werk) => { knop.textContent = teks; knop.hidden = false; doen = werk; };
+  function antwoord() {
+    const laaste = nr === g.questions.length - 1;
+    sê(g.says, g.questions[nr].answer);
+    if (laaste) { taal.textContent = g.done; merkKlaar(knop); }
+    knop.classList.toggle("lig", laaste);
+    wysKnop(laaste ? g.again : g.next, () => {
+      nr = laaste ? 0 : nr + 1;
+      vra();
+      keuses.querySelector("button").focus({ preventScroll: true });
+    });
+  }
+  function telSaam() {
+    tel += 1;
+    if (tel > g.numbers.length) return antwoord();
+    borrel.className = "borrel seun tel";
+    borrel.textContent = `${g.numbers[tel - 1]} …`;
+    if (tel === g.numbers.length) knop.textContent = g.tell;
+  }
+  function vra() {
+    const v = g.questions[nr];
+    tel = 0;
+    knop.hidden = true;
+    knop.classList.remove("lig");
+    sê(g.asks, v.ask);
+    taal.textContent = toneel.hint;
+    keuses.replaceChildren(...v.choices.map((k) => {
+      const b = el("button", { class: "antwoord", type: "button", "aria-pressed": "false", text: k.label });
+      b.addEventListener("click", () => {
+        voorlees.stop();
+        for (const a of keuses.querySelectorAll(".antwoord")) {
+          a.disabled = true;
+          a.setAttribute("aria-pressed", String(a === b));
+        }
+        taal.textContent = k.reply;
+        // Net die gekose antwoord bly, sodat die prent en die knop saam op ’n foon pas.
+        for (const ry of keuses.children) ry.hidden = !ry.contains(b);
+        raam.scrollIntoView({ block: "nearest", behavior: document.documentElement.dataset.beweging === "aan" ? "smooth" : "auto" });
+        if (v.count) wysKnop(g.count, telSaam);
+        else antwoord();
+        knop.focus({ preventScroll: true });
+      });
+      // Vir kinders wat nog nie lees nie. Verskyn net as die toestel ’n Afrikaanse stem het.
+      const hoor = el("button", { class: "hoor", type: "button", hidden: true, "aria-label": `${g.listen} ${k.label}` });
+      hoor.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
+      hoor.addEventListener("click", () => voorlees.begin({ teks: k.label.replace(/[“”]/g, "") }, () => {}));
+      voorlees.wagVirStem(() => { hoor.hidden = false; });
+      return el("div", { class: "antwoordry" }, b, hoor);
+    }));
+  }
+  knop.addEventListener("click", () => { if (magWeer(knop)) doen?.(); });
+  vra();
+  return [taal, keuses, knop, el("p", { class: "veiligheid", text: g.safety })];
 }
 
 function skommel(n) {

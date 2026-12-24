@@ -1,8 +1,10 @@
 {
  "skil": {
-  "weergawe": "10f3d6531a",
+  "weergawe": "927d4f37b7",
   "lêers": [
+   "beelde/chris-barnard/kenteken_chris.webp",
    "beelde/ikoon.svg",
+   "beelde/japie-greyling/kenteken_japie.webp",
    "beelde/racheltjie-de-beer/kenteken_racheltjie.webp",
    "beelde/van-hunks/kenteken_van_hunks.webp",
    "beelde/wolraad-woltemade/kenteken_wolraad.webp",
@@ -10,26 +12,31 @@
    "index.html",
    "inhoud/verhale.json",
    "js/aflaai.js",
+   "js/bloedpad.js",
    "js/effekte.js",
    "js/gedeel.js",
+   "js/hart.js",
+   "js/klank.js",
    "js/lewend.js",
+   "js/racheltjie.js",
    "js/speletjies.js",
    "js/tuis.js",
    "js/verhaal.js",
    "js/voorlees.js",
+   "js/wolraad.js",
    "vanlyn.html",
    "inhoud/aflaai.json"
   ]
  },
  "stories": {
   "wolraad-woltemade": {
-   "weergawe": "a35e52a81a",
+   "weergawe": "52a103c8a2",
    "teks": [
     "inhoud/wolraad-woltemade.json",
     "verhale/wolraad-woltemade/index.html"
    ],
    "klein": {
-    "grepe": 602244,
+    "grepe": 691328,
     "prente": [
      "beelde/wolraad-woltemade/01_storm-640.webp",
      "beelde/wolraad-woltemade/01_storm-masker.webp",
@@ -44,12 +51,17 @@
      "beelde/wolraad-woltemade/06_see_en_skip-masker.webp",
      "beelde/wolraad-woltemade/07_wolraad_te_perd_los-640.webp",
      "beelde/wolraad-woltemade/08_twee_matrose_los-320.webp",
-     "beelde/wolraad-woltemade/09_paar_een_los-110.webp",
-     "beelde/wolraad-woltemade/10_paar_twee_los-231.webp"
+     "beelde/wolraad-woltemade/11_golf_een-400.webp",
+     "beelde/wolraad-woltemade/12_golf_twee-416.webp",
+     "beelde/wolraad-woltemade/13_mens_sit-121.webp",
+     "beelde/wolraad-woltemade/14_mens_staan-78.webp",
+     "beelde/wolraad-woltemade/15_mens_moeg-210.webp",
+     "beelde/wolraad-woltemade/16_mens_troos-166.webp",
+     "beelde/wolraad-woltemade/17_lantern-120.webp"
     ]
    },
    "groot": {
-    "grepe": 1027550,
+    "grepe": 1116634,
     "prente": [
      "beelde/wolraad-woltemade/01_storm-1024.webp",
      "beelde/wolraad-woltemade/01_storm-masker.webp",
@@ -64,19 +76,24 @@
      "beelde/wolraad-woltemade/06_see_en_skip-masker.webp",
      "beelde/wolraad-woltemade/07_wolraad_te_perd_los-640.webp",
      "beelde/wolraad-woltemade/08_twee_matrose_los-320.webp",
-     "beelde/wolraad-woltemade/09_paar_een_los-110.webp",
-     "beelde/wolraad-woltemade/10_paar_twee_los-231.webp"
+     "beelde/wolraad-woltemade/11_golf_een-400.webp",
+     "beelde/wolraad-woltemade/12_golf_twee-416.webp",
+     "beelde/wolraad-woltemade/13_mens_sit-121.webp",
+     "beelde/wolraad-woltemade/14_mens_staan-78.webp",
+     "beelde/wolraad-woltemade/15_mens_moeg-210.webp",
+     "beelde/wolraad-woltemade/16_mens_troos-166.webp",
+     "beelde/wolraad-woltemade/17_lantern-120.webp"
     ]
    }
   },
   "racheltjie-de-beer": {
-   "weergawe": "8e36df52ef",
+   "weergawe": "47de18edb2",
    "teks": [
     "inhoud/racheltjie-de-beer.json",
     "verhale/racheltjie-de-beer/index.html"
    ],
    "klein": {
-    "grepe": 765170,
+    "grepe": 864260,
     "prente": [
      "beelde/racheltjie-de-beer/01_werf-640.webp",
      "beelde/racheltjie-de-beer/01_werf-masker.webp",
@@ -95,11 +112,14 @@
      "beelde/racheltjie-de-beer/10_koei_wit-440.webp",
      "beelde/racheltjie-de-beer/11_koei_bles-440.webp",
      "beelde/racheltjie-de-beer/12_kalfie-306.webp",
-     "beelde/racheltjie-de-beer/13_kraalmuur_los-1200.webp"
+     "beelde/racheltjie-de-beer/13_kraalmuur_los-1200.webp",
+     "beelde/racheltjie-de-beer/14_spore_toe_los-1200.webp",
+     "beelde/racheltjie-de-beer/15_karos_los-458.webp",
+     "beelde/racheltjie-de-beer/16_sonder_karos_los-1200.webp"
     ]
    },
    "groot": {
-    "grepe": 1671204,
+    "grepe": 1770486,
     "prente": [
      "beelde/racheltjie-de-beer/01_werf-1200.webp",
      "beelde/racheltjie-de-beer/01_werf-masker.webp",
@@ -118,7 +138,10 @@
      "beelde/racheltjie-de-beer/10_koei_wit-440.webp",
      "beelde/racheltjie-de-beer/11_koei_bles-440.webp",
      "beelde/racheltjie-de-beer/12_kalfie-306.webp",
-     "beelde/racheltjie-de-beer/13_kraalmuur_los-1200.webp"
+     "beelde/racheltjie-de-beer/13_kraalmuur_los-1200.webp",
+     "beelde/racheltjie-de-beer/14_spore_toe_los-1200.webp",
+     "beelde/racheltjie-de-beer/15_karos_los-458.webp",
+     "beelde/racheltjie-de-beer/16_sonder_karos_los-1200.webp"
     ]
    }
   },
@@ -174,6 +197,126 @@
      "beelde/van-hunks/11_hoed_weg-1200.webp",
      "beelde/van-hunks/11_hoed_weg-masker.webp",
      "beelde/van-hunks/12_hoed_los-176.webp"
+    ]
+   }
+  },
+  "japie-greyling": {
+   "weergawe": "775327731f",
+   "teks": [
+    "inhoud/japie-greyling.json",
+    "verhale/japie-greyling/index.html"
+   ],
+   "klein": {
+    "grepe": 499692,
+    "prente": [
+     "beelde/japie-greyling/01_Japie-640.webp",
+     "beelde/japie-greyling/02_Die_plaas_voor_sonop-640.webp",
+     "beelde/japie-greyling/03_Ruiters_in_die_donker-640.webp",
+     "beelde/japie-greyling/04_Soldate_op_die_werf-640.webp",
+     "beelde/japie-greyling/04_Soldate_op_die_werf-masker.webp",
+     "beelde/japie-greyling/05_Die_vrae-640.webp",
+     "beelde/japie-greyling/06_Teen_die_muur-640.webp",
+     "beelde/japie-greyling/07_Die_hand-640.webp",
+     "beelde/japie-greyling/08_Die_boek-640.webp",
+     "beelde/japie-greyling/09_pakpapier-640.webp"
+    ]
+   },
+   "groot": {
+    "grepe": 1390620,
+    "prente": [
+     "beelde/japie-greyling/01_Japie-1200.webp",
+     "beelde/japie-greyling/02_Die_plaas_voor_sonop-1200.webp",
+     "beelde/japie-greyling/03_Ruiters_in_die_donker-1200.webp",
+     "beelde/japie-greyling/04_Soldate_op_die_werf-1200.webp",
+     "beelde/japie-greyling/04_Soldate_op_die_werf-masker.webp",
+     "beelde/japie-greyling/05_Die_vrae-1200.webp",
+     "beelde/japie-greyling/06_Teen_die_muur-1200.webp",
+     "beelde/japie-greyling/07_Die_hand-1200.webp",
+     "beelde/japie-greyling/08_Die_boek-1200.webp",
+     "beelde/japie-greyling/09_pakpapier-640.webp"
+    ]
+   }
+  },
+  "chris-barnard": {
+   "weergawe": "6d4467d0b0",
+   "teks": [
+    "inhoud/chris-barnard.json",
+    "verhale/chris-barnard/index.html"
+   ],
+   "klein": {
+    "grepe": 924540,
+    "prente": [
+     "beelde/chris-barnard/01_Die_dokter-640.webp",
+     "beelde/chris-barnard/02_Die_Karoo-640.webp",
+     "beelde/chris-barnard/02_Die_Karoo-masker.webp",
+     "beelde/chris-barnard/03_Die_masjien-640.webp",
+     "beelde/chris-barnard/04_Die_pasient-640.webp",
+     "beelde/chris-barnard/05_Denise_se_kamer-640.webp",
+     "beelde/chris-barnard/06_Die_span-640.webp",
+     "beelde/chris-barnard/07_Die_blou_lappe-640.webp",
+     "beelde/chris-barnard/08_Dit_klop-640.webp",
+     "beelde/chris-barnard/09_Die_radio-640.webp",
+     "beelde/chris-barnard/10_Later-640.webp",
+     "beelde/chris-barnard/11_Die_los_hart-560.webp",
+     "beelde/chris-barnard/12_Die_wiel-200.webp",
+     "beelde/chris-barnard/13_Hande-960.webp",
+     "beelde/chris-barnard/14_Kiem_1-200.webp",
+     "beelde/chris-barnard/14_Kiem_2-200.webp",
+     "beelde/chris-barnard/14_Kiem_3-200.webp",
+     "beelde/chris-barnard/15_Skuim-260.webp",
+     "beelde/chris-barnard/16_Bak-900.webp",
+     "beelde/chris-barnard/17_Yswater-700.webp",
+     "beelde/chris-barnard/18_Ys_1-200.webp",
+     "beelde/chris-barnard/18_Ys_2-200.webp",
+     "beelde/chris-barnard/19_Koue_hart-560.webp",
+     "beelde/chris-barnard/20_teel-220.webp",
+     "beelde/chris-barnard/20_teelbrug-220.webp",
+     "beelde/chris-barnard/21_pyp_bog_donker-220.webp",
+     "beelde/chris-barnard/21_pyp_bog_leeg-220.webp",
+     "beelde/chris-barnard/21_pyp_bog_rooi-220.webp",
+     "beelde/chris-barnard/21_pyp_reg_donker-220.webp",
+     "beelde/chris-barnard/21_pyp_reg_leeg-220.webp",
+     "beelde/chris-barnard/21_pyp_reg_rooi-220.webp",
+     "beelde/chris-barnard/22_Gordyn-420.webp",
+     "beelde/chris-barnard/23_Masjientjie-320.webp"
+    ]
+   },
+   "groot": {
+    "grepe": 1710192,
+    "prente": [
+     "beelde/chris-barnard/01_Die_dokter-1200.webp",
+     "beelde/chris-barnard/02_Die_Karoo-1200.webp",
+     "beelde/chris-barnard/02_Die_Karoo-masker.webp",
+     "beelde/chris-barnard/03_Die_masjien-1200.webp",
+     "beelde/chris-barnard/04_Die_pasient-1200.webp",
+     "beelde/chris-barnard/05_Denise_se_kamer-1200.webp",
+     "beelde/chris-barnard/06_Die_span-1200.webp",
+     "beelde/chris-barnard/07_Die_blou_lappe-1200.webp",
+     "beelde/chris-barnard/08_Dit_klop-640.webp",
+     "beelde/chris-barnard/09_Die_radio-1200.webp",
+     "beelde/chris-barnard/10_Later-1200.webp",
+     "beelde/chris-barnard/11_Die_los_hart-560.webp",
+     "beelde/chris-barnard/12_Die_wiel-200.webp",
+     "beelde/chris-barnard/13_Hande-960.webp",
+     "beelde/chris-barnard/14_Kiem_1-200.webp",
+     "beelde/chris-barnard/14_Kiem_2-200.webp",
+     "beelde/chris-barnard/14_Kiem_3-200.webp",
+     "beelde/chris-barnard/15_Skuim-260.webp",
+     "beelde/chris-barnard/16_Bak-900.webp",
+     "beelde/chris-barnard/17_Yswater-700.webp",
+     "beelde/chris-barnard/18_Ys_1-200.webp",
+     "beelde/chris-barnard/18_Ys_2-200.webp",
+     "beelde/chris-barnard/19_Koue_hart-560.webp",
+     "beelde/chris-barnard/20_teel-220.webp",
+     "beelde/chris-barnard/20_teelbrug-220.webp",
+     "beelde/chris-barnard/21_pyp_bog_donker-220.webp",
+     "beelde/chris-barnard/21_pyp_bog_leeg-220.webp",
+     "beelde/chris-barnard/21_pyp_bog_rooi-220.webp",
+     "beelde/chris-barnard/21_pyp_reg_donker-220.webp",
+     "beelde/chris-barnard/21_pyp_reg_leeg-220.webp",
+     "beelde/chris-barnard/21_pyp_reg_rooi-220.webp",
+     "beelde/chris-barnard/22_Gordyn-420.webp",
+     "beelde/chris-barnard/23_Masjientjie-320.webp"
     ]
    }
   }

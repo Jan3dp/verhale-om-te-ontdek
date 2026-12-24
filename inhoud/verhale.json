@@ -28,6 +28,24 @@
       "route": "/verhale/van-hunks/",
       "badge": "beelde/van-hunks/kenteken_van_hunks.webp",
       "badge_alt": "Van Hunks met sy pyp"
+    },
+    {
+      "id": "japie-greyling",
+      "title": "Japie Greyling",
+      "subtitle": "’n Seun wat nie wou sê nie",
+      "label": "Ware verhaal",
+      "route": "/verhale/japie-greyling/",
+      "badge": "beelde/japie-greyling/kenteken_japie.webp",
+      "badge_alt": "Japie met sy koffiepot"
+    },
+    {
+      "id": "chris-barnard",
+      "title": "Chris Barnard",
+      "subtitle": "Die nag toe ’n nuwe hart begin klop het",
+      "label": "Ware verhaal",
+      "route": "/verhale/chris-barnard/",
+      "badge": "beelde/chris-barnard/kenteken_chris.webp",
+      "badge_alt": "Chris in sy wit doktersjas"
     }
   ]
 }

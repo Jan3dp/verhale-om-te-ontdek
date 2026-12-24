@@ -1,15 +1,13 @@
-// QR-konfigurasieplekhouer: wys die presiese adres wat die QR-kode moet dra.
-import { el, laai, adres } from "./gedeel.js";
+// QR-kodes vir grootmense om te druk. gereedskap/maak_qr.py teken die prente uit verhale.json.
+import { el, laai, adres, wortel } from "./gedeel.js";
 
 const plek = document.getElementById("qr");
-const { domain, stories } = await laai("inhoud/verhale.json");
-for (const s of stories) {
-  plek.append(
+const { app_title, domain, stories } = await laai("inhoud/verhale.json");
+const werf = domain.replace(/\/$/, "");
+for (const s of [{ id: "tuisblad", title: app_title, route: "/" }, ...stories]) {
+  plek.append(el("section", { class: "qrkaart" },
     el("h2", { text: s.title }),
-    el("p", { class: "nota" },
-      el("strong", { text: "Nog nie drukgereed nie. " }),
-      domain
-        ? `Die QR-kode moet hierdie adres dra: ${domain.replace(/\/$/, "")}${s.route}`
-        : `Die domein ontbreek nog. Die QR-kode moet die volledige domein plus hierdie roete dra: ${s.route}`),
-    el("p", {}, el("a", { class: "groot lig", href: adres(s.route), text: "Toets die roete" })));
+    el("img", { src: `${wortel}qr/${s.id}.svg`, alt: `QR-kode vir ${s.title}`, width: 260, height: 260 }),
+    el("p", { class: "qradres", text: werf + s.route }),
+    el("a", { class: "groot lig", href: s.route === "/" ? `${wortel}index.html` : adres(s.route), text: "Maak oop" })));
 }

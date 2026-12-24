@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "language": "af",
+  "story_id": "japie-greyling",
+  "title": "Japie Greyling",
+  "subtitle": "’n Seun wat nie wou sê nie",
+  "kind_label": "Ware verhaal",
+  "route": "/verhale/japie-greyling/",
+  "badge_asset": "kenteken_japie.webp",
+  "badge_alt": "Japie met sy koffiepot",
+  "badge_crop": {
+    "asset_id": "japie",
+    "box": [
+      338,
+      14,
+      858,
+      534
+    ]
+  },
+  "completion_label": "Klaar gedoen",
+  "caregiver_note": "In hierdie ware verhaal dreig soldate om ’n kind te skiet. Niemand word geskiet nie. Lees of luister gerus saam.",
+  "narration_status": "teks gereed; geen klankopnames ingesluit nie",
+  "sources_file": "redaksie/japie-greyling/01_BRONNE.md",
+  "fact_ids": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6",
+    "J7",
+    "J8",
+    "J9",
+    "J10",
+    "J11",
+    "J12",
+    "J13",
+    "J14",
+    "J15"
+  ],
+  "assets": [
+    {
+      "id": "japie",
+      "source_filename": "01_Japie.png",
+      "web_filename": "01_Japie.webp",
+      "used_in": [
+        "onthou",
+        "kenteken"
+      ],
+      "note": "Karakterverwysing en bron van die kenteken.",
+      "files": [
+        {
+          "file": "01_Japie-640.webp",
+          "width": 640
+        },
+        {
+          "file": "01_Japie-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "plaas",
+      "source_filename": "02_Die_plaas_voor_sonop.png",
+      "web_filename": "02_Die_plaas_voor_sonop.webp",
+      "used_in": [
+        "koffie"
+      ],
+      "note": "Geen mense nie. Die lamp en die venster gloei as die kind daaraan raak.",
+      "files": [
+        {
+          "file": "02_Die_plaas_voor_sonop-640.webp",
+          "width": 640
+        },
+        {
+          "file": "02_Die_plaas_voor_sonop-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "ruiters",
+      "source_filename": "03_Ruiters_in_die_donker.png",
+      "web_filename": "03_Ruiters_in_die_donker.webp",
+      "used_in": [
+        "perde",
+        "volgorde"
+      ],
+      "note": "Drie ruiters van agter. Niemand skiet nie.",
+      "files": [
+        {
+          "file": "03_Ruiters_in_die_donker-640.webp",
+          "width": 640
+        },
+        {
+          "file": "03_Ruiters_in_die_donker-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "soldate",
+      "source_filename": "04_Soldate_op_die_werf.png",
+      "web_filename": "04_Soldate_op_die_werf.webp",
+      "used_in": [
+        "soldate",
+        "volgorde"
+      ],
+      "note": "Kakie, geen rooi baadjies nie. Die gewere bly in die saalsakke.",
+      "files": [
+        {
+          "file": "04_Soldate_op_die_werf-640.webp",
+          "width": 640
+        },
+        {
+          "file": "04_Soldate_op_die_werf-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "04_Soldate_op_die_werf-masker.webp",
+        "horizon": 0.2,
+        "pace": 0.8
+      }
+    },
+    {
+      "id": "vrae",
+      "source_filename": "05_Die_vrae.png",
+      "web_filename": "05_Die_vrae.webp",
+      "used_in": [
+        "vrae"
+      ],
+      "note": "Oop lug bo die koppe vir die woorde.",
+      "files": [
+        {
+          "file": "05_Die_vrae-640.webp",
+          "width": 640
+        },
+        {
+          "file": "05_Die_vrae-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "muur",
+      "source_filename": "06_Teen_die_muur.png",
+      "web_filename": "06_Teen_die_muur.webp",
+      "used_in": [
+        "muur",
+        "volgorde"
+      ],
+      "note": "Net skaduwees van die ses soldate; geen gewere nie. Heeltemal stil en nooit in ’n beloningspeletjie nie.",
+      "files": [
+        {
+          "file": "06_Teen_die_muur-640.webp",
+          "width": 640
+        },
+        {
+          "file": "06_Teen_die_muur-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "hand",
+      "source_filename": "07_Die_hand.png",
+      "web_filename": "07_Die_hand.webp",
+      "used_in": [
+        "hand",
+        "volgorde"
+      ],
+      "note": "Japie draai sy kop effens weg.",
+      "files": [
+        {
+          "file": "07_Die_hand-640.webp",
+          "width": 640
+        },
+        {
+          "file": "07_Die_hand-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "boek",
+      "source_filename": "08_Die_boek.png",
+      "web_filename": "08_Die_boek.webp",
+      "used_in": [
+        "boek",
+        "volgorde"
+      ],
+      "note": "Geen leesbare letters in die boek nie.",
+      "files": [
+        {
+          "file": "08_Die_boek-640.webp",
+          "width": 640
+        },
+        {
+          "file": "08_Die_boek-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "papier",
+      "source_filename": "09_pakpapier.png",
+      "web_filename": "09_pakpapier.webp",
+      "used_in": [
+        "boek"
+      ],
+      "note": "Met kode gemaak (gereedskap/japie-greyling/1_prente.py).",
+      "files": [
+        {
+          "file": "09_pakpapier-640.webp",
+          "width": 640,
+          "height": 640
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "koffie",
+      "title": "Koffie in die donker",
+      "screen_text": "Dit is oorlog. Japie Greyling is vroeg wakker.",
+      "narration": "Kom sit, dan vertel ek vir jou ’n ware storie. Dit het meer as honderd jaar gelede gebeur, hier in ons land.\n\nDit was oorlog. Die Boere en die Britse soldate het teen mekaar geveg. Op ’n plaas in die Vrystaat bly ’n seun met die naam Japie Greyling. Hy is omtrent tien. Sy pa en sy twee oudste broers is weg oorlog toe, en Japie help sy ma met die boerdery.\n\nDit is nog pikdonker, maar Japie is al wakker. Hy maak koffie. *Blub, blub, blub,* sê die pot.",
+      "asset_id": "plaas",
+      "interaction": "Die lamp en die venster gloei helderder as die kind daaraan raak. Met die sleutelbord gloei albei.",
+      "hint": "Raak die lamp. Laat dit gloei.",
+      "optional_text": "Mooi! Raak nog ’n lig.",
+      "fact_ids": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "tone": "Stil en knus.",
+      "audio_file": null,
+      "effect": "gloei",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Wit plaashuis onder die sterre. ’n Lamp brand by die deur en daar is lig in die venster.",
+      "glow": {
+        "done": "Al die ligte gloei! Binne maak Japie koffie.",
+        "spots": [
+          {
+            "x": 15.6,
+            "y": 40.5,
+            "r": 13
+          },
+          {
+            "x": 33.3,
+            "y": 45.5,
+            "r": 13
+          }
+        ]
+      }
+    },
+    {
+      "id": "perde",
+      "title": "Perde!",
+      "screen_text": "Die soldate kom! Pa jaag net betyds weg.",
+      "narration": "Vannag is Pa by die huis! Hy het stilletjies in die donker kom kuier.\n\nMaar wag. Hoor jy dit? *Doef-doef, doef-doef, doef-doef.* Perde! Baie perde! Japie gaan sê gou vir Ma.\n\nPa spring in die saal. Twee ander ruiters jaag saam met hom. Oor die bult, die donker in, en weg is hulle.\n\nDie soldate jaag agterna, maar hulle kan Pa nie vang nie.",
+      "asset_id": "ruiters",
+      "interaction": "Elke aanraking laat die hoewe klap en stof opslaan.",
+      "hint": "Raak die veld. Hoor jy die perde?",
+      "optional_text": "Doef-doef! Daar gaan Pa.",
+      "fact_ids": [
+        "J4",
+        "J14"
+      ],
+      "tone": "Vinnig en spannend.",
+      "audio_file": null,
+      "effect": "hoewe",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Drie ruiters jaag in die donker oor ’n bult weg van die plaashuis.",
+      "hooves": {
+        "spots": [
+          [
+            55,
+            63
+          ],
+          [
+            64.5,
+            63
+          ],
+          [
+            71.5,
+            62
+          ]
+        ],
+        "sounds": [
+          "Doef-doef!",
+          "Doef-doef!",
+          "Kedoef!"
+        ]
+      },
+      "says": [
+        "Doef-doef! Daar gaan Pa.",
+        "Doef-doef! Vinnig, oor die bult!",
+        "Kedoef! Hulle is amper weg."
+      ]
+    },
+    {
+      "id": "soldate",
+      "title": "Soldate op die werf",
+      "screen_text": "Kaptein Seely soek Pa. Hy kry net vir Japie.",
+      "narration": "Die lug word grys. Nou is daar oral soldate op die werf. Die perde blaas wit asem in die koue.\n\nHulle kaptein se naam is Seely. Hy soek Pa se kommando. ’n Kommando is ’n groep Boere wat saam veg.\n\nWaar is hulle? Die kaptein vra vir Ma, maar Ma wil niks sê nie. Die kaptein kyk links. Hy kyk regs. En daar, voor hom, staan ’n seun.",
+      "asset_id": "soldate",
+      "interaction": "Kyk en soek; enige volgorde werk.",
+      "hint": "Soek die blou koffiepot.",
+      "optional_text": "Hoe voel Japie nou, dink jy?",
+      "fact_ids": [
+        "J5",
+        "J14"
+      ],
+      "tone": "Gespanne, maar rustig om na te kyk.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Britse soldate te perd op die werf. Kaptein Seely staan voor met sy bruin perd. Japie staan by die deur.",
+      "find": {
+        "done": "Jy het alles gevind!",
+        "next": "Soek nou {}.",
+        "items": [
+          {
+            "id": "pot",
+            "label": "die blou koffiepot",
+            "x": 9.2,
+            "y": 47,
+            "r": 7,
+            "text": "Daar is die koffiepot! Die koffie is seker nog warm.",
+            "zone": [
+              [
+                1,
+                40
+              ],
+              [
+                17,
+                40
+              ],
+              [
+                17,
+                53
+              ],
+              [
+                1,
+                53
+              ]
+            ]
+          },
+          {
+            "id": "hoed",
+            "label": "Japie se hoed",
+            "x": 21.2,
+            "y": 34.5,
+            "r": 7,
+            "text": "Daar is Japie, met sy hoed op!"
+          },
+          {
+            "id": "perd",
+            "label": "die kaptein se bruin perd",
+            "x": 72,
+            "y": 44,
+            "r": 11,
+            "text": "Daar is die kaptein se perd! Dit was ’n lang nag vir hom.",
+            "zone": [
+              [
+                61,
+                46
+              ],
+              [
+                66,
+                35
+              ],
+              [
+                73,
+                34
+              ],
+              [
+                82,
+                42
+              ],
+              [
+                92,
+                42
+              ],
+              [
+                98,
+                52
+              ],
+              [
+                98.5,
+                80
+              ],
+              [
+                94,
+                87
+              ],
+              [
+                74,
+                90
+              ],
+              [
+                73.5,
+                68
+              ],
+              [
+                65,
+                60
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vrae",
+      "title": "Drie vrae",
+      "screen_text": "Die kaptein vra waar die Boere is. Japie wil nie sê nie.",
+      "narration": "“Wie is jy?” vra die kaptein.\n\n“Ek is my pa se seun,” sê Japie. “Die pa wat julle nie kon vang nie.”\n\n“Waarheen is hy?”\n\n“Terug na sy kommando toe.”\n\n“En waar is die kommando?”\n\nJapie kyk na die grond. Hy bly lank stil. Tel saam: een, twee, drie, vier, vyf, ses, sewe, agt, nege, tien.\n\n“Ek dink nie ek kan dit vir jou sê nie,” sê hy.",
+      "asset_id": "vrae",
+      "interaction": "Wat sê Japie? Die kind kies by elke vraag ’n antwoord. Daarna wys die prent wat Japie volgens kaptein Seely gesê het. Geen antwoord is verkeerd nie; geen tyd of punte nie. By vraag drie tel die kind saam tot tien.",
+      "hint": "Wat sê Japie? Kies ’n antwoord.",
+      "optional_text": "",
+      "fact_ids": [
+        "J6"
+      ],
+      "tone": "Stil en dapper.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Kaptein Seely buk vooroor en praat met Japie. Japie staan regop en kyk na hom.",
+      "game": {
+        "kind": "vrae",
+        "first": true,
+        "next": "Volgende vraag",
+        "again": "Speel weer",
+        "count": "Tel saam",
+        "tell": "Wat sê Japie nou?",
+        "numbers": [
+          "Een",
+          "Twee",
+          "Drie",
+          "Vier",
+          "Vyf",
+          "Ses",
+          "Sewe",
+          "Agt",
+          "Nege",
+          "Tien"
+        ],
+        "done": "Japie het nie gesê waar die kommando is nie.",
+        "asks": "Die kaptein vra",
+        "says": "Japie sê",
+        "listen": "Luister na",
+        "safety": "Die keuses is ons eie woorde. Japie se antwoorde in die prent kom uit die kaptein se boek.",
+        "questions": [
+          {
+            "ask": "Wie is jy?",
+            "answer": "Ek is my pa se seun. Die pa wat julle nie kon vang nie.",
+            "choices": [
+              {
+                "label": "“Ek is Japie.”",
+                "reply": "Dit is waar. Maar Japie sê dit anders."
+              },
+              {
+                "label": "“Ek is my pa se seun.”",
+                "reply": "Ja! Japie is trots op sy pa."
+              },
+              {
+                "label": "Bly stil",
+                "reply": "Dit kan ook. Maar Japie praat hard en duidelik."
+              }
+            ]
+          },
+          {
+            "ask": "Waarheen is hy?",
+            "answer": "Terug na sy kommando toe.",
+            "choices": [
+              {
+                "label": "“Weg!”",
+                "reply": "Dit is waar. Japie sê ’n bietjie meer."
+              },
+              {
+                "label": "“Na sy kommando toe.”",
+                "reply": "Ja, net so. Maar hy sê nie waar dit is nie."
+              },
+              {
+                "label": "“Ek weet nie.”",
+                "reply": "Dit sou makliker wees. Maar Japie jok nie."
+              }
+            ]
+          },
+          {
+            "ask": "En waar is die kommando?",
+            "answer": "Ek dink nie ek kan dit vir jou sê nie.",
+            "count": true,
+            "choices": [
+              {
+                "label": "“Daar, agter die bult.”",
+                "reply": "O nee, dan kry die soldate vir Pa! Dink saam met Japie. Tel tot tien."
+              },
+              {
+                "label": "“Ek weet nie.”",
+                "reply": "Dit sou makliker wees. Maar Japie sê reguit wat hy dink. Tel tot tien."
+              },
+              {
+                "label": "“Ek kan nie sê nie.”",
+                "reply": "Ja. Japie kyk na die grond en dink lank. Tel tot tien."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "muur",
+      "title": "Teen die muur",
+      "screen_text": "Japie dink die soldate gaan skiet. Hy sê steeds nie.",
+      "narration": "Nou kom die swaar deel. Kom sit nader, dan lees ons dit saam.\n\n“Jy moet praat,” sê die kaptein, “anders skiet ons jou.” Japie moet teen die muur gaan staan. Ses soldate kniel voor hom. *Klik,* sê die gewere.\n\nJapie dink hulle gaan dit regtig doen. As hy praat, mag hy gaan. Maar dan kry die soldate vir Pa en al die ander.\n\nSanna, wat op die plaas werk, sien wat gebeur. Sy hardloop na Ma toe en skree: “Hulle gaan Japie skiet!”\n\nDit is doodstil op die werf. Japie sit sy hande agter sy rug. Hy lig sy kop op. Hy kyk die kaptein reg in die oë.\n\n“Ek sal nie sê nie.”",
+      "asset_id": "muur",
+      "interaction": "Geen speletjie, beweging of beloning nie. Net ’n stil uitnodiging om soos Japie te staan (die veld “hint”).",
+      "hint": "As jy wil, staan soos Japie: hande agter jou rug, kop op, heeltemal stil.",
+      "optional_text": "",
+      "fact_ids": [
+        "J7",
+        "J14"
+      ],
+      "tone": "Eerlik en stil; nie grusaam nie.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Japie staan regop teen die wit muur met sy hande agter sy rug. Voor hom op die grond lê die skaduwees van ses soldate."
+    },
+    {
+      "id": "hand",
+      "title": "Die kaptein se hand",
+      "screen_text": "Niemand skiet nie. Die kaptein vat Japie se hand.",
+      "narration": "Niemand skiet nie. Die gewere sak.\n\nDie kaptein stap nader en steek sy hand uit. Japie draai sy kop weg, want hy dink die man gaan hom slaan. Maar die kaptein vat sy hand. “Ek hoop ons ontmoet mekaar weer eendag,” sê hy. Toe klim die soldate op en ry weg.\n\nWat het Ma toe gedoen? Ons weet dit nie. Wat dink jy?\n\nJare later het die kaptein ’n geheim vertel. Hy het voor die tyd vir sy sersant gefluister: “Ons gaan nie regtig die seun skiet nie.” Maar Japie het dit nie geweet nie!\n\nWas dit reg om ’n kind so bang te maak? Die kaptein het dit self ook gewonder.",
+      "asset_id": "hand",
+      "interaction": "’n Aanraking wys die kaptein se geheim.",
+      "hint": "Raak die kaptein. Hoor sy geheim.",
+      "optional_text": "Dit het hy vooraf gefluister. Maar Japie het dit nie geweet nie!",
+      "fact_ids": [
+        "J8",
+        "J9",
+        "J14"
+      ],
+      "tone": "Verligting, en ’n vraag om oor te praat.",
+      "audio_file": null,
+      "effect": "fluister",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Kaptein Seely buk en skud Japie se hand voor die wit muur. Japie kyk weg.",
+      "whisper": "Sjuut … Ons gaan nie regtig die seun skiet nie."
+    },
+    {
+      "id": "boek",
+      "title": "’n Boek met Kersfees",
+      "screen_text": "Dertig jaar later stuur die kaptein vir Japie ’n boek.",
+      "narration": "Dertig jaar gaan verby. Japie is nou groot, met kinders van sy eie.\n\nVer weg, oor die see, skryf die ou kaptein ’n boek. Hy skryf van die seun teen die muur. “Solank ek leef,” skryf hy, “sal ek dit nooit vergeet nie.”\n\nEn met Kersfees kry Japie ’n pakkie. *Ritsel, ritsel.* Dit is die boek! Voorin prys die kaptein sy moed.\n\nJapie het amper nooit oor daardie oggend gepraat nie. Sy kinders het eers op skool gehoor dat hulle pa die seun in die storie is.",
+      "asset_id": "boek",
+      "interaction": "Bruin papier lê oor die prent; een aanraking maak die pakkie oop. Daarna maak die kind die boek oop en blaai deur vier kort aanhalings uit Seely se boek.",
+      "hint": "Raak die pakkie. Maak dit oop!",
+      "optional_text": "Ritsel, ritsel! Raak nou die boek. Maak dit oop!",
+      "fact_ids": [
+        "J10",
+        "J11",
+        "J15"
+      ],
+      "tone": "Warm en nadenkend.",
+      "audio_file": null,
+      "effect": "pakkie",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Japie is nou ’n groot man. Hy sit by die tafel en lees ’n boek. Langs hom lê bruin papier en tou.",
+      "paper": "papier",
+      "book": {
+        "pages": [
+          {
+            "text": "Toe sien ek een van die mooiste dinge wat ek nog ooit in my lewe gesien het.",
+            "original": "Then I saw one of the most beautiful things that I have ever seen in my life."
+          },
+          {
+            "text": "Hy het sy kop opgelig, my reg in die gesig gekyk, sy hande agter sy rug gesit en hard en duidelik gesê: ‘Ek sal nie sê nie.’",
+            "original": "He lifted his head, looked me straight in the face, put his hands behind his back, and said in a loud clear voice, ‘Ich sall ne sag.’"
+          },
+          {
+            "text": "Niks op aarde sou my ’n haar op hierdie dapper seun se kop laat seermaak het nie.",
+            "original": "Nothing on earth would have induced me to hurt a hair on the head of this gallant lad."
+          },
+          {
+            "text": "Solank ek leef, sal ek daardie wonderlike oomblik nooit vergeet nie …",
+            "original": "As long as I live I shall never forget that wonderful moment …"
+          }
+        ],
+        "by": "Kaptein Seely, in sy boek",
+        "next": "Raak weer. Blaai om!",
+        "last": "Hy het dit regtig so geskryf, oor Japie.",
+        "closed": "Die boek is toe. Raak weer om dit oop te maak."
+      }
+    },
+    {
+      "id": "onthou",
+      "title": "Ons onthou hom",
+      "screen_text": "Japie was dapper. Om te vertel as jy bang is, is ook dapper.",
+      "narration": "Japie wou nie hê mense moet oor sy storie kwaad wees vir die Britte nie. Die oorlog was verby.\n\nMiskien was hy bang en dapper op dieselfde tyd. Dit kan. Dapper wees beteken nie jy is nooit bang nie.\n\nMaar luister mooi. Geen grootmens mag ’n kind ooit so bang maak nie. As iemand jou bang maak of seermaak, en sê jy mag dit nie vertel nie, dan moet jy juis vertel. Vertel dit vir iemand wat jy vertrou. Dit is ook dapper.",
+      "asset_id": "japie",
+      "interaction": "Drie goeie antwoorde; geen verkeerde keuse nie.",
+      "hint": "Vir wie kan jy vertel?",
+      "optional_text": "Wie luister mooi na jou?",
+      "fact_ids": [
+        "J12",
+        "J13"
+      ],
+      "tone": "Troos en ’n praktiese veiligheidsles.",
+      "audio_file": null,
+      "effect": "keuses",
+      "view": {
+        "ratio": 1.25,
+        "x": 0.48,
+        "y": 0.24,
+        "zoom": 1.35
+      },
+      "alt": "Japie staan in die kombuis met die blou koffiepot in sy hande.",
+      "choices": [
+        {
+          "id": "help",
+          "label": "Ma of Pa",
+          "reply": "Ja! Sê: “Iemand maak my bang.” Hulle wil dit weet."
+        },
+        {
+          "id": "boek",
+          "label": "Juffrou of Meneer",
+          "reply": "Ja! By die skool is daar grootmense wat kan help."
+        },
+        {
+          "id": "troos",
+          "label": "Ouma of Oupa",
+          "reply": "Ja! En hou aan vertel totdat iemand jou help."
+        }
+      ]
+    }
+  ],
+  "source_names": [
+    "J.E.B. Seely, Fear, and Be Slain (1931), uittreksel op die Greyling-familie se webblad",
+    "Weet: Japie Greyling",
+    "Kraal Uitgewers: Japie Greyling, die stilswyende kinderheld",
+    "Boereafrikana: Japie Greyling",
+    "Anglo-Boereoorlogmuseum: Youth Day 2021 (Japie se ma en Sanna)"
+  ],
+  "caregiver_info": [
+    "Hierdie verhaal is waar, maar die bronne verskil oor die datum, die plek en Japie se presiese ouderdom. Ons volg meestal kaptein Seely se eie vertelling uit 1931. Die gesprek is daaruit vertaal.",
+    "Kaptein Seely skryf niks oor wat Japie se ma gedoen het nie. Volgens die Anglo-Boereoorlogmuseum het sy geweier om iets te sê, en het Sanna, wat op die plaas gewerk het, na haar toe gehardloop om haar te vertel. Ons kon nie vind wat sy daarna gedoen het nie. Daarom vra die storie dit vir jou kind.",
+    "Seely skryf dat die vuurpeloton net ’n dreigement was, en dat Japie dit nie geweet het nie. Hy was self nie seker of hy reg opgetree het nie. Praat gerus daaroor.",
+    "Die woorde in die boek is Seely s’n, uit Fear, and Be Slain (1931). Ons het dit self vertaal. In Engels: “Then I saw one of the most beautiful things that I have ever seen in my life.” “He lifted his head, looked me straight in the face, put his hands behind his back, and said in a loud clear voice, ‘Ich sall ne sag.’” “Nothing on earth would have induced me to hurt a hair on the head of this gallant lad.” “As long as I live I shall never forget that wonderful moment …” Ons het die woorde op die Greyling-familie se webblad gelees, nie in die boek self nie. Party sinne gaan in die boek nog verder.",
+    "Japie het ’n geheim bewaar om ander te beskerm. ’n Kind moet ook weet dat ’n geheim wat hom bang maak of seermaak, altyd vertel mag word. Daarom eindig die storie daarmee. Kinders in Suid-Afrika kan Childline gratis bel by 116.",
+    "Volgens een bron het Japie gevra dat sy storie nooit as propaganda teen die Britte gebruik word nie. Ons probeer dit so vertel.",
+    "Die speletjies is opsioneel en ’n kind kan nie verloor nie. By die muur is daar geen speletjie nie, net ’n uitnodiging om soos Japie te staan. Slaan dit gerus oor.",
+    "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
+    "Die klanke en die verteltrant is ons s’n. Die prente is met KI gemaak. Ons weet nie hoe Japie, die kaptein of die huis regtig gelyk het nie."
+  ],
+  "order_game": {
+    "title": "Onthou jy die verhaal?",
+    "first": "Watter prent kom eerste?",
+    "next": "Watter prent kom nou?",
+    "later": "Daardie prent kom later. Kyk weer.",
+    "done": "Dit is Japie se verhaal. Vertel dit vir iemand.",
+    "again": "Speel weer",
+    "items": [
+      {
+        "asset_id": "ruiters",
+        "label": "Drie ruiters jaag in die donker weg",
+        "text": "Pa jaag net betyds weg."
+      },
+      {
+        "asset_id": "soldate",
+        "label": "Soldate te perd op die werf",
+        "text": "Die soldate kom op die werf aan."
+      },
+      {
+        "asset_id": "muur",
+        "label": "Japie staan teen die wit muur",
+        "text": "Japie staan teen die muur. Hy sê nie."
+      },
+      {
+        "asset_id": "hand",
+        "label": "Die kaptein skud Japie se hand",
+        "text": "Die kaptein vat Japie se hand."
+      },
+      {
+        "asset_id": "boek",
+        "label": "’n Groot man lees ’n boek",
+        "text": "Dertig jaar later kry Japie die boek."
+      }
+    ]
+  }
+}

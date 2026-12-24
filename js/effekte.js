@@ -1,5 +1,9 @@
 // Klein, vaste effekte bo-oor die prente. Die groot beweging self is in lewend.js.
 // ’n Effek kan raakEffek(ev) hê: dit loop by elke aanraking en kan die antwoordteks teruggee.
+import { harte, klop, masjien } from "./hart.js";
+import { spoor } from "./racheltjie.js";
+import { lantern } from "./wolraad.js";
+
 const html = document.documentElement;
 const beweeg = () => html.dataset.beweging !== "af";
 
@@ -213,8 +217,123 @@ function mis({ fog, optional_text }, adres) {
   return c;
 }
 
+// Hoewe in die donker: elke aanraking gooi stof op en laat ’n klankwoord spring.
+function hoewe({ hooves, says }) {
+  const e = maak("div", "hoewe");
+  let n = 0, laas = 0, laaste = "";
+  e.raakEffek = () => {
+    const nou = performance.now();
+    if (laaste && nou - laas < 400) return laaste;
+    laas = nou;
+    const beurt = n++ % says.length;
+    laaste = says[beurt];
+    const [x, y] = hooves.spots[beurt];
+    const klank = document.createElement("span");
+    klank.className = "klank";
+    klank.textContent = hooves.sounds[beurt];
+    klank.style.cssText = `left:${x}%;top:${y - 26}%`;
+    const stof = hooves.spots.map(([sx, sy]) => {
+      const p = document.createElement("i");
+      p.style.cssText = `left:${sx}%;top:${sy}%`;
+      return p;
+    });
+    for (const d of [...stof, klank]) {
+      e.append(d);
+      if (beweeg()) d.addEventListener("animationend", () => d.remove());
+      else setTimeout(() => d.remove(), 1800);
+    }
+    return laaste;
+  };
+  return e;
+}
+
+// ’n Fluistering in ’n spraakborrel. Dit verskyn eers as die kind raak.
+function fluister({ whisper }) {
+  const e = maak("div", "fluister");
+  e.removeAttribute("aria-hidden");
+  e.setAttribute("role", "status");
+  e.raakEffek = () => {
+    if (e.firstChild) return;
+    const b = document.createElement("p");
+    b.className = "borrel kaptein";
+    b.textContent = `“${whisper}”`;
+    e.append(b);
+  };
+  return e;
+}
+
+// ’n Pakkie in bruin papier oor die prent. Een aanraking maak dit vir goed oop.
+// Met “book” in die toneel wys elke volgende aanraking ’n bladsy uit die boek.
+function pakkie({ paper, optional_text, book }, adres) {
+  const e = maak("div", "pakkie");
+  for (const kant of ["links", "regs"]) {
+    const h = document.createElement("div");
+    h.className = `helfte ${kant}`;
+    const b = document.createElement("img");
+    b.src = adres(paper);
+    b.alt = "";
+    h.append(b);
+    e.append(h);
+  }
+  const NS = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", "0 0 100 100");
+  const tou = "M0 46C30 45.5 70 46.5 100 46M50 0C49.5 30 50.5 70 50 100M50 46C38 30 26 36 31 43C35 48 45 47 50 46C62 30 74 36 69 43C65 48 55 47 50 46C46 54 41 60 36 63M50 46C54 54 59 61 65 62";
+  for (const klas of ["skadu", "tou", "draad"]) {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", tou);
+    p.setAttribute("class", klas);
+    s.append(p);
+  }
+  e.append(s);
+  const blaai = book && boek(e, book);
+  let laas = 0, laaste = "";
+  e.raakEffek = () => {
+    const nou = performance.now();
+    if (laaste && nou - laas < 600) return laaste; // een vee blaai net een keer
+    laas = nou;
+    laaste = blaai && e.classList.contains("oop") ? blaai() : optional_text;
+    e.classList.add("oop");
+    return laaste;
+  };
+  return e;
+}
+
+/** Los bladsye bo-oor die prent. Elke oproep blaai een om; ná die laaste gaan die boek toe. */
+function boek(e, { pages, by, next, last, closed }) {
+  const b = document.createElement("div");
+  b.className = "boek";
+  e.removeAttribute("aria-hidden");
+  e.setAttribute("role", "status");
+  e.append(b);
+  let nr = 0, bo = null;
+  return () => {
+    const oud = bo;
+    bo = null;
+    if (nr < pages.length) {
+      bo = document.createElement("div");
+      bo.className = "blad";
+      for (const [klas, teks] of [["woorde", `“${pages[nr].text}”`], ["by", by]]) {
+        const p = document.createElement("p");
+        p.className = klas;
+        p.textContent = teks;
+        bo.append(p);
+      }
+      b.prepend(bo);
+    }
+    b.classList.toggle("wys", Boolean(bo));
+    if (oud && bo && beweeg()) {
+      oud.setAttribute("aria-hidden", "true");
+      oud.addEventListener("animationend", () => oud.remove());
+      oud.classList.add("om");
+    } else oud?.remove();
+    nr = bo ? nr + 1 : 0;
+    return !bo ? closed : nr === pages.length ? last : next;
+  };
+}
+
 const EFFEKTE = {
-  lig: () => maak("div", "warmlig"), sneeu, gloei, wedstryd, mis,
+  lig: () => maak("div", "warmlig"), sneeu, spoor: (toneel, gids) => spoor(toneel, gids, sneeu), gloei, wedstryd, mis, hoewe, fluister, pakkie, klop, masjien, harte, lantern,
   rookweg: komEnGaan("rookweg", "waai", "groei"),
   hoedrol: komEnGaan("hoedrol", "rol", "terug"),
 };

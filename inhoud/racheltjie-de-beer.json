@@ -59,10 +59,8 @@
       "living": {
         "mask": "01_werf-masker.webp",
         "horizon": 0.5,
-        "flow": [
-          0.004,
-          0
-        ]
+        "ground": "gras",
+        "wind": true
       }
     },
     {
@@ -89,10 +87,6 @@
       "living": {
         "mask": "02_racheltjie_en_boetie-masker.webp",
         "horizon": 0.9,
-        "flow": [
-          0,
-          0
-        ],
         "pace": 0.8
       }
     },
@@ -139,10 +133,6 @@
       "living": {
         "mask": "04_by_die_miershoop-masker.webp",
         "horizon": 0.9,
-        "flow": [
-          0,
-          0
-        ],
         "pace": 0.6
       }
     },
@@ -170,11 +160,8 @@
       "living": {
         "mask": "05_ligte_in_die_nag-masker.webp",
         "horizon": 0.5,
-        "flow": [
-          0,
-          -0.05
-        ],
-        "pace": 3
+        "pace": 1,
+        "ground": "vuur"
       }
     },
     {
@@ -200,10 +187,6 @@
       "living": {
         "mask": "06_stil_oggend-masker.webp",
         "horizon": 0.9,
-        "flow": [
-          0,
-          0
-        ],
         "pace": 0.45
       }
     },
@@ -332,6 +315,60 @@
       ],
       "temporary": false,
       "cutout": true
+    },
+    {
+      "id": "spore-toe",
+      "source_filename": "14_spore_toe_los.png",
+      "web_filename": "14_spore_toe_los.webp",
+      "used_in": [
+        "sneeu"
+      ],
+      "note": "Skoon sneeu wat oor die spore in 03_in_die_sneeu.png pas; van gereedskap/racheltjie/3_spore.py.",
+      "files": [
+        {
+          "file": "14_spore_toe_los-1200.webp",
+          "width": 1200,
+          "height": 1200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "karos-los",
+      "source_filename": "15_karos_los.png",
+      "web_filename": "15_karos_los.webp",
+      "used_in": [
+        "kinders"
+      ],
+      "note": "Die karos uit 02_racheltjie_en_boetie.png, met ’n bygevoegde binnekant; van gereedskap/racheltjie/4_karos.py.",
+      "files": [
+        {
+          "file": "15_karos_los-458.webp",
+          "width": 458,
+          "height": 585
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "sonder-karos",
+      "source_filename": "16_sonder_karos_los.png",
+      "web_filename": "16_sonder_karos_los.webp",
+      "used_in": [
+        "kinders"
+      ],
+      "note": "Boetie se skouers, die muur en die veld waar die karos was; lê bo-oor die prent totdat die karos omgehang is.",
+      "files": [
+        {
+          "file": "16_sonder_karos_los-1200.webp",
+          "width": 1200,
+          "height": 1200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
     }
   ],
   "scenes": [
@@ -341,7 +378,7 @@
       "screen_text": "Dit is winter in die berge. ’n Storm kom.",
       "narration": "Kom sit, dan vertel ek vir jou ’n ou, ou storie. Mense vertel dit al meer as honderd jaar.\n\nHoog in die berge staan ’n klein huisie. Daar bly ’n pa en ’n ma, ’n meisie met die naam Racheltjie, en haar boetie. Racheltjie is twaalf. Boetie is nog klein.\n\n*Woeeee!* Hoor jy? Die wind draai. Swart wolke rol oor die bergpieke. Brrr! Die winter is baie koud hier.",
       "asset_id": "werf",
-      "interaction": "Wolke en gras beweeg rustig; ’n vee of tik laat die wind ’n rukkie harder waai.",
+      "interaction": "Lig skuif rustig oor die wolke en gras; ’n vee of tik laat die wind ’n rukkie harder waai.",
       "hint": "Vee oor die lug. Laat die wind waai!",
       "optional_text": "Sien jy die sneeu op die bergpieke?",
       "fact_ids": [
@@ -423,8 +460,8 @@
       "screen_text": "Racheltjie gaan soek die kalfie. Boetie gaan saam.",
       "narration": "Dit word laat, en almal gaan soek. Pa soek ver weg. Racheltjie soek naby die huis.\n\nBoetie wil saam! Hy hou aan en aan vra. Toe bind Racheltjie ’n klein skaapvel-karos om sy nek. Dit is sag en warm.\n\nHand aan hand stap hulle die veld in. Hulle sal nie lank weg wees nie.",
       "asset_id": "kinders",
-      "interaction": "Kyk en soek; enige volgorde werk.",
-      "hint": "Soek die kappie.",
+      "interaction": "Die kind sleep of tik die los karos na Boetie se skouers, soos Racheltjie dit in die storie doen. Daarna kyk en soek. Enige volgorde werk en niks kan misluk nie. Die karos kom terug in die miershoop-toneel.",
+      "hint": "Hang die karos om Boetie se skouers.",
       "optional_text": "’n Karos is ’n warm kombers of mantel van velle.",
       "fact_ids": [
         "R4",
@@ -435,7 +472,7 @@
       "effect": null,
       "view": {
         "ratio": 0.8,
-        "x": 0.47,
+        "x": 0.5,
         "y": 0.5,
         "zoom": 1
       },
@@ -445,37 +482,124 @@
         "next": "Soek nou {}.",
         "items": [
           {
+            "id": "karos",
+            "label": "die karos",
+            "x": 61.6,
+            "y": 50,
+            "r": 14,
+            "text": "Racheltjie bind die karos om Boetie se nek. Nou is hy lekker warm!",
+            "zone": [
+              [
+                53,
+                33
+              ],
+              [
+                70,
+                33
+              ],
+              [
+                76,
+                47
+              ],
+              [
+                78,
+                62
+              ],
+              [
+                74,
+                71
+              ],
+              [
+                47,
+                71
+              ],
+              [
+                46,
+                50
+              ]
+            ]
+          },
+          {
             "id": "kappie",
             "label": "die kappie",
             "x": 36.5,
             "y": 12.5,
-            "r": 9,
-            "text": "Daar is die kappie! Dit hou Racheltjie se ore warm."
-          },
-          {
-            "id": "karos",
-            "label": "die karos",
-            "x": 71,
-            "y": 50,
-            "r": 9,
-            "text": "Daar is die karos! Dit is van sagte skaapvel."
+            "r": 10,
+            "text": "Daar is die kappie! Dit hou Racheltjie se ore warm.",
+            "zone": [
+              [
+                27,
+                3
+              ],
+              [
+                48,
+                3
+              ],
+              [
+                48,
+                23
+              ],
+              [
+                27,
+                23
+              ]
+            ]
           },
           {
             "id": "veldskoene",
             "label": "die veldskoene",
             "x": 37.5,
             "y": 88,
-            "r": 9,
+            "r": 10,
             "also": [
               {
                 "x": 60.5,
                 "y": 86.5,
-                "r": 9
+                "r": 10
               }
             ],
-            "text": "Daar is die veldskoene! Elkeen het ’n paar."
+            "text": "Daar is die veldskoene! Elkeen het ’n paar.",
+            "zone": [
+              [
+                27,
+                79
+              ],
+              [
+                72,
+                77
+              ],
+              [
+                72,
+                95
+              ],
+              [
+                27,
+                97
+              ]
+            ]
           }
         ]
+      },
+      "dress": {
+        "label": "die karos",
+        "action": "Hang die karos om Boetie se skouers",
+        "cloak": "karos-los",
+        "without": "sonder-karos",
+        "home": [
+          61.6,
+          49.84
+        ],
+        "width": 24.32,
+        "start": [
+          79.8,
+          54
+        ],
+        "scale": 0.78,
+        "target": [
+          61.6,
+          43
+        ],
+        "near": 13
       }
     },
     {
@@ -484,22 +608,88 @@
       "screen_text": "Dit sneeu. Die kinders kan nie die pad huis toe sien nie.",
       "narration": "Hulle soek in die eerste laagte. Geen kalfie nie. Hulle soek in die tweede laagte. Nog steeds geen kalfie nie.\n\nEn toe is dit donker. *Sjoe-sjoe-sjoe* waai die wind. Klein wit vlokkies begin val. Eers een, toe tien, toe so baie dat niemand hulle kan tel nie.\n\nWaar is die huis? Alles is wit. Boetie se bene is moeg. Racheltjie tel hom op en dra hom.",
       "asset_id": "sneeu",
-      "interaction": "Sneeu val rustig; ’n aanraking laat meer vlokkies val.",
-      "hint": "Raak die lug. Laat die sneeu val.",
-      "optional_text": "Sien jy die spore in die sneeu?",
+      "interaction": "Die spore agter Racheltjie sneeu vanself stadig toe, van ver af na naby, of die kind nou raak of nie. Waar die kind se vinger volg, gloei die spore saggies. Die kind lei niemand en kan niks verander nie.",
+      "hint": "Volg hulle spore met jou vinger.",
+      "optional_text": "",
       "fact_ids": [
         "R7"
       ],
       "tone": "Stil en groot; moeg, nie bang nie.",
       "audio_file": null,
-      "effect": "sneeu",
+      "effect": "spoor",
       "view": {
         "ratio": 0.8,
-        "x": 0.48,
-        "y": 0.5,
-        "zoom": 1
+        "x": 0.43,
+        "y": 0.535,
+        "zoom": 1.7
       },
-      "alt": "Racheltjie dra Boetie op haar rug oor ’n wye, wit vlakte. Agter hulle lê ’n ry spore."
+      "alt": "Racheltjie dra Boetie op haar rug oor ’n wye, wit vlakte. Agter hulle lê ’n ry spore.",
+      "trail": {
+        "cover": "spore-toe",
+        "area": [
+          30,
+          49,
+          49,
+          69
+        ],
+        "steps": [
+          [
+            35.1,
+            53.4
+          ],
+          [
+            36.7,
+            55.2
+          ],
+          [
+            35.4,
+            56.5
+          ],
+          [
+            34.1,
+            57.3
+          ],
+          [
+            36.2,
+            57.8
+          ],
+          [
+            35.0,
+            58.9
+          ],
+          [
+            34.7,
+            60.2
+          ],
+          [
+            35.4,
+            61.9
+          ],
+          [
+            36.9,
+            63.3
+          ],
+          [
+            38.4,
+            64.2
+          ],
+          [
+            40.1,
+            65.5
+          ],
+          [
+            41.9,
+            66.2
+          ]
+        ],
+        "wait": 10,
+        "close": 26,
+        "from": 52,
+        "to": 65.2,
+        "look": "Sien jy die spore agter Racheltjie?",
+        "found": "Daar is hulle spore! Van daar af het hulle gekom.",
+        "done": "Die sneeu het op die spore geval. Nou is die pad huis toe amper weg."
+      }
     },
     {
       "id": "miershoop",
@@ -509,7 +699,7 @@
       "asset_id": "miershoop",
       "interaction": "Geen speletjie nie: die kind help nooit met die deel wat Racheltjie se lewe kos nie.",
       "hint": "Kyk en luister saam.",
-      "optional_text": "",
+      "optional_text": "Sien jy die karos? Dit hou Boetie nou warm.",
       "fact_ids": [
         "R8"
       ],
@@ -616,9 +806,9 @@
       "screen_text": "Racheltjie was lief vir Boetie. Ons kan ook vir mekaar omgee.",
       "narration": "Het dit regtig gebeur? Ons weet nie. Dit is ’n ou storie. Maar mense onthou dit, want dit gaan oor ’n sussie wat haar boetie baie liefgehad het.\n\nJy hoef nooit so iets te doen nie. Dit is grootmense se werk om kinders veilig te hou.\n\nEn as jy eendag verdwaal? Bly bymekaar. Bly op een plek. Roep hard! Die grootmense soek jou al.\n\nJy kan ook omgee. Hou ’n maatjie se hand vas. Deel jou kombers. So onthou ons vir Racheltjie.",
       "asset_id": "ligte",
-      "interaction": "Drie goeie antwoorde; geen verkeerde keuse nie.",
+      "interaction": "Oefening (op proef): hou vas, staan stil en tel, roep drie keer; elke roep laat ’n lantern nader gloei. Kan nie misluk nie. Haal `game` uit hierdie toneel om terug te gaan na die drie gewone keuseknoppies.",
       "hint": "Wat doen jy as jy verdwaal?",
-      "optional_text": "Wat het van die kalfie geword? Die ou storie sê nie.",
+      "optional_text": "",
       "fact_ids": [
         "R1",
         "R11"
@@ -649,13 +839,81 @@
           "label": "Roep hard",
           "reply": "Roep, fluit of klap hande. Iemand sal jou hoor."
         }
-      ]
+      ],
+      "game": {
+        "kind": "oefening",
+        "title": "Kom ons oefen: wat doen jy as jy verdwaal?",
+        "again": "Oefen weer",
+        "counts": [
+          "Een",
+          "twee",
+          "drie",
+          "vier",
+          "vyf!"
+        ],
+        "steps": [
+          {
+            "label": "Bly bymekaar",
+            "text": "Vat iemand se hand vas. Is jy alleen? Vou jou eie hande vas.",
+            "button": "Ek hou vas"
+          },
+          {
+            "label": "Bly op een plek",
+            "text": "Staan nou stil, soos ’n boom. Ons tel saam tot vyf.",
+            "button": "Ek staan stil",
+            "count": true
+          },
+          {
+            "label": "Roep hard",
+            "text": "Roep nou hard: “Hier is ek!”",
+            "button": "Ek het geroep",
+            "calls": [
+              "Daar ver gloei ’n lig. Roep weer!",
+              "Die ligte kom nader. Roep nog een keer!",
+              "Hulle hoor jou! Bly net waar jy is. Die grootmense kom na jou toe."
+            ]
+          }
+        ],
+        "lights": [
+          [
+            [
+              96.4,
+              27.8,
+              6
+            ],
+            [
+              85.8,
+              33.1,
+              7
+            ]
+          ],
+          [
+            [
+              74.2,
+              39.6,
+              8
+            ]
+          ],
+          [
+            [
+              56.3,
+              46.2,
+              9
+            ],
+            [
+              40.5,
+              38.3,
+              8
+            ]
+          ]
+        ]
+      }
     }
   ],
   "source_names": [
     "Eugène Marais, “Racheltjie”, Die Boerevrou, April 1921",
     "Wikipedia (Afrikaans en Engels): Racheltjie de Beer",
-    "WêreldWyd: Rachel de Beer",
+    "Wêreldwyd: Rachel de Beer",
     "Hennie van Deventer se webblad, oor die navorsing van die De Beer-familie",
     "State Historical Society of North Dakota: Hazel Miner"
   ],
@@ -665,6 +923,8 @@
     "In die ou weergawe trek Racheltjie al haar klere uit vir Boetie. Ons het dit sagter vertel, en sy is in elke prent aangetrek.",
     "Ons sê reguit dat sy gesterf het. “Sy het gaan slaap” kan ’n kind bang maak om te gaan slaap. Gee tyd vir vrae, en sê gerus: “Ek is ook hartseer daaroor.”",
     "Sê vir jou kind: moenie in gate of miershope kruip nie. Bly waar jy is en roep.",
+    "Die oefening aan die einde is vir julle eie veiligheid. Doen dit gerus regtig saam: hou hande vas, staan stil en roep. Sê ook dat Racheltjie niks verkeerd gedoen het nie.",
+    "By “En die kalfie?” is daar geen regte antwoord nie, want die ou storie sê nie. Luister net na jou kind se eie storie. As jou kind vra of dit so gebeur het, sê gerus: “Ons weet nie, maar ek hou van jou storie.”",
     "By Marais is dit een van die swart werkers op die plaas wat die spore volg en die kinders kry. Ons het hom behou, sonder die kwetsende woorde van die ou teks.",
     "Die speletjies is opsioneel en ’n kind kan nie verloor nie. Die tien koeie is net vir die telwerk; die ou storie noem nie ’n getal nie. By die miershoop en die hartseer oggend is daar geen speletjie nie.",
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
@@ -702,6 +962,29 @@
         "asset_id": "oggend",
         "label": "Stil sneeu by sonop",
         "text": "Dan word dit stil. Ons onthou vir Racheltjie."
+      }
+    ]
+  },
+  "wonder": {
+    "asset_id": "kalfie",
+    "alt": "Die bruin kalfie",
+    "title": "En die kalfie?",
+    "text": [
+      "Die ou storie sê nie wat van die kalfie geword het nie.",
+      "Wat dink jy?"
+    ],
+    "prompts": [
+      {
+        "label": "Waar is hy?",
+        "reply": "Waar sou ’n klein kalfie gaan skuil? Vertel vir my."
+      },
+      {
+        "label": "Wie is by hom?",
+        "reply": "Is hy alleen, of is daar iemand by hom? Jy mag self kies."
+      },
+      {
+        "label": "Hoe voel hy?",
+        "reply": "Is hy koud, warm, vaak of honger? Wat sou jy vir hom gee?"
       }
     ]
   }

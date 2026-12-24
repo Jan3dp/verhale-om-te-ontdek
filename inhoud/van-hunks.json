@@ -55,12 +55,7 @@
       "temporary": false,
       "living": {
         "mask": "02_Die_kaal_berg-masker.webp",
-        "horizon": 0.61,
-        "flow": [
-          0.003,
-          0
-        ],
-        "pace": 1
+        "horizon": 0.61
       }
     },
     {
@@ -105,31 +100,7 @@
       "temporary": false,
       "living": {
         "mask": "08_van_hunks_sonder_rook-masker.webp",
-        "horizon": 0.4,
-        "flow": [
-          0.003,
-          0
-        ],
-        "pace": 1,
-        "puppets": [
-          {
-            "c": [
-              0.215,
-              0.19
-            ],
-            "r": [
-              0.14,
-              0.15
-            ],
-            "pivot": [
-              0.24,
-              0.3
-            ],
-            "idle": 0.016,
-            "speed": 1.3,
-            "phase": 0
-          }
-        ]
+        "horizon": 0.4
       }
     },
     {
@@ -153,48 +124,7 @@
       "temporary": false,
       "living": {
         "mask": "04_Die_vreemdeling-masker.webp",
-        "horizon": 0.4,
-        "flow": [
-          0.003,
-          0
-        ],
-        "pace": 1,
-        "puppets": [
-          {
-            "c": [
-              0.75,
-              0.285
-            ],
-            "r": [
-              0.075,
-              0.07
-            ],
-            "pivot": [
-              0.66,
-              0.34
-            ],
-            "idle": 0.03,
-            "speed": 2.4,
-            "phase": 0
-          },
-          {
-            "c": [
-              0.38,
-              0.7
-            ],
-            "r": [
-              0.03,
-              0.045
-            ],
-            "pivot": [
-              0.37,
-              0.675
-            ],
-            "idle": 0.3,
-            "speed": 3,
-            "phase": 0
-          }
-        ]
+        "horizon": 0.4
       }
     },
     {
@@ -220,47 +150,7 @@
       "living": {
         "mask": "05_Die_wedstryd-masker.webp",
         "horizon": 0.45,
-        "flow": [
-          0.003,
-          0
-        ],
-        "pace": 1.2,
-        "puppets": [
-          {
-            "c": [
-              0.16,
-              0.34
-            ],
-            "r": [
-              0.12,
-              0.13
-            ],
-            "pivot": [
-              0.18,
-              0.46
-            ],
-            "idle": 0.016,
-            "speed": 2.2,
-            "phase": 0
-          },
-          {
-            "c": [
-              0.505,
-              0.345
-            ],
-            "r": [
-              0.08,
-              0.12
-            ],
-            "pivot": [
-              0.52,
-              0.47
-            ],
-            "idle": 0.022,
-            "speed": 2.2,
-            "phase": 3.1
-          }
-        ]
+        "pace": 1
       }
     },
     {
@@ -285,47 +175,7 @@
       "living": {
         "mask": "07_Die_dorp_in_die_wolke-masker.webp",
         "horizon": 0.2,
-        "flow": [
-          0,
-          0
-        ],
-        "pace": 1,
-        "puppets": [
-          {
-            "c": [
-              0.875,
-              0.645
-            ],
-            "r": [
-              0.05,
-              0.07
-            ],
-            "pivot": [
-              0.95,
-              0.67
-            ],
-            "idle": 0.035,
-            "speed": 6,
-            "phase": 0
-          },
-          {
-            "c": [
-              0.565,
-              0.35
-            ],
-            "r": [
-              0.045,
-              0.08
-            ],
-            "pivot": [
-              0.55,
-              0.45
-            ],
-            "idle": 0.035,
-            "speed": 3,
-            "phase": 0
-          }
-        ]
+        "ground": "niks"
       }
     },
     {
@@ -349,82 +199,7 @@
       "temporary": false,
       "living": {
         "mask": "11_hoed_weg-masker.webp",
-        "horizon": 0.32,
-        "flow": [
-          0.003,
-          0
-        ],
-        "pace": 1,
-        "puppets": [
-          {
-            "c": [
-              0.225,
-              0.41
-            ],
-            "r": [
-              0.15,
-              0.13
-            ],
-            "pivot": [
-              0.21,
-              0.6
-            ],
-            "idle": 0.012,
-            "speed": 10,
-            "phase": 0
-          },
-          {
-            "c": [
-              0.21,
-              0.17
-            ],
-            "r": [
-              0.13,
-              0.15
-            ],
-            "pivot": [
-              0.2,
-              0.29
-            ],
-            "idle": 0.024,
-            "speed": 5,
-            "phase": 0
-          },
-          {
-            "c": [
-              0.43,
-              0.8
-            ],
-            "r": [
-              0.08,
-              0.065
-            ],
-            "pivot": [
-              0.37,
-              0.76
-            ],
-            "idle": 0.1,
-            "speed": 2.4,
-            "phase": 0
-          },
-          {
-            "c": [
-              0.525,
-              0.36
-            ],
-            "r": [
-              0.075,
-              0.09
-            ],
-            "pivot": [
-              0.525,
-              0.45
-            ],
-            "idle": 0.035,
-            "speed": 1.7,
-            "phase": 0
-          }
-        ]
+        "horizon": 0.32
       }
     },
     {
@@ -470,10 +245,6 @@
       "living": {
         "mask": "03_Die_gedekte_tafel-masker.webp",
         "horizon": 0.61,
-        "flow": [
-          0.003,
-          0
-        ],
         "pace": 0.8
       }
     },
@@ -542,7 +313,7 @@
       "screen_text": "Tafelberg is so plat soos ’n tafel. Maar waar is sy tafeldoek?",
       "narration": "Kom sit, dan vertel ek vir jou ’n ou storie. Mense vertel dit al meer as honderd jaar, en dit is ’n groot spogstorie!\n\nIn die Kaap, langs die see, staan ’n berg. Hy is nie spits soos ander berge nie. Hy is bo plat, net soos ’n tafel. Daarom noem ons hom Tafelberg.\n\nMaar kyk mooi. Daar is nie ’n tafeldoek op nie! Waar kry ’n berg nou ’n tafeldoek? Luister.",
       "asset_id": "berg",
-      "interaction": "Die see beweeg rustig; ’n vee of tik laat die wind ’n rukkie harder waai.",
+      "interaction": "Lig blink rustig op die see; ’n vee of tik laat die wind ’n rukkie harder waai.",
       "hint": "Vee oor die see. Laat die wind waai!",
       "optional_text": "Sien jy hoe plat die berg is?",
       "fact_ids": [
@@ -563,7 +334,7 @@
       "id": "pyp",
       "title": "Van Hunks en sy pyp",
       "screen_text": "Van Hunks spog: niemand blaas groter wolke as hy nie.",
-      "narration": "Teen die berg woon Jan van Hunks. Hy het ’n groot baard, ’n groot maag en ’n baie groot pyp.\n\nElke oggend stap hy teen die berg op. *Stamp, stamp, stamp.* Hy gaan sit op sy klip, steek sy pyp op, en… *Poef!* Daar trek ’n rookwolk.\n\nSies, dit stink! Die voëls vlieg weg. Die bokke nies. Maar Van Hunks blaas nog een, so groot soos ’n skaap. En nog een, so groot soos ’n ossewa!\n\n“Niemand blaas groter wolke as ek nie!” spog hy. “Niemand!”",
+      "narration": "Teen die berg woon Jan van Hunks. Hy het ’n groot baard, ’n groot maag en ’n baie groot pyp.\n\nElke oggend stap hy teen die berg op. *Stamp, stamp, stamp.* Hy gaan sit op sy klip, steek sy pyp op, en … *Poef!* Daar trek ’n rookwolk.\n\nSies, dit stink! Die voëls vlieg weg. Die bokke nies. Maar Van Hunks blaas nog een, so groot soos ’n skaap. En nog een, so groot soos ’n ossewa!\n\n“Niemand blaas groter wolke as ek nie!” spog hy. “Niemand!”",
       "asset_id": "vanhunks-skoon",
       "interaction": "Die kind is die wind en waai die rookwolk weg; Van Hunks blaas ’n nuwe een.",
       "hint": "Jy is die wind. Vee die rook weg!",
@@ -627,7 +398,25 @@
             "x": 48.5,
             "y": 17,
             "r": 9,
-            "text": "Daar is die hoë hoed! Wat steek hy daaronder weg?"
+            "text": "Daar is die hoë hoed! Wat steek hy daaronder weg?",
+            "zone": [
+              [
+                40.5,
+                10
+              ],
+              [
+                57,
+                10
+              ],
+              [
+                57,
+                26
+              ],
+              [
+                42,
+                27
+              ]
+            ]
           },
           {
             "id": "berg",
@@ -635,7 +424,37 @@
             "x": 73,
             "y": 28,
             "r": 9,
-            "text": "Daar is die berg! Hy is nog kaal."
+            "text": "Daar is die berg! Hy is nog kaal.",
+            "zone": [
+              [
+                57,
+                33
+              ],
+              [
+                61,
+                25
+              ],
+              [
+                88,
+                25
+              ],
+              [
+                99.5,
+                32
+              ],
+              [
+                99.5,
+                41
+              ],
+              [
+                80,
+                42
+              ],
+              [
+                62,
+                41
+              ]
+            ]
           },
           {
             "id": "stertjie",
@@ -643,7 +462,25 @@
             "x": 38,
             "y": 70.5,
             "r": 7,
-            "text": "Haai! Is dit ’n stertjie?"
+            "text": "Haai! Is dit ’n stertjie?",
+            "zone": [
+              [
+                33,
+                62
+              ],
+              [
+                46,
+                64
+              ],
+              [
+                47,
+                76
+              ],
+              [
+                33,
+                77
+              ]
+            ]
           }
         ]
       }
@@ -751,9 +588,9 @@
       "id": "hoed",
       "title": "Die hoed val af",
       "screen_text": "Die vreemdeling is die duiwel! En Van Hunks het gewen.",
-      "narration": "Toe wil die vreemdeling nog een keer blaas. Hy trek aan sy pyp. Hy maak sy mond oop. En daar kom… *pfff.*\n\nNet ’n klein wolkie, so groot soos ’n muis.\n\n*Boems!* Hy val op sy sitvlak. Hy is so naar soos ’n kat op ’n skip. Sy hoë hoed val af en rol teen die berg af. En kyk daar! Twee horings! En wat steek onder sy jas uit? ’n Stert!\n\n“Jy is die duiwel!” roep Van Hunks. “En ek het jou gewen!” Hy lag so hard dat sy maag wip.\n\nDie duiwel word bloedrooi. Selfs sy horings bloos.",
+      "narration": "Toe wil die vreemdeling nog een keer blaas. Hy trek aan sy pyp. Hy maak sy mond oop. En daar kom … *pfff.*\n\nNet ’n klein wolkie, so groot soos ’n muis.\n\n*Boems!* Hy val op sy sitvlak. Hy is so naar soos ’n kat op ’n skip. Sy hoë hoed val af en rol teen die berg af. En kyk daar! Twee horings! En wat steek onder sy jas uit? ’n Stert! Het jy daardie stertjie al vroeër gesien?\n\n“Jy is die duiwel!” roep Van Hunks. “En ek het jou geklop!” Hy lag so hard dat sy maag wip.\n\nDie duiwel word bloedrooi. Selfs sy horings bloos.",
       "asset_id": "hoed-skoon",
-      "interaction": "Die hoed rol teen die berg af en lê ’n oomblik later weer daar.",
+      "interaction": "Die hoed rol teen die berg af en lê ’n oomblik later weer daar. Die teks vra of die kind die stertjie in toneel 3 raakgesien het.",
       "hint": "Raak die hoed. Laat dit rol!",
       "optional_text": "Daar rol die hoed!",
       "fact_ids": [

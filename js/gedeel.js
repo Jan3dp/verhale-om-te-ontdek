@@ -71,7 +71,8 @@ export const wortel = document.body.dataset.wortel;
 export async function laai(pad) {
   const r = await fetch(wortel + pad);
   if (!r.ok) throw new Error(`${pad}: ${r.status}`);
-  return r.json();
+  // vaste spasies: “’n” bly by sy woord, en “…” begin nooit ’n reël nie
+  return JSON.parse((await r.text()).replace(/’n /g, "’n\u00a0").replace(/ …/g, "\u00a0…"));
 }
 
 /** Maak van "/verhale/x/" ’n relatiewe adres, sodat die werf ook in ’n subgids werk. */

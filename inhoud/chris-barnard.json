@@ -1,0 +1,1384 @@
+{
+  "schema_version": 1,
+  "language": "af",
+  "story_id": "chris-barnard",
+  "title": "Chris Barnard",
+  "subtitle": "Die nag toe ’n nuwe hart begin klop het",
+  "kind_label": "Ware verhaal",
+  "route": "/verhale/chris-barnard/",
+  "badge_asset": "kenteken_chris.webp",
+  "badge_alt": "Chris in sy wit doktersjas",
+  "badge_crop": {
+    "asset_id": "dokter",
+    "box": [
+      246,
+      60,
+      846,
+      660
+    ]
+  },
+  "completion_label": "Klaar gedoen",
+  "caregiver_note": "In hierdie ware verhaal sterf mense, ook ’n jong vrou in ’n motorongeluk. Lees eers self toneel 4, “Denise”.",
+  "narration_status": "teks gereed; geen klankopnames ingesluit nie",
+  "sources_file": "redaksie/chris-barnard/01_BRONNE.md",
+  "fact_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25"
+  ],
+  "assets": [
+    {
+      "id": "dokter",
+      "source_filename": "01_Die_dokter.png",
+      "web_filename": "01_Die_dokter.webp",
+      "used_in": [
+        "kenteken",
+        "dankie"
+      ],
+      "note": "Karakterverwysing en bron van die kenteken. Nie ’n portret nie.",
+      "files": [
+        {
+          "file": "01_Die_dokter-640.webp",
+          "width": 640
+        },
+        {
+          "file": "01_Die_dokter-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "karoo",
+      "source_filename": "02_Die_Karoo.png",
+      "web_filename": "02_Die_Karoo.webp",
+      "used_in": [
+        "karoo",
+        "volgorde"
+      ],
+      "note": "Die kaal voete is ons raaiskoot.",
+      "files": [
+        {
+          "file": "02_Die_Karoo-640.webp",
+          "width": 640
+        },
+        {
+          "file": "02_Die_Karoo-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "02_Die_Karoo-masker.webp",
+        "horizon": 0.4,
+        "pace": 0.8
+      }
+    },
+    {
+      "id": "masjien",
+      "source_filename": "03_Die_masjien.png",
+      "web_filename": "03_Die_masjien.webp",
+      "used_in": [
+        "pomp",
+        "volgorde"
+      ],
+      "note": "Chris en Hamilton Naki werk langs mekaar in die laboratorium.",
+      "files": [
+        {
+          "file": "03_Die_masjien-640.webp",
+          "width": 640
+        },
+        {
+          "file": "03_Die_masjien-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "louis",
+      "source_filename": "04_Die_pasient.png",
+      "web_filename": "04_Die_pasient.webp",
+      "used_in": [
+        "moeg",
+        "volgorde"
+      ],
+      "note": "Geen pype of naalde nie.",
+      "files": [
+        {
+          "file": "04_Die_pasient-640.webp",
+          "width": 640
+        },
+        {
+          "file": "04_Die_pasient-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "kamer",
+      "source_filename": "05_Denise_se_kamer.png",
+      "web_filename": "05_Denise_se_kamer.webp",
+      "used_in": [
+        "denise"
+      ],
+      "note": "Geen mense, motor of ongeluk nie. Heeltemal stil en nooit in ’n beloningspeletjie nie.",
+      "files": [
+        {
+          "file": "05_Denise_se_kamer-640.webp",
+          "width": 640
+        },
+        {
+          "file": "05_Denise_se_kamer-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "span",
+      "source_filename": "06_Die_span.png",
+      "web_filename": "06_Die_span.webp",
+      "used_in": [
+        "lang-nag"
+      ],
+      "note": "Die teater. Ook bo in die pypspeletjie.",
+      "files": [
+        {
+          "file": "06_Die_span-640.webp",
+          "width": 640
+        },
+        {
+          "file": "06_Die_span-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "lappe",
+      "source_filename": "07_Die_blou_lappe.png",
+      "web_filename": "07_Die_blou_lappe.webp",
+      "used_in": [
+        "nuwe-hart",
+        "doef",
+        "lang-nag"
+      ],
+      "note": "Blou lappe met ’n ligkol. Geen wond, bloed of gesig nie.",
+      "files": [
+        {
+          "file": "07_Die_blou_lappe-640.webp",
+          "width": 640
+        },
+        {
+          "file": "07_Die_blou_lappe-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "klop",
+      "source_filename": "08_Dit_klop.png",
+      "web_filename": "08_Dit_klop.webp",
+      "used_in": [
+        "doef",
+        "volgorde"
+      ],
+      "note": "Verskyn as die hart alleen klop.",
+      "files": [
+        {
+          "file": "08_Dit_klop-640.webp",
+          "width": 640
+        },
+        {
+          "file": "08_Dit_klop-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "radio",
+      "source_filename": "09_Die_radio.png",
+      "web_filename": "09_Die_radio.webp",
+      "used_in": [
+        "agtien",
+        "volgorde",
+        "lang-nag"
+      ],
+      "note": "Louis praat oor die radio.",
+      "files": [
+        {
+          "file": "09_Die_radio-640.webp",
+          "width": 640
+        },
+        {
+          "file": "09_Die_radio-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "later",
+      "source_filename": "10_Later.png",
+      "web_filename": "10_Later.webp",
+      "used_in": [
+        "nuwe-harte"
+      ],
+      "note": "’n Ouer Chris bo Kaapstad se ligte.",
+      "files": [
+        {
+          "file": "10_Later-640.webp",
+          "width": 640
+        },
+        {
+          "file": "10_Later-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "hart",
+      "source_filename": "11_Die_los_hart.png",
+      "web_filename": "11_Die_los_hart.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Uitgesny met gereedskap/chris-barnard/1_prente.py.",
+      "files": [
+        {
+          "file": "11_Die_los_hart-560.webp",
+          "width": 560,
+          "height": 868
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "wiel",
+      "source_filename": "03_Die_masjien.png",
+      "web_filename": "12_Die_wiel.webp",
+      "used_in": [
+        "pomp",
+        "lang-nag",
+        "doef"
+      ],
+      "note": "Uit prent 3 gesny met gereedskap/chris-barnard/1_prente.py, sodat dit kan draai.",
+      "files": [
+        {
+          "file": "12_Die_wiel-200.webp",
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "hande",
+      "source_filename": "01_Die_dokter.png",
+      "web_filename": "13_Hande.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "13_Hande-960.webp",
+          "width": 960,
+          "height": 960
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kiem1",
+      "source_filename": "14_Kiem_1.png",
+      "web_filename": "14_Kiem_1.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "14_Kiem_1-200.webp",
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kiem2",
+      "source_filename": "14_Kiem_2.png",
+      "web_filename": "14_Kiem_2.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "14_Kiem_2-200.webp",
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kiem3",
+      "source_filename": "14_Kiem_3.png",
+      "web_filename": "14_Kiem_3.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "14_Kiem_3-200.webp",
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "skuim",
+      "source_filename": "15_Skuim.png",
+      "web_filename": "15_Skuim.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "15_Skuim-260.webp",
+          "width": 260,
+          "height": 260
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "bak",
+      "source_filename": "16_Bak.png",
+      "web_filename": "16_Bak.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "16_Bak-900.webp",
+          "width": 900,
+          "height": 900
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "water",
+      "source_filename": "17_Yswater.png",
+      "web_filename": "17_Yswater.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "17_Yswater-700.webp",
+          "width": 700,
+          "height": 700
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "ys1",
+      "source_filename": "18_Ys_1.png",
+      "web_filename": "18_Ys_1.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "18_Ys_1-200.webp",
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "ys2",
+      "source_filename": "18_Ys_2.png",
+      "web_filename": "18_Ys_2.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "18_Ys_2-200.webp",
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kouehart",
+      "source_filename": "11_Die_los_hart.png",
+      "web_filename": "19_Koue_hart.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "19_Koue_hart-560.webp",
+          "width": 560,
+          "height": 868
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "teel",
+      "source_filename": "20_teel.png",
+      "web_filename": "20_teel.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "20_teel-220.webp",
+          "width": 220,
+          "height": 220
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "teelbrug",
+      "source_filename": "20_teelbrug.png",
+      "web_filename": "20_teelbrug.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "20_teelbrug-220.webp",
+          "width": 220,
+          "height": 220
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "regleeg",
+      "source_filename": "21_pyp_reg_leeg.png",
+      "web_filename": "21_pyp_reg_leeg.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "21_pyp_reg_leeg-220.webp",
+          "width": 220,
+          "height": 220
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "regdonker",
+      "source_filename": "21_pyp_reg_donker.png",
+      "web_filename": "21_pyp_reg_donker.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "21_pyp_reg_donker-220.webp",
+          "width": 220,
+          "height": 220
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "regrooi",
+      "source_filename": "21_pyp_reg_rooi.png",
+      "web_filename": "21_pyp_reg_rooi.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "21_pyp_reg_rooi-220.webp",
+          "width": 220,
+          "height": 220
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "bogleeg",
+      "source_filename": "21_pyp_bog_leeg.png",
+      "web_filename": "21_pyp_bog_leeg.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "21_pyp_bog_leeg-220.webp",
+          "width": 220,
+          "height": 220
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "bogdonker",
+      "source_filename": "21_pyp_bog_donker.png",
+      "web_filename": "21_pyp_bog_donker.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "21_pyp_bog_donker-220.webp",
+          "width": 220,
+          "height": 220
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "bogrooi",
+      "source_filename": "21_pyp_bog_rooi.png",
+      "web_filename": "21_pyp_bog_rooi.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "21_pyp_bog_rooi-220.webp",
+          "width": 220,
+          "height": 220
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "gordyn",
+      "source_filename": "07_Die_blou_lappe.png",
+      "web_filename": "22_Gordyn.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "22_Gordyn-420.webp",
+          "width": 420,
+          "height": 1300
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "masjientjie",
+      "source_filename": "06_Die_span.png",
+      "web_filename": "23_Masjientjie.webp",
+      "used_in": [
+        "lang-nag",
+        "nuwe-hart",
+        "doef"
+      ],
+      "note": "Gemaak met gereedskap/chris-barnard/2_speletjie.py.",
+      "files": [
+        {
+          "file": "23_Masjientjie-320.webp",
+          "width": 320,
+          "height": 320
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "karoo",
+      "title": "’n Seun in die Karoo",
+      "screen_text": "Chris word groot in die Karoo. Sy boetie se hart was siek.",
+      "narration": "Sit jou hand op jou bors. Voel jy dit? *Doef-doef, doef-doef.* Dit is jou hart. Hierdie is ’n ware storie oor ’n hart.\n\nLank gelede het daar in Beaufort-Wes ’n seun met die naam Chris Barnard gewoon. Sy pa was ’n predikant, en hulle het min geld gehad.\n\nChris se boetie Abraham is dood toe hy nog klein was. Sy hart was siek, en niemand het geweet hoe om dit reg te maak nie.",
+      "asset_id": "karoo",
+      "interaction": "Raak die seun se hand; die hart klop. Die kind voel ook die eie hart.",
+      "hint": "Sit jou hand op jou bors. Raak dan Chris se hand.",
+      "optional_text": "Doef-doef! Klop joune ook so?",
+      "fact_ids": [
+        "C1",
+        "C2"
+      ],
+      "tone": "Rustig en naby.",
+      "audio_file": null,
+      "effect": "klop",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Kaalvoetseun staan voor ’n wit kerkie in die Karoo. Hy hou sy hand op sy bors en kyk op na die lug.",
+      "beat": {
+        "x": 43,
+        "y": 36,
+        "w": 16,
+        "word_at": [
+          74,
+          40
+        ],
+        "times": 3,
+        "gap": 0.8,
+        "word": "Doef-doef!",
+        "sound": "doef"
+      }
+    },
+    {
+      "id": "pomp",
+      "title": "’n Pomp so groot soos ’n vuis",
+      "screen_text": "’n Hart is ’n pomp. Chris bring ’n masjien huis toe wat ook kan pomp.",
+      "narration": "Maak ’n vuis. So groot is jou hart omtrent. Dit is ’n pomp. Dit stoot bloed deur jou hele lyf, dag en nag, ook as jy slaap.\n\nChris word ’n dokter wat harte regmaak. Hy gaan leer ver oor die see, in Amerika, en kom terug met ’n wonderlike masjien. *Woesj, woesj.* Dit kan ’n rukkie lank vir ’n hart pomp.\n\nBy die universiteit werk ook Hamilton Naki. Hy het as tuinier begin. Later kon hy so goed opereer dat hy jong dokters geleer het.",
+      "asset_id": "masjien",
+      "interaction": "Die masjien se wiel draai en borrels styg op.",
+      "hint": "Raak die masjien. Hoor jy dit pomp?",
+      "optional_text": "Woesj, woesj! Die masjien pomp soos ’n hart.",
+      "fact_ids": [
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "tone": "Nuuskierig en trots.",
+      "audio_file": null,
+      "effect": "masjien",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Chris en Hamilton Naki staan langs mekaar in ’n laboratorium en werk aan ’n blink masjien met wiele en pype.",
+      "machine": {
+        "x": 72.1,
+        "y": 55.4,
+        "w": 13.24,
+        "tube": [
+          50.5,
+          55
+        ],
+        "word": "Woesj, woesj!",
+        "word_at": [
+          29,
+          35
+        ]
+      }
+    },
+    {
+      "id": "moeg",
+      "title": "Louis se moeë hart",
+      "screen_text": "Louis se hart is baie moeg. Chris wil hom help.",
+      "narration": "In die Groote Schuur-hospitaal in Kaapstad lê Louis Washkansky. Hy is drie-en-vyftig, en hy maak graag grappies. Maar sy hart is baie, baie moeg. *Doef … doef …*\n\nGeen medisyne help meer nie. Die dokters dink hy het net nog ’n paar weke.\n\n“Ons kan probeer om vir jou ’n ander hart te gee,” sê Chris. “Niemand het dit nog ooit met ’n mens reggekry nie.”\n\nLouis sê ja.",
+      "asset_id": "louis",
+      "interaction": "Louis se hart klop stadig as die kind daaraan raak.",
+      "hint": "Raak Louis se hart. Hoor hoe stadig klop dit.",
+      "optional_text": "Doef … doef … So stadig. Louis se hart is moeg.",
+      "fact_ids": [
+        "C6",
+        "C7"
+      ],
+      "tone": "Sag, met ’n glimlag.",
+      "audio_file": null,
+      "effect": "klop",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Louis sit met kussings agter sy rug in ’n hospitaalbed. Hy glimlag moeg en hou sy hand op sy bors.",
+      "beat": {
+        "x": 49,
+        "y": 55,
+        "w": 18,
+        "word_at": [
+          70,
+          68
+        ],
+        "times": 2,
+        "gap": 1.7,
+        "word": "Doef … doef …",
+        "sound": "doef",
+        "loud": 0.5
+      }
+    },
+    {
+      "id": "denise",
+      "title": "Denise",
+      "screen_text": "Denise sterf in ’n ongeluk. Haar pa sê ja: haar hart mag vir Louis help.",
+      "narration": "Nou kom die hartseer deel. Kom sit nader, dan lees ons dit saam.\n\nDenise Darvall was vyf-en-twintig. Sy het van musiek gehou, en sy kon pragtige rokke maak. Een Saterdag het sy en haar ma ’n koek gaan koop. Toe hulle oor die straat stap, het ’n motor hulle raak gery. Haar ma is dadelik dood. Denise se brein was so seer dat sy nooit weer sou wakker word nie. Die dokters kon haar nie red nie.\n\nChris vra vir haar pa iets baie moeiliks. Mag Denise se hart vir Louis help?\n\nHaar pa dink vier minute lank. Hy dink aan sy dogter. Toe sê hy: “As daar vir haar geen hoop is nie, probeer dan om hierdie man te red.”\n\nDaardie nag is Denise dood. Haar hart was haar laaste geskenk.",
+      "asset_id": "kamer",
+      "interaction": "Geen speletjie, beweging of beloning nie.",
+      "hint": "Lees of luister gerus saam.",
+      "optional_text": "",
+      "fact_ids": [
+        "C8",
+        "C9",
+        "C10"
+      ],
+      "tone": "Eerlik en stil.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Stil kamer met ’n klavier, blomme en ’n lamp. Oor ’n stoel hang ’n blou rok wat nog nie klaar is nie. Op die tafeltjie staan ’n koek in ’n wit kartonhouer."
+    },
+    {
+      "id": "lang-nag",
+      "title": "Die lang nag",
+      "screen_text": "Die hele span maak reg. Jy is die jongste helper.",
+      "narration": "Dit is ná middernag. Buite slaap die stad. Maar in die hospitaal brand die ligte.\n\nOmtrent dertig mense maak reg: dokters, verpleegsters en die mense wat die masjien laat loop. Een mens alleen kan dit nie doen nie.\n\nLouis slaap diep. Hy voel niks nie. En jy? Jy is vannag die span se jongste helper. Kom, was jou hande!",
+      "asset_id": "span",
+      "interaction": "“Die lang nag”, stap 1 tot 3: hande was, die bloedpad (die kind kies eers Maklik, Medium of Moeilik), en die nuwe hart koud hou.",
+      "hint": "Help die span.",
+      "optional_text": "",
+      "fact_ids": [
+        "C11",
+        "C12"
+      ],
+      "tone": "Stil, wakker en spannend.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Operasieteater in die nag. ’n Groot span in groen maak reg onder ’n helder lamp. Regs staan die masjien.",
+      "game": {
+        "kind": "hart",
+        "label": "Kies ’n stap",
+        "step": "Stap {}",
+        "listen": "Luister na die opdrag",
+        "next": "Volgende stap",
+        "sound_on": "Klank aan",
+        "sound_off": "Klank af",
+        "safety": "Dit is net ’n speletjie, en die stappe is vereenvoudig. ’n Pasiënt slaap diep en voel niks nie.",
+        "from": 1,
+        "again": "Speel weer",
+        "steps": [
+          {
+            "kind": "hande",
+            "title": "Was hande",
+            "who": "Die verpleegster",
+            "call": "“Skoon hande eerste!”",
+            "start": "Vryf oor die hande totdat al die kieme weg is.",
+            "go": "Skrop, skrop!",
+            "count": "Skrop, skrop! Nog {} kieme.",
+            "one": "Skrop, skrop! Nog net een kiem.",
+            "done": "Blinkskoon! Al die kieme is weggespoel."
+          },
+          {
+            "kind": "bloedpad",
+            "title": "Die bloedpad",
+            "who": "Die masjienspan",
+            "call": "“Maak die pad heel!”",
+            "start": "Kies eers: maklik, medium of moeilik?",
+            "board": "Pype tussen Louis en die masjien",
+            "pick": "Kies hoe moeilik",
+            "help": "Help my",
+            "restart": "Begin oor",
+            "replay": "Speel hierdie pad weer",
+            "other": "Kies weer",
+            "harder": "Probeer nou:",
+            "bridge": "Brug, lê vas",
+            "pipe": "Pyp in ry {r}, kolom {k}, {t}",
+            "right": "lê reg",
+            "turn": "moet nog draai",
+            "blanket": "Louis slaap onder die kombers",
+            "levels": {
+              "kort": {
+                "label": "Maklik",
+                "start": "Tik op ’n pyp om dit te draai. Help die donker bloed tot by die masjien."
+              },
+              "lank": {
+                "label": "Medium",
+                "start": "Hier kruis twee pype op ’n brug. Waar gaan die donker bloed heen?"
+              },
+              "kruis": {
+                "label": "Moeilik",
+                "start": "Die hele span hou asem op. Drie brûe! Volg die donker bloed."
+              }
+            },
+            "flows": "Mooi! Die bloed loop verder. Watter pyp is volgende?",
+            "half": "Die eerste lig brand! Maak nou die rooi pad terug na Louis toe.",
+            "whole": "Die pad is heel! Die hele span kyk vir jou. Draai die wiel!",
+            "wheel": "Draai die wiel!",
+            "done": "Woesj, woesj! Donker bloed gaan op, rooi bloed kom terug. Nou kan Louis se hart rus."
+          },
+          {
+            "kind": "koud",
+            "title": "Hou dit koud",
+            "who": "Die dokter",
+            "call": "“’n Koue hart kan rus.”",
+            "start": "Skuif die knop van warm na koud.",
+            "slider": "Van warm na koud",
+            "warm": "Warm",
+            "cold": "Koud",
+            "go": "Maak kouer",
+            "slow": "Brr! Die hart klop al hoe stadiger.",
+            "done": "Die nuwe hart is koud en stil. Dit rus nou. Lees hier onder verder."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuwe-hart",
+      "title": "Die nuwe hart",
+      "screen_text": "Chris sit die nuwe hart in, steek vir steek.",
+      "narration": "Louis se ou hart word uitgehaal. Nou is daar ’n leë plek in sy bors. Chris het nog nooit so iets gesien nie. Net die masjien hou Louis aan die lewe. *Woesj, woesj, woesj.*\n\nVersigtig, baie versigtig, sit Chris die nuwe hart in. En dan begin hy werk. Steek vir steek vir steek. Dit vat ure.",
+      "asset_id": "lappe",
+      "interaction": "“Die lang nag”, stap 4 en 5: die hart insit en vier nate vaswerk.",
+      "hint": "Help vir Chris.",
+      "optional_text": "",
+      "fact_ids": [
+        "C13"
+      ],
+      "tone": "Doodstil en versigtig.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Blou-groen lappe van bo gesien, met ’n sagte kol lig in die middel.",
+      "game": {
+        "kind": "hart",
+        "label": "Kies ’n stap",
+        "step": "Stap {}",
+        "listen": "Luister na die opdrag",
+        "next": "Volgende stap",
+        "sound_on": "Klank aan",
+        "sound_off": "Klank af",
+        "safety": "Dit is net ’n speletjie, en die stappe is vereenvoudig. ’n Pasiënt slaap diep en voel niks nie.",
+        "from": 4,
+        "again": "Speel weer",
+        "steps": [
+          {
+            "kind": "insit",
+            "title": "Sit die hart in",
+            "who": "Chris",
+            "call": "“Stadig nou. Mooi so.”",
+            "start": "Sleep die nuwe hart na die plek wat gloei.",
+            "go": "Sit die hart in",
+            "near": "Amper! Nog ’n bietjie nader aan die lig.",
+            "done": "Dit pas! Nou moet dit vas."
+          },
+          {
+            "kind": "nate",
+            "title": "Werk dit vas",
+            "who": "Chris",
+            "call": "“Steek vir steek.”",
+            "start": "Raak die goue kol. Trek dan die draad van kol tot kol.",
+            "go": "Volgende steek",
+            "numbers": [
+              "Een …",
+              "Twee …",
+              "Drie …"
+            ],
+            "seams": [
+              "Vier! Die eerste naat is klaar.",
+              "Vier! Twee nate is klaar.",
+              "Vier! Drie nate. Nog net een."
+            ],
+            "done": "Vier! Al vier nate is vas. Dit het ure gevat. Lees hier onder verder."
+          }
+        ]
+      }
+    },
+    {
+      "id": "doef",
+      "title": "Doef-doef",
+      "screen_text": "Die nuwe hart klop! Eers sag, en toe alleen.",
+      "narration": "Die laaste steek is in. Almal kyk na die hart. Dit lê doodstil.\n\n“Staan terug!” *Zap!* ’n Klein skok. Die hart bewe. En toe … *doef.* En toe … *doef-doef.*\n\n“Dit gaan werk!” roep Chris.\n\nMaar die hart is nog swak. Hulle skakel die masjien af. Te gou! Masjien aan. Hulle probeer weer. Nog te gou! Masjien aan. En toe, die derde keer, hou die hart aan. *Doef-doef, doef-doef, doef-doef!*\n\nBuite kom die son op. Chris trek sy handskoene uit. “Ek het ’n koppie tee nodig,” sê hy.",
+      "asset_id": "lappe",
+      "interaction": "“Die lang nag”, stap 6 en 7. Die eerste twee pogings sonder die masjien misluk vir elke kind, soos in werklikheid. Die derde keer klop die kind saam en die hart hou aan.",
+      "hint": "Maak die hart wakker.",
+      "optional_text": "",
+      "fact_ids": [
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "tone": "Spanning en dan groot verligting.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Blou-groen lappe van bo gesien, met ’n sagte kol lig in die middel.",
+      "game": {
+        "kind": "hart",
+        "label": "Kies ’n stap",
+        "step": "Stap {}",
+        "listen": "Luister na die opdrag",
+        "next": "Volgende stap",
+        "sound_on": "Klank aan",
+        "sound_off": "Klank af",
+        "safety": "Dit is net ’n speletjie, en die stappe is vereenvoudig. ’n Pasiënt slaap diep en voel niks nie.",
+        "from": 6,
+        "again": "Speel weer",
+        "steps": [
+          {
+            "kind": "wakker",
+            "title": "Maak wakker",
+            "who": "Die hele span",
+            "call": "“Een, twee, drie, staan terug!”",
+            "start": "Tel saam met die span. Druk dan die geel knop.",
+            "go": "Tel saam",
+            "numbers": [
+              "Een!",
+              "Twee!",
+              "Drie! Staan terug!"
+            ],
+            "zap": "Zap!",
+            "sound": "Zap!",
+            "shake": "Die hart bewe …",
+            "done": "Doef … doef-doef. Dit klop! Maar nog baie sag."
+          },
+          {
+            "kind": "masjienaf",
+            "title": "Masjien af",
+            "who": "Die masjienspan",
+            "call": "“Kan die hart dit alleen doen?”",
+            "start": "Skakel die masjien af. Dan luister ons.",
+            "go": "Skakel die masjien af",
+            "again": "Probeer weer",
+            "on": "Masjien aan",
+            "off": "Masjien af",
+            "weak": "Sjuut, luister … Die hart is nog moeg.",
+            "tries": [
+              "Te gou! Die masjien help weer. Dit is niemand se skuld nie. Probeer weer.",
+              "Nog te gou! Die masjien help weer. Drie maal is skeepsreg!"
+            ],
+            "third": "Nou klop ons saam met die hart. Raak die hart: doef-doef!",
+            "tap": "Doef-doef!",
+            "beat": "Doef-doef!",
+            "beats": 8,
+            "along": "Doef-doef! Klop saam. Nog {}.",
+            "holds": "Luister … Die hart hou aan. Heeltemal alleen!",
+            "done": "Dit gaan werk! Doef-doef, doef-doef, doef-doef!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agtien",
+      "title": "Agtien dae",
+      "screen_text": "Louis word wakker. Hy leef nog agtien dae.",
+      "narration": "Louis word wakker, met Denise se hart in sy bors. “Ek voel baie beter,” sê hy. Hy praat selfs oor die radio. Die hele wêreld luister!\n\nMaar die medisyne wat die nuwe hart moes help, het Louis se lyf swak gemaak teen kieme. Hy kry longontsteking. Agtien dae ná die operasie is Louis dood.\n\nWas alles dan verniet? Nee. Denise se hart het tot die einde toe geklop. Nou het die dokters geweet: dit kan werk.",
+      "asset_id": "radio",
+      "interaction": "Die radio kraak, en die kind hoor wat Louis gesê het.",
+      "hint": "Raak die radio. Hoor wat Louis sê.",
+      "optional_text": "“Ek voel baie beter,” sê Louis. Die hele wêreld luister!",
+      "fact_ids": [
+        "C17",
+        "C18"
+      ],
+      "tone": "Bly, en dan eerlik hartseer.",
+      "audio_file": null,
+      "effect": "klop",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Louis sit regop in die hospitaalbed en praat vrolik in ’n groot mikrofoon. ’n Verpleegster staan by. Op die tafel staan ’n houtradio.",
+      "beat": {
+        "x": 79.5,
+        "y": 57.5,
+        "w": 20,
+        "word_at": [
+          78,
+          47
+        ],
+        "times": 3,
+        "gap": 0.35,
+        "word": "Krr …",
+        "sound": "krr"
+      }
+    },
+    {
+      "id": "dankie",
+      "title": "Ons onthou hulle",
+      "screen_text": "Ons sê dankie aan almal wat gehelp het.",
+      "narration": "Denise se hart het Louis gehelp. En een van haar niere het ’n seun van tien gehelp.\n\nChris het nog baie jare mense se harte reggemaak. Maar sy hande het al hoe seerder geword, totdat hy nie meer kon opereer nie. Hy was agt-en-sewentig toe hy dood is.\n\nSit weer jou hand op jou bors. *Doef-doef.* Vir wie wil jy dankie sê? Vir Chris? Vir die span? Vir Louis, wat ja gesê het? Of vir Denise en haar pa?",
+      "asset_id": "dokter",
+      "interaction": "Vier goeie antwoorde; geen verkeerde keuse nie.",
+      "hint": "Vir wie wil jy dankie sê?",
+      "optional_text": "Jy kan vir almal dankie sê.",
+      "fact_ids": [
+        "C20",
+        "C21"
+      ],
+      "tone": "Dankbaar en rustig.",
+      "audio_file": null,
+      "effect": "keuses",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Chris staan in sy wit doktersjas in die hospitaalgang en glimlag.",
+      "choices": [
+        {
+          "id": "dokter",
+          "label": "Chris",
+          "reply": "Dankie, Chris! Jy het aangehou leer en probeer."
+        },
+        {
+          "id": "bymekaar",
+          "label": "Die span",
+          "reply": "Dankie, span! Een mens alleen kon dit nie doen nie."
+        },
+        {
+          "id": "troos",
+          "label": "Louis",
+          "reply": "Dankie, Louis! Jy het ja gesê toe niemand seker was nie."
+        },
+        {
+          "id": "musiek",
+          "label": "Denise en haar pa",
+          "reply": "Dankie, Denise, en dankie aan jou pa. Dit was ’n groot geskenk."
+        }
+      ]
+    },
+    {
+      "id": "nuwe-harte",
+      "title": "Nog ’n hart, en nog een",
+      "screen_text": "Vandag kry duisende mense elke jaar ’n nuwe hart.",
+      "narration": "Louis was die eerste. Omdat hy ja gesê het, kon die dokters leer. Hulle het weer probeer, en weer.\n\nNet ’n maand later kry Philip Blaiberg ’n nuwe hart. Hy kon weer huis toe gaan!\n\nDirk van Zyl was ná drie maande al terug by die werk. Hy het nog drie-en-twintig jaar geleef.\n\nIn Nederland het ’n jong man ook ’n nuwe hart gekry. Amper veertig jaar later sweef hy nog in ’n sweeftuig deur die lug!\n\nVandag kry duisende mense elke jaar ’n nuwe hart. Kinders ook. Elke nuwe hart is ’n geskenk, net soos Denise s’n.\n\nKyk hoe brand die ligte oor die stad. Kom ons steek vir hulle elkeen ’n hartjie aan. *Doef-doef, doef-doef.*",
+      "asset_id": "later",
+      "interaction": "Elke aanraking steek ’n hartjie van lig oor die stad aan, een vir elke mens in die storie. By die vyfde word die hele stad vol harte.",
+      "hint": "Raak die ligte. Steek die harte aan.",
+      "optional_text": "Duisende harte. Doef-doef, doef-doef!",
+      "fact_ids": [
+        "C19",
+        "C22",
+        "C23",
+        "C24",
+        "C25"
+      ],
+      "tone": "Warm en bly. Dit is die laaste gevoel van die storie.",
+      "audio_file": null,
+      "effect": "harte",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Ouer Chris staan in die aand bo Kaapstad met sy hand op sy bors. Onder hom brand die stad se ligte.",
+      "hearts": {
+        "spots": [
+          [
+            56,
+            53
+          ],
+          [
+            73,
+            49
+          ],
+          [
+            90,
+            52
+          ],
+          [
+            64,
+            63
+          ],
+          [
+            84,
+            62
+          ]
+        ],
+        "says": [
+          "Een hartjie vir Philip. Hy kon huis toe gaan!",
+          "Een vir Dirk. Drie-en-twintig jaar!",
+          "Een vir die man in die sweeftuig. Woesj!",
+          "Een vir al die kinders met ’n nuwe hart.",
+          "Duisende harte. Doef-doef, doef-doef!"
+        ],
+        "small": [
+          [
+            44,
+            50
+          ],
+          [
+            49,
+            48
+          ],
+          [
+            62,
+            47.5
+          ],
+          [
+            67,
+            54
+          ],
+          [
+            80,
+            54
+          ],
+          [
+            96,
+            49
+          ],
+          [
+            50,
+            58
+          ],
+          [
+            59,
+            58
+          ],
+          [
+            78,
+            57
+          ],
+          [
+            71,
+            59
+          ],
+          [
+            92,
+            59
+          ],
+          [
+            54,
+            66
+          ],
+          [
+            70,
+            66
+          ],
+          [
+            77,
+            67
+          ],
+          [
+            90,
+            68
+          ],
+          [
+            96,
+            64
+          ],
+          [
+            61,
+            69
+          ],
+          [
+            84,
+            72
+          ],
+          [
+            66,
+            50.5
+          ],
+          [
+            86,
+            48
+          ],
+          [
+            97,
+            73
+          ],
+          [
+            92,
+            77
+          ]
+        ]
+      }
+    }
+  ],
+  "source_names": [
+    "Die eerste hartoorplanting: ’n mediese terugblik (hoofbron vir die nag self)",
+    "Time, Desember 1967",
+    "Universiteit van Kaapstad: Sequence of Events",
+    "News24: die nag van die oorplanting",
+    "AFP in Gulf News, 2017",
+    "Heart of Cape Town Museum: Denise Darvall en Dirk van Zyl",
+    "SA History Online: Denise Darvall",
+    "The New York Times se regstelling oor Hamilton Naki, by HNN",
+    "Journal of Thoracic and Cardiovascular Surgery: Barnard se lewe",
+    "Time, Augustus 1969: Philip Blaiberg",
+    "Guinness World Records, 2024: die langste lewe met ’n nuwe hart",
+    "Oorsigte van hartoorplantings wêreldwyd en in Amerika"
+  ],
+  "caregiver_info": [
+    "Hierdie verhaal is waar. Die groot gebeure en Denise se pa se woorde kom uit bronne; sy woorde is vertaal. Chris se gesprek met Louis en die opdragte in die speletjie is ons s’n, en die operasie is vereenvoudig.",
+    "Denise en haar ma se dood is deel van die storie. Lees toneel 4 vooraf self, veral as julle onlangs iemand verloor het. ’n Kind kan vra of Denise seergekry het toe haar hart uitgehaal is. Julle kan sê: sy was nie meer wakker nie, en die dokters het geweet sy sou nooit weer wakker word nie.",
+    "Suid-Afrika het in 1967 nog nie ’n wet oor breindood gehad nie. Mense stry vandag nog oor hoe haar dood daardie nag bepaal is. Barnard het ook vir Louis meer hoop gegee as wat hy kon belowe, en party kenners kritiseer hom daaroor.",
+    "Hamilton Naki was nie by die operasie nie, al word dit dikwels vertel. Sy werk was in die laboratorium, waar daar op honde en varke geoefen is.",
+    "Praat gerus saam oor orgaanskenking. Vra: wat sou jy vir Denise se pa wou sê?",
+    "Toneel 10 vertel van mense met wie dit goed gegaan het. In die eerste jare was dit nog swaar: min mense met ’n nuwe hart het langer as twee jaar geleef. Philip Blaiberg het negentien maande gekry. Die dokters het eers later geleer hoe om die nuwe hart beter te beskerm.",
+    "Die speletjies is opsioneel en ’n kind kan nie verloor nie. By Denise se toneel is daar geen speletjie nie. In stap 7 misluk die eerste twee pogings altyd, want so het dit regtig gebeur.",
+    "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
+    "Die prente is met KI gemaak en is nie portrette nie. Die mense en plekke het nie presies so gelyk nie."
+  ],
+  "order_game": {
+    "title": "Onthou jy die verhaal?",
+    "first": "Watter prent kom eerste?",
+    "next": "Watter prent kom nou?",
+    "later": "Daardie prent kom later. Kyk weer.",
+    "done": "Dit is die storie van ’n hart. Vertel dit vir iemand.",
+    "again": "Speel weer",
+    "items": [
+      {
+        "asset_id": "karoo",
+        "label": "’n Kaalvoetseun in die Karoo",
+        "text": "Chris word groot in die Karoo."
+      },
+      {
+        "asset_id": "masjien",
+        "label": "Twee mense werk aan ’n masjien",
+        "text": "Die masjien kan soos ’n hart pomp."
+      },
+      {
+        "asset_id": "louis",
+        "label": "Louis lê in die hospitaalbed",
+        "text": "Louis se hart is moeg. Hy sê ja."
+      },
+      {
+        "asset_id": "klop",
+        "label": "Die span kyk bly op",
+        "text": "Die nuwe hart klop!"
+      },
+      {
+        "asset_id": "radio",
+        "label": "Louis praat in ’n mikrofoon",
+        "text": "Louis praat oor die radio."
+      }
+    ]
+  }
+}

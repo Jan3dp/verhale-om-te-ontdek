@@ -1,41 +1,45 @@
-// Laat ’n stil prent leef: golwe rol, wolke dryf, ’n skip wieg, ’n perd draai sy ore.
-// Die prent self bly onveranderd; sonder WebGL, of met Beweging af, wys net die gewone prent.
+// Laat ’n stil prent leef met lig alleen: vonke op die see, ligbane oor gras en wolke, vuur wat flikker, wind wat waai.
+// Die prent self word nooit geskuif, gebuig of gerek nie. Hierdie doek lê bo-oor en maak plekke net ligter of donkerder.
+// Sonder WebGL, of met Beweging af, wys net die gewone prent.
 const html = document.documentElement;
-const N = 5;
+const SOORTE = { see: 0, gras: 1, vuur: 2, niks: 3 };
 
 const PUNT = `attribute vec2 p; varying vec2 u; void main(){ u = vec2(p.x, 1.0 - p.y); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
 const KLEUR = `precision highp float;
 varying vec2 u;
 uniform sampler2D prent, masker;
-uniform float tw, ts, tv, krag, horison, skip, vorm;
-uniform vec2 vloei, spil;
-uniform vec4 pa[${N}], pb[${N}];
-vec2 draai(vec2 v, float h) { return vec2(v.x * cos(h) - v.y * sin(h), v.x * sin(h) + v.y * cos(h)); }
-vec3 stroom(vec2 q, vec2 f, float t) {
-  float a = fract(t), b = fract(t + 0.5);
-  return mix(texture2D(prent, q - f * (a - 0.5)).rgb, texture2D(prent, q - f * (b - 0.5)).rgb, abs(1.0 - 2.0 * a));
+uniform float tw, ts, tv, krag, horison, soort, wind;
+float dop(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float ruis(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(dop(i), dop(i + vec2(1, 0)), f.x), mix(dop(i + vec2(0, 1)), dop(i + vec2(1, 1)), f.x), f.y);
 }
 void main() {
-  vec3 m = texture2D(masker, u).rgb;
-  vec2 q = u;
-  for (int i = 0; i < ${N}; i++) {
-    if (pa[i].z <= 0.0) continue;
-    float w = 1.0 - smoothstep(0.55, 1.0, length((u - pa[i].xy) / pa[i].zw));
-    vec2 v = u - pb[i].xy;
-    w *= mix(1.0, m.b, vorm);
-    // buig: naby die wortel amper niks, by die punt die meeste
-    q += w * (draai(v, -pb[i].z * min(1.0, length(v) / pa[i].w)) - v);
-    q.y += w * pb[i].w * sin(u.x * 70.0 + tv * 5.0) * smoothstep(0.0, 0.05, abs(v.x));
+  vec2 m = texture2D(masker, u).rg;
+  vec3 k = texture2D(prent, u).rgb;
+  float lum = dot(k, vec3(0.3, 0.59, 0.11));
+  float meer = 0.0;     // hoeveel ligter (+) of donkerder (-) die verf hier word
+  vec3 by = vec3(0.0);  // lig wat bykom
+  // Lug: sagte lig en skaduwee dryf verby, en waar “wind” aan is, waai daar met ’n vlaag dun windstrepe.
+  float wolk = 0.65 * ruis(vec2(u.x * 2.6 - ts * 0.06, u.y * 5.0)) + 0.35 * ruis(vec2(u.x * 5.6 - ts * 0.1, u.y * 11.0 + 7.0)) - 0.5;
+  meer += m.g * wolk * (0.24 + 0.14 * krag);
+  float ry0 = u.y + 0.014 * sin(u.x * 8.0 - tv * 1.6) + 0.006 * sin(u.x * 19.0 + tv);
+  float streep = ruis(vec2(u.x * 3.4 - tv * 2.6, ry0 * 60.0)) * ruis(vec2(u.x * 2.3 - tv * 1.7, ry0 * 13.0 + 9.0));
+  by += vec3(0.86, 0.9, 0.95) * m.g * wind * min(krag, 1.0) * smoothstep(0.3, 0.85, streep) * 0.24;
+  if (soort < 0.5) { // see: vonke, klein by die horison en groter naby
+    float d = max(0.0, (u.y - horison) / (1.0 - horison));
+    float ry = log(d + 0.07) * 19.0, kol = u.x * 24.0 / (d + 0.3);
+    float g = ruis(vec2(kol + tw * 0.55, ry * 2.6 - tw * 0.5)) * ruis(vec2(kol * 0.7 - tw * 0.4 + 40.0, ry * 3.1 + tw * 0.45));
+    by += vec3(0.92, 0.97, 1.0) * m.r * smoothstep(0.4, 0.8, g) * (0.1 + 0.42 * lum) * (1.0 + 0.8 * krag);
+    meer += m.r * (ruis(vec2(u.x * 3.0 + tw * 0.1, ry * 1.1 - tw * 0.3)) - 0.5) * (0.2 + 0.12 * krag);
+  } else if (soort < 1.5) { // gras: ’n breë baan lig loop saam met die wind
+    float baan = ruis(vec2(u.x * 3.2 - u.y * 1.5 - ts * 0.4, u.y * 6.0 + ts * 0.05));
+    meer += m.r * (smoothstep(0.35, 0.85, baan) - 0.35) * (0.3 + 0.35 * krag);
+  } else if (soort < 2.5) { // vuur: flikker
+    meer += m.r * ((ruis(vec2(u.x * 16.0, u.y * 12.0 + tv * 4.0)) - 0.45) * 0.6 + (ruis(vec2(tv * 5.0, 3.0)) - 0.5) * 0.25);
   }
-  vec2 s = u - spil;
-  q += m.b * (draai(s, -skip * 0.011) - s + vec2(0.0, 0.0035 * skip));
-  float d = clamp((u.y - horison) / (1.0 - horison), 0.0, 1.0);
-  float g = m.r * (0.0012 + 0.0062 * d) * (1.0 + 0.9 * krag);
-  q.y += g * sin(u.x * 26.0 + tw * 1.25 + 1.7 * sin(u.y * 34.0 + tw * 0.4));
-  q.x += g * 0.8 * sin(u.y * 60.0 / (0.35 + d) + tw * 1.05 + u.x * 7.0);
-  vec2 f = m.r * vloei * (0.35 + d) + m.g * vec2(0.045, 0.0);
-  float fase = m.r > m.g ? tw * 0.16 : ts * 0.07;
-  gl_FragColor = vec4(stroom(q, f, fase), 1.0);
+  gl_FragColor = vec4(by + k * max(meer, 0.0), clamp(-meer, 0.0, 1.0));
 }`;
 
 function program(gl) {
@@ -63,19 +67,13 @@ function tekstuur(gl, eenheid, beeld) {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, beeld);
 }
 
-// ’n Kort dubbele rukkie en dan weer stil, soos ’n perd se oor.
-function ruk(t) {
-  const f = t - Math.floor(t);
-  return f < 0.24 ? Math.sin((f / 0.24) * Math.PI * 2) ** 2 : 0;
-}
-
-// Begin ’n lewende prent bo-oor img. Gee ’n funksie terug wat dit weer netjies stop.
+// Begin die lig bo-oor img. Gee ’n funksie terug wat dit weer netjies stop.
 function begin(img, masker, w, toestand) {
   const c = document.createElement("canvas");
   c.className = "lewend";
   c.setAttribute("aria-hidden", "true");
   c.width = c.height = Math.min(1024, Math.round(img.clientWidth * Math.min(devicePixelRatio || 1, 2)));
-  const gl = c.getContext("webgl", { alpha: false, antialias: false, depth: false });
+  const gl = c.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
   if (!gl) throw new Error("geen WebGL nie");
   const p = program(gl);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -88,15 +86,10 @@ function begin(img, masker, w, toestand) {
   const u = (n) => gl.getUniformLocation(p, n);
   gl.uniform1i(u("prent"), 0);
   gl.uniform1i(u("masker"), 1);
-  gl.uniform1f(u("horison"), w.horizon);
-  gl.uniform2fv(u("vloei"), w.flow);
-  gl.uniform1f(u("vorm"), w.shaped ? 1 : 0);
-  gl.uniform2fv(u("spil"), w.pivot ?? [0.5, 0.5]);
-  const poppe = w.puppets ?? [];
-  const pa = new Float32Array(N * 4), pb = new Float32Array(N * 4);
-  poppe.forEach((q, i) => pa.set([...q.c, ...q.r], i * 4));
-  gl.uniform4fv(u("pa"), pa);
-  const L = Object.fromEntries(["tw", "ts", "tv", "krag", "skip", "pb"].map((n) => [n, u(n)]));
+  gl.uniform1f(u("horison"), w.horizon ?? 0.5);
+  gl.uniform1f(u("soort"), SOORTE[w.ground ?? "see"]);
+  gl.uniform1f(u("wind"), w.wind ? 1 : 0);
+  const L = Object.fromEntries(["tw", "ts", "tv", "krag"].map((n) => [n, u(n)]));
 
   let laas = 0, raf = 0;
   const pas = w.pace ?? 1;
@@ -106,22 +99,11 @@ function begin(img, masker, w, toestand) {
     const dt = laas ? Math.min(0.1, (nou - laas) / 1000) : 0;
     laas = nou;
     const s = toestand;
-    s.krag += ((s.stoot > nou ? 1 : 0) - s.krag) * Math.min(1, dt * 2.2);
+    s.krag += (Math.max(s.stoot > nou ? 1 : 0, s.basis) - s.krag) * Math.min(1, dt * 2.2);
     s.tv += dt;
     s.tw += dt * pas * (1 + 0.7 * s.krag);
-    s.ts += dt * pas * (1 + 5 * s.krag);
-    gl.uniform1f(L.tw, s.tw);
-    gl.uniform1f(L.ts, s.ts);
-    gl.uniform1f(L.tv, s.tv);
-    gl.uniform1f(L.krag, s.krag);
-    gl.uniform1f(L.skip, w.shaped ? 0 : Math.sin(s.tw * 0.85) * (1 + 0.8 * s.krag));
-    poppe.forEach((q, i) => {
-      const sterkte = (q.idle ?? 0) + (q.touch ?? 0) * s.krag;
-      const ritme = q.flick ? ruk((s.tv + (q.phase ?? 0)) / q.flick) : Math.sin(s.tv * q.speed + (q.phase ?? 0));
-      const hoek = sterkte * ritme;
-      pb.set([...(q.pivot ?? q.c), hoek, (q.wave ?? 0) * (1 + s.krag)], i * 4);
-    });
-    gl.uniform4fv(L.pb, pb);
+    s.ts += dt * pas * (1 + 4 * s.krag);
+    for (const n of ["tw", "ts", "tv", "krag"]) gl.uniform1f(L[n], s[n]);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     c.classList.add("wys");
   };
@@ -134,9 +116,15 @@ function begin(img, masker, w, toestand) {
   };
 }
 
-// Koppel lewende beweging aan ’n raam. Net prente op die skerm loop, en die Beweging-knoppie stop alles.
+// Wag tot ’n prent regtig gelaai is. Tonele se prente kry hul adres eers as hulle naby kom.
+const gelaai = (b) => (b.naturalWidth ? b.decode().catch(() => {}) : new Promise((ja, nee) => {
+  b.addEventListener("load", () => ja(b.decode().catch(() => {})), { once: true });
+  b.addEventListener("error", () => nee(new Error("prent het nie gelaai nie")), { once: true });
+}));
+
+// Koppel lewende lig aan ’n raam. Net prente op die skerm loop, en die Beweging-knoppie stop alles.
 export function leef(raam, img, w, maskeradres) {
-  const toestand = { tw: Math.random() * 20, ts: Math.random() * 20, tv: 0, krag: 0, stoot: 0 };
+  const toestand = { tw: Math.random() * 20, ts: Math.random() * 20, tv: 0, krag: 0, stoot: 0, basis: 0 };
   let sigbaar = false, stop = null, besig = false, stukkend = false, masker = null;
   const wil = () => sigbaar && html.dataset.beweging === "aan" && !stukkend;
   const opdateer = async () => {
@@ -145,7 +133,7 @@ export function leef(raam, img, w, maskeradres) {
     besig = true;
     try {
       if (!masker) { masker = new Image(); masker.src = maskeradres; }
-      await Promise.all([img.decode(), masker.decode()]);
+      await Promise.all([gelaai(img), gelaai(masker)]);
       if (wil()) stop = begin(img, masker, w, toestand);
     } catch (fout) {
       stukkend = true;
@@ -155,6 +143,8 @@ export function leef(raam, img, w, maskeradres) {
   };
   new IntersectionObserver((r) => { sigbaar = r.at(-1).isIntersecting; opdateer(); }, { rootMargin: "80px" }).observe(raam);
   new MutationObserver(opdateer).observe(html, { attributes: true, attributeFilter: ["data-beweging"] });
-  // ’n Windvlaag of ’n aanraking: alles beweeg ’n rukkie sterker.
-  return () => { toestand.stoot = performance.now() + 2600; };
+  // ’n Windvlaag of ’n aanraking: die lig en wind is ’n rukkie sterker.
+  const vlaag = () => { toestand.stoot = performance.now() + 2600; };
+  vlaag.basis = (krag) => { toestand.basis = krag; }; // hoe wild die see aanhoudend is
+  return vlaag;
 }
