@@ -5,9 +5,9 @@ import { gereed, klankAan, magVanself, speel, stelKlank, stil } from "./klank.js
 // Woord -> klank. ’n Verhaal of toneel kan dit met `sounds` in die JSON verander: by Japie is “doef” perde.
 // ’n Woord wat nie hier is nie, bly gewone teks. “Klik” (die gewere by Japie se muur) is met opset nie hier nie.
 const WOORDE = {
-  doef: "hart", klop: "klop", moe: "moe", woeeee: "wind", sjoe: "sjoe", plof: "brander", plas: "plas", blub: "blub",
+  doef: "hart", klop: "klop", moe: "moe", woeeee: "wind", sjoe: "sjoe", plof: "brander", plas: "plas", fwieeee: "ketel",
   boem: "boem", krrraak: "kraak", stamp: "stamp", boems: "boems", poef: "poef", paf: "paf", uche: "uche", pfff: "pfff",
-  krap: "krap", fladder: "fladder", ritsel: "ritsel", woesj: "woesj", zap: "zap",
+  krap: "krap", wapper: "fladder", ritsel: "ritsel", woesj: "woesj", zap: "zap",
 };
 
 /** “Poef! Paf! Uche, uche!” word [[poef, 1], [paf, 1], [uche, 1], [uche, 1]]; “doef-doef” word [[hart, 2]]. */

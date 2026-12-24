@@ -14,7 +14,7 @@ import { karossoek, oefenspel, wonder } from "./racheltjie.js";
 const SPELE = { kraal: beesspel, dek: dekspel, vrae: vraespel, hart: hartspel, oefening: oefenspel };
 addEventListener("beforeinstallprompt", (e) => e.preventDefault()); // geen “installeer”-balk in ’n verhaal nie; js/installeer.js doen dit
 // Tonele sonder eie effek-kode: wat ’n mens hoor as die kind die prent raak of vee.
-const RAAKKLANK = { wind: ["wind", 3.6], streel: ["proes", 1.2], lig: ["gloei", 1] };
+const RAAKKLANK = { wind: ["wind", 3.6], streel: ["runnik", 1.2], lig: ["gloei", 1] };
 let id, main, beeldgids; // word deur bou() gestel
 const klem = (v, laag, hoog) => Math.min(hoog, Math.max(laag, v));
 

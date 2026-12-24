@@ -2,7 +2,7 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "van-hunks",
-  "recordings": ["wind", "stamp", "paf", "uche"],
+  "recordings": ["wind", "stamp", "poef", "paf", "uche", "me", "pfff", "boems", "fladder"],
   "title": "Van Hunks",
   "subtitle": "’n Ou storie oor ’n berg se tafeldoek",
   "kind_label": "Ou storie",
@@ -831,7 +831,7 @@
       "id": "dek",
       "title": "Dek die tafel!",
       "screen_text": "Die duiwel het verloor. Hy moet die tafel dek.",
-      "narration": "“Toe,” sê Van Hunks. “Dek die tafel!”\n\nDie duiwel sug. Hy vat al die wolke bymekaar, die skaapwolk en die skipwolk en die honderd olifante. Hy skud hulle uit soos ’n groot wit doek. *Fladder, fladder, fladder.*\n\nKom ons help! Ons is die wind. *Woeeee!* Die doek rol oor die berg, van die een kant tot by die ander kant. Mooi reguit. Nou is die tafel gedek!",
+      "narration": "“Toe,” sê Van Hunks. “Dek die tafel!”\n\nDie duiwel sug. Hy vat al die wolke bymekaar, die skaapwolk en die skipwolk en die honderd olifante. Hy skud hulle uit soos ’n groot wit doek. *Wapper, wapper, wapper.*\n\nKom ons help! Ons is die wind. *Woeeee!* Die doek rol oor die berg, van die een kant tot by die ander kant. Mooi reguit. Nou is die tafel gedek!",
       "asset_id": "berg",
       "interaction": "Agt windstote rol die wolkdoek oor die berg. Kan nie misluk nie; geen tyd, punte of straf nie. Die kind is die wind en hou nooit ’n pyp vas nie.",
       "hint": "Vee oor die berg. Jy is die wind!",
@@ -924,7 +924,9 @@
     "Dante Gabriel Rossetti, Jan Van Hunks, met die inleiding van 1952",
     "Rossetti Archive: Jan Van Hunks",
     "Wikipedia (Engels): Devil’s Peak",
-    "Hike Table Mountain: What is the tablecloth?"
+    "Hike Table Mountain: What is the tablecloth?",
+    "Die bok en skaap se mê: Blender Foundation, via VoxeLibre (CC BY 3.0)",
+    "Die vlag, die val en die asem: “Oculus Audio Pack 01”, Oculus VR, LLC (CC BY 4.0)"
   ],
   "caregiver_info": [
     "Ons vertel die bekende storie met die pype en die duiwel, maar sonder die gevaar. In die ou weergawe wed hulle om Van Hunks se siel, en albei verdwyn. By ons moet die verloorder net die tafel dek. Dié grap is ons eie.",

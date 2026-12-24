@@ -2,7 +2,7 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "japie-greyling",
-  "recordings": ["perde", "ritsel", "blaai", "kraak", "stamp", "skrop", "plas"],
+  "recordings": ["ketel", "perde", "runnik", "ritsel", "blaai", "kraak", "stamp", "skrop", "plas"],
   "sounds": {
     "doef": "perde"
   },
@@ -562,7 +562,7 @@
       "id": "koffie",
       "title": "Koffie in die donker",
       "screen_text": "Dit is oorlog. Japie Greyling is vroeg wakker.",
-      "narration": "Kom sit, dan vertel ek vir jou ’n ware storie. Dit het meer as honderd jaar gelede gebeur, hier in ons land.\n\nDit was oorlog. Die Boere en die Britse soldate het teen mekaar geveg. Op ’n plaas in die Vrystaat bly ’n seun met die naam Japie Greyling. Hy is omtrent tien. Sy pa en sy twee oudste broers is weg oorlog toe, en Japie help sy ma met die boerdery.\n\nDit is nog pikdonker, maar Japie is al wakker. Hy maak koffie. *Blub, blub, blub,* sê die pot.",
+      "narration": "Kom sit, dan vertel ek vir jou ’n ware storie. Dit het meer as honderd jaar gelede gebeur, hier in ons land.\n\nDit was oorlog. Die Boere en die Britse soldate het teen mekaar geveg. Op ’n plaas in die Vrystaat bly ’n seun met die naam Japie Greyling. Hy is omtrent tien. Sy pa en sy twee oudste broers is weg oorlog toe, en Japie help sy ma met die boerdery.\n\nDit is nog pikdonker, maar Japie is al wakker. Hy maak koffie. *Fwieeee!* fluit die ketel.",
       "asset_id": "plaas",
       "interaction": "Die lamp en die venster gloei helderder as die kind daaraan raak. Met die sleutelbord gloei albei.",
       "hint": "Raak die lamp. Laat dit gloei.",
@@ -745,7 +745,7 @@
           },
           {
             "id": "perd",
-            "sound": "proes",
+            "sound": "runnik",
             "label": "die kaptein se bruin perd",
             "x": 72,
             "y": 44,
@@ -1053,7 +1053,8 @@
     "Weet: Japie Greyling",
     "Kraal Uitgewers: Japie Greyling, die stilswyende kinderheld",
     "Boereafrikana: Japie Greyling",
-    "Anglo-Boereoorlogmuseum: Youth Day 2021 (Japie se ma en Sanna)"
+    "Anglo-Boereoorlogmuseum: Youth Day 2021 (Japie se ma en Sanna)",
+    "Die perd se runnik: GoodListener, freesound.org, via VoxeLibre (CC BY 3.0)"
   ],
   "caregiver_info": [
     "Hierdie verhaal is waar, maar die bronne verskil oor die datum, die plek en Japie se presiese ouderdom. Ons volg meestal kaptein Seely se eie vertelling uit 1931. Die gesprek is daaruit vertaal.",

@@ -195,7 +195,7 @@ ${heining.join("")}<rect class="laan" x="${mx - e / 2 + 5}" y="${BO - 30}" width
   // Raak ’n kind vir Pa, wil die perd loop. Alles wat in die pad is, wikkel dan.
   function runnik() {
     if (klaar) return;
-    klank.proes();
+    klank.runnik();
     if (beweeg()) perd.firstChild.animate([{ translate: "0" }, { translate: "0 -9px" }, { translate: "0" }], 420);
     S.forEach((s, i) => { if (inPad(i)) wikkel(s.d); });
     sê(teks.blocked);

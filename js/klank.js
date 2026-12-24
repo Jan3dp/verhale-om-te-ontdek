@@ -104,55 +104,21 @@ export const KLANKE = {
     });
     return 0.32 * dele;
   },
-  me: (k, t, s) => {
-    for (const [f, v] of [[850, 0.5], [1750, 0.3]]) toon(k, t, 0.8, v * s, 330, 285, { tipe: "sawtooth", aan: 0.05, bewe: 9, filters: [["bandpass", f, f * 0.92, 4]] });
-    return 0.9;
-  },
-  proes: (k, t, s) => { // ’n perd wat deur sy neus blaas
-    ruis(k, t, 0.85, 0.75 * s, [["bandpass", 900, 480, 0.9]], { aan: 0.05, bewe: 23 });
-    return 0.9;
-  },
   olifant: (k, t, s) => {
     toon(k, t, 0.95, 0.26 * s, 370, 640, { tipe: "sawtooth", aan: 0.06, vibrato: [27, 34], filters: [["bandpass", 900, 1500, 1.2]] });
     toon(k, t, 0.95, 0.09 * s, 560, 955, { tipe: "square", aan: 0.08, vibrato: [27, 50], filters: [["lowpass", 2200]] });
     return 1;
   },
   // Wind, water en weer
-  blub: (k, t, s) => {
-    toon(k, t, 0.15, 0.5 * s, 230 * wissel(0.1), 560 * wissel(0.1), { aan: 0.02 });
-    toon(k, t + 0.13, 0.08, 0.18 * s, 420, 820);
-    return 0.32;
-  },
   // Slae en skote
-  boems: (k, t, s) => {
-    slag(k, t, 0.85 * s, 78, 0.3, 700);
-    slag(k, t + 0.24, 0.32 * s, 95, 0.16, 600);
-    return 0.7;
-  },
   rol: (k, t, s) => { // die hoed bons teen die berg af
     [0, 0.26, 0.48, 0.66, 0.8, 0.91].forEach((d, i) => slag(k, t + d, (0.55 - i * 0.07) * s, 125 + i * 9, 0.11, 900));
     return 1.1;
   },
   // Rook, asem en hoes
-  poef: (k, t, s) => {
-    slag(k, t, 0.36 * s, 85, 0.2, 600);
-    ruis(k, t, 0.6, 0.62 * s, [["lowpass", 1100, 350]], { aan: 0.05 });
-    return 0.65;
-  },
-  pfff: (k, t, s) => {
-    ruis(k, t, 0.95, 0.26 * s, [["highpass", 2600, 1500]], { aan: 0.03 });
-    toon(k, t + 0.1, 0.7, 0.1 * s, 210, 95, { tipe: "sawtooth", bewe: 19, filters: [["lowpass", 900]] });
-    return 1;
-  },
   sjuut: (k, t, s) => { ruis(k, t, 0.75, 0.13 * s, [["bandpass", 3300, 2700, 1.2]], { aan: 0.12 }); return 0.8; },
   // Goed wat ’n mens vat
-  fladder: (k, t, s) => { ruis(k, t, 0.42, 0.75 * s, [["bandpass", 850, 600, 0.8]], { aan: 0.03, bewe: 15 }); return 0.44; },
   // Die operasiesaal en die radio
-  zap: (k, t, s) => {
-    toon(k, t, 0.38, 0.2 * s, 210, 80, { tipe: "sawtooth", vibrato: [50, 40], filters: [["lowpass", 2600]] });
-    ruis(k, t, 0.3, 0.2 * s, [["highpass", 2500]], { aan: 0.004, bewe: 50 });
-    return 0.8;
-  },
   gloep: (k, t, s) => { toon(k, t, 0.24, 0.32 * s, 230, 470, { aan: 0.03 }); return 0.3; },
   // Denise se kamer
   noot: (k, t, s, midi = 69) => { klavier(k, t, midi, 0.3 * s); return 0.4; },
@@ -174,11 +140,13 @@ const OPNAMES = {
   hart: { lêers: 1, na: 0.86, een: 0.3 }, // een: so lank is net die eerste “doef”
   moeg: { lêers: 1, na: 1.75 },
   perde: { lêers: 1, heel: true }, galop: { lêer: "perde", lêers: 1, heel: true }, klop: { lêers: 1, heel: true },
-  moe: { lêers: 1, heel: true }, wind: { lêers: 1, heel: true }, sjoe: { lêers: 1, heel: true },
+  moe: { lêers: 1, heel: true }, me: { lêers: 1, heel: true }, runnik: { lêers: 1, heel: true }, wind: { lêers: 1, heel: true }, sjoe: { lêers: 1, heel: true },
   brander: { lêers: 1, heel: true }, boem: { lêers: 1, heel: true }, kraak: { lêers: 1, heel: true },
   krr: { lêers: 1, heel: true }, blaai: { lêers: 1, heel: true }, ritsel: { lêers: 1, heel: true },
   plas: { lêers: 2, na: 0.6 }, stamp: { lêers: 3, na: 0.6 }, krap: { lêers: 3, na: 0.55 }, skrop: { lêers: 1, na: 0.32 },
-  paf: { lêers: 1, na: 0.75 }, uche: { lêers: 1, na: 1.05 }, woesj: { lêers: 2, na: 1.1 },
+  ketel: { lêers: 1, heel: true }, zap: { lêers: 1, heel: true }, boems: { lêers: 1, heel: true }, // zap laai eers 0.75 s op
+  fladder: { lêers: 1, heel: true }, pfff: { lêers: 1, heel: true },
+  poef: { lêers: 1, na: 1.3 }, paf: { lêers: 1, na: 0.75 }, uche: { lêers: 1, na: 1.05 }, woesj: { lêers: 2, na: 1.1 },
 };
 const bande = new Map(); // lêer -> die klank self, of ’n belofte daarvan
 const lêersVan = (naam) => Array.from({ length: OPNAMES[naam]?.lêers ?? 0 }, (_, i) => `${OPNAMES[naam].lêer ?? naam}${i + 1}`);
@@ -219,7 +187,7 @@ for (const naam of Object.keys(OPNAMES)) KLANKE[naam] = opname(naam);
 
 // Hoe hard elke klank teenoor die ander is. Klink een te sag of te hard, verander net die getal hier.
 const STERKTE = {
-  me: 2.6, proes: 2, olifant: 1.3, boems: 0.8, fladder: 1.9, swiep: 1.7, sjuut: 1.4, zap: 1.3, noot: 0.7, wysie: 0.7, lap: 1.6,
+  olifant: 1.3, swiep: 1.7, sjuut: 1.4, noot: 0.7, wysie: 0.7, lap: 1.6,
 };
 
 // Net hierdie klanke mag speel: die opnames wat op die toetsblad gekies is, en Denise se klavier.

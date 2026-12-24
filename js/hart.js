@@ -4,7 +4,7 @@
 import { el } from "./gedeel.js";
 import * as voorlees from "./voorlees.js";
 import { bloedpad } from "./bloedpad.js";
-import { klank, speel, stil } from "./klank.js";
+import { klank, klankAan, speel, stil } from "./klank.js";
 
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
 const klem = (v, laag, hoog) => Math.min(hoog, Math.max(laag, v));
@@ -271,12 +271,15 @@ function wakker(k) {
     }
     k.knop(null);
     klank.zap();
-    woord.hidden = false;
-    flits.classList.add("aan");
-    h.classList.add("bewe");
-    k.sê(stap.shake);
-    k.later(() => { h.classList.remove("bewe"); woord.hidden = true; h.koud(0.25); h.een(); speel([["hart", 1]], { krag: 0.6 }); }, 1500);
-    k.later(() => { h.koud(0); h.klop(1.5, 0.6); speel([["hart"], ["hart"]], { krag: 0.75 }); k.klaar(); }, 2900);
+    const laai = klankAan() ? 750 : 0; // die masjien laai eers hoorbaar op, dan kom die skok
+    k.later(() => {
+      woord.hidden = false;
+      flits.classList.add("aan");
+      h.classList.add("bewe");
+      k.sê(stap.shake);
+    }, laai);
+    k.later(() => { h.classList.remove("bewe"); woord.hidden = true; h.koud(0.25); h.een(); speel([["hart", 1]], { krag: 0.6 }); }, laai + 1500);
+    k.later(() => { h.koud(0); h.klop(1.5, 0.6); speel([["hart"], ["hart"]], { krag: 0.75 }); k.klaar(); }, laai + 2900);
   };
   k.knop(stap.go, doen);
 }

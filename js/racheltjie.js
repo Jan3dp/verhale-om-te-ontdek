@@ -184,7 +184,7 @@ export function karossoek(toneel, raam, gids, kyksoek) {
     om = true;
     raam.classList.add("karosom");
     plaas(k.home, 1);
-    klank.fladder(0.5);
+    klank.lap(0.5);
     for (const v of vind) v.hidden = false;
     vind[0].click(); // merk dit as gevind en sê die woorde
     if (document.activeElement === karos) laag.querySelector(".vind:not(.gevind)")?.focus({ preventScroll: true });
