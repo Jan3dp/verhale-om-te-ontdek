@@ -16,10 +16,20 @@
 <body class="tuis" data-wortel="./">
 <main>
   <h1>Verhale om te ontdek</h1>
-  <p class="nooi">Kies ’n verhaal</p>
-  <div id="installeer"></div>
-  <ul class="kentekens" id="kentekens"></ul>
-  <p class="later">Meer verhale kom later.</p>
+  <div class="tabs" role="tablist" aria-label="Stories of speletjies">
+    <button class="tab" id="tab-stories" type="button" role="tab" aria-controls="stories" aria-selected="true">Stories</button>
+    <button class="tab" id="tab-speletjies" type="button" role="tab" aria-controls="speletjies" aria-selected="false" tabindex="-1">Speletjies</button>
+  </div>
+  <div id="stories" role="tabpanel" aria-labelledby="tab-stories">
+    <p class="nooi">Kies ’n verhaal</p>
+    <div id="installeer"></div>
+    <ul class="kentekens" id="kentekens"></ul>
+    <p class="later">Meer verhale kom later.</p>
+  </div>
+  <div id="speletjies" role="tabpanel" aria-labelledby="tab-speletjies" hidden>
+    <p class="nooi">Kies ’n speletjie</p>
+    <ul class="speelblad" id="speelblad"></ul>
+  </div>
   <noscript><p class="nota">Hierdie blad het JavaScript nodig. Vra ’n grootmens om dit aan te sit.</p></noscript>
 </main>
 </body>

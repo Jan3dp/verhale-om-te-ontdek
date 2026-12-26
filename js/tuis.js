@@ -1,33 +1,43 @@
-import { el, ikoon, laai, adres, lees, REG, STER, wortel } from "./gedeel.js";
+import { el, ikoon, laai, adres, lees, STER, stoor, wortel } from "./gedeel.js";
 import * as aflaai from "./aflaai.js";
 import { isApp, wysInstalleer } from "./installeer.js";
 
 const lys = document.getElementById("kentekens");
 wysInstalleer(document.getElementById("installeer"));
 const PYL = "M12 4v11M7 10.500l5 5 5-5M5 20h14";
+const AFGELAAI = "M6 10.500l4.500 4.500L18.500 5M5 20h14";
+const WEER = "M19 12a7 7 0 1 1-2.200-5.100M19.500 3.500v4.500H15";
 
-/** Die aflaai-ry onder ’n kenteken. Dit staan apart van die ster, wat sê die verhaal is klaar gedoen. */
-async function aflaaiRy(s, li) {
-  const ry = el("div", { class: "aflaai" });
+/** Die aflaai-merkie op ’n kenteken: ’n pyl met die grootte, dan hoe ver dit is, dan ’n regmerk. Dit staan buite die skakel,
+ *  so ’n tik daarop maak nie die storie oop nie. Die ster, wat sê die verhaal is klaar gedoen, sit aan die ander kant. */
+async function aflaaiMerk(s, li) {
+  const merk = el("div", { class: "aflaai" });
   const sê = el("p", { class: "aflaaisê", role: "status" });
-  li.append(ry, sê);
+  li.append(merk, sê);
   const plan = (await aflaai.kryPlan()).stories[s.id];
   const wys = async () => {
     const t = await aflaai.toestand(s.id);
     if (t === "ja") {
-      ry.replaceChildren(el("p", { class: "afgelaai" }, ikoon("lyn", REG), "Werk sonder internet"));
+      merk.replaceChildren(el("span", { class: "afgelaai", role: "img", "aria-label": "Afgelaai. Werk sonder internet.", title: "Werk sonder internet" }, ikoon("lyn", AFGELAAI)));
       return;
     }
     const grootte = aflaai.mb(t === "oud" ? await aflaai.kort(s.id) : aflaai.stel(plan).grepe);
-    const knop = el("button", { class: "aflaaiknop", type: "button", "aria-label": `Laai ${s.title} af, ${grootte}` },
-      el("span", {}, ikoon("lyn", PYL), t === "oud" ? "Kry die nuwe goed" : "Laai af", el("small", { text: grootte })));
+    const doen = t === "oud" ? "Kry die nuwe goed vir" : "Laai af:";
+    const knop = el("button", { class: "aflaaiknop", type: "button", "aria-label": `${doen} ${s.title}, ${grootte}` },
+      el("span", {}, ikoon("lyn", t === "oud" ? WEER : PYL), grootte));
     knop.addEventListener("click", async () => {
-      const balk = el("progress", { max: 1, value: 0, "aria-label": `Laai ${s.title} af` });
-      ry.replaceChildren(balk);
-      sê.textContent = "Besig om af te laai …";
+      const ver = el("span", { class: "besig", role: "progressbar", "aria-label": `Laai ${s.title} af`, "aria-valuemin": 0, "aria-valuemax": 100 });
+      const vul = (v) => {
+        const p = Math.round(v * 100);
+        ver.textContent = `${p}%`;
+        ver.setAttribute("aria-valuenow", p);
+        ver.style.setProperty("--ver", `${p}%`);
+      };
+      vul(0);
+      merk.replaceChildren(ver);
+      sê.textContent = "";
       try {
-        await aflaai.laaiAf(s.id, (v) => { balk.value = v; });
-        sê.textContent = "";
+        await aflaai.laaiAf(s.id, vul);
       } catch (fout) {
         console.warn(fout);
         sê.textContent = fout.name === "QuotaExceededError"
@@ -37,7 +47,7 @@ async function aflaaiRy(s, li) {
       await wys();
       opruim?.();
     });
-    ry.replaceChildren(knop);
+    merk.replaceChildren(knop);
   };
   await wys();
   return wys;
@@ -63,7 +73,7 @@ let opruim = null;
 /** ’n Lysie vir grootmense om afgelaaide verhale weer uit te vee. */
 function maakOpruim(stories, wysers) {
   const houer = el("details", { class: "grootmense", hidden: true });
-  document.querySelector("main").append(houer);
+  lys.parentElement.append(houer);
   return async () => {
     const af = [];
     for (const s of stories) if ((await aflaai.toestand(s.id)) !== "nee") af.push(s);
@@ -82,6 +92,68 @@ function maakOpruim(stories, wysers) {
       }));
   };
 }
+
+/** Die twee tabs. Die tuisblad maak altyd by Stories oop; net #speletjies (terug van ’n storie af) begin by Speletjies.
+ *  Die speletjies se kode laai eers as die kind daardie tab kies. */
+async function maakTabs(stories) {
+  const tabs = ["stories", "speletjies"].map((naam) => ({ naam, knop: document.getElementById(`tab-${naam}`), blad: document.getElementById(naam) }));
+  if (tabs.some((t) => !t.knop || !t.blad)) return; // ’n ou bladsy uit die kas
+  const ry = tabs[0].knop.parentElement, houer = document.getElementById("speelblad");
+  let blad;
+  try {
+    blad = await laai("inhoud/speelblad.json");
+  } catch (fout) {
+    console.warn("Geen speletjies-tab nie:", fout);
+    ry.hidden = true;
+    return;
+  }
+  const isOop = (g) => !blad.lock || lees(`ontdek:${g.story}`) === "ja";
+  const oop = blad.games.filter(isOop).map((g) => `${g.story}/${g.scene}`);
+  const gesien = (lees("speelblad:gesien") ?? "").split(",");
+  const spelTab = tabs[1].knop;
+  spelTab.replaceChildren("Speletjies", ...(oop.some((g) => !gesien.includes(g)) ? [el("span", { class: "nuut", text: "Nuut" })] : []));
+
+  let gebou = false;
+  const kies = async (naam) => {
+    for (const t of tabs) {
+      const hier = t.naam === naam;
+      t.knop.setAttribute("aria-selected", String(hier));
+      t.knop.tabIndex = hier ? 0 : -1;
+      t.blad.hidden = !hier;
+    }
+    if (naam !== "speletjies") return;
+    stoor("speelblad:gesien", oop.join());
+    spelTab.querySelector(".nuut")?.remove();
+    if (gebou) return;
+    gebou = true;
+    document.documentElement.dataset.beweging = lees("beweging") ?? (matchMedia("(prefers-reduced-motion: reduce)").matches ? "af" : "aan");
+    try {
+      const { bouSpeelblad } = await import("./speelblad.js");
+      await bouSpeelblad(houer, blad.games, stories, isOop);
+    } catch (fout) {
+      console.error(fout);
+      gebou = false;
+      houer.replaceChildren(el("li", { class: "nota", role: "alert", text: "Die speletjies wil nie nou oopmaak nie. Probeer asseblief weer." }));
+    }
+  };
+  const kiesSelf = (naam) => {
+    // So bring die terugknoppie uit ’n storie die kind weer by hierdie tab.
+    history.replaceState(history.state, "", naam === "speletjies" ? "#speletjies" : location.pathname + location.search);
+    kies(naam);
+  };
+  tabs.forEach((t, i) => {
+    t.knop.onclick = () => kiesSelf(t.naam);
+    t.knop.onkeydown = (ev) => {
+      if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+      const ander = tabs[1 - i];
+      ander.knop.focus();
+      kiesSelf(ander.naam);
+    };
+  });
+  await kies(location.hash === "#speletjies" ? "speletjies" : "stories");
+}
+// Met die terugknoppie wys die blaaier soms die ou bladsy. Laai weer, anders kort die nuwe ster en speletjie.
+addEventListener("pageshow", (ev) => { if (ev.persisted) location.reload(); });
 
 try {
   const { stories } = await laai("inhoud/verhale.json");
@@ -108,11 +180,12 @@ try {
       : `Jy het ${klaarTel} van die ${stories.length} verhale klaar gedoen.` }));
   }
   nuweSter(items);
+  maakTabs(stories);
   if (aflaai.kan) {
     // Aflaai is ’n ekstra: as dit nie wil werk nie, werk die verhale steeds.
     try {
       const wysers = new Map();
-      for (const s of stories) wysers.set(s.id, await aflaaiRy(s, items.get(s.id)));
+      for (const s of stories) wysers.set(s.id, await aflaaiMerk(s, items.get(s.id)));
       opruim = maakOpruim(stories, wysers);
       await opruim();
       await aflaai.houBy(isApp);

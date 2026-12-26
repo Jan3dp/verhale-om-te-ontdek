@@ -1,0 +1,11 @@
+{
+  "lock": true,
+  "games": [
+    { "story": "wolraad-woltemade", "scene": "redding" },
+    { "story": "racheltjie-de-beer", "scene": "kraal" },
+    { "story": "van-hunks", "scene": "wedstryd" },
+    { "story": "japie-greyling", "scene": "perde" },
+    { "story": "chris-barnard", "scene": "lang-nag", "step": "bloedpad" },
+    { "story": "christiaan-de-wet", "scene": "klim" }
+  ]
+}

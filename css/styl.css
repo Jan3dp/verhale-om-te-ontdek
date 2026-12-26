@@ -20,6 +20,19 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .tuis main { max-width: 60rem; margin: 0 auto; padding: 2.2rem 1.2rem 3rem; text-align: center; }
 .tuis h1 { font-size: clamp(1.9rem, 8vw, 3rem); }
 .nooi { font-size: 1.3rem; margin-top: .5rem; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; width: min(100%, 26rem); margin: 1.1rem auto 1rem; padding: .35rem; border-radius: 2.2rem; background: var(--seelig); }
+.tab { position: relative; min-height: 56px; padding: 0 .5rem; border: 0; border-radius: 1.9rem; background: none; font-size: 1.2rem; font-weight: 700; }
+.tab[aria-selected="true"] { background: var(--vloot); color: #fff; }
+.tab .nuut { position: absolute; right: .3rem; top: -.75rem; padding: 0 .6rem; border: 2px solid var(--wit); border-radius: 1rem; background: #ffd766; color: var(--vloot); font-size: .85rem; line-height: 1.5; }
+.speelblad { list-style: none; margin: 1.4rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.6rem 1.2rem; }
+.speelblad li { min-width: 0; display: grid; grid-template-rows: 1fr auto; justify-items: center; }
+.speelblad .toneel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; width: 100%; max-width: none; margin: 0; padding: 0; }
+.speelblad .spelkaart { width: 100%; min-height: 20rem; border-radius: 1.6rem; }
+.speelblad .spelkaart > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+.speelblad .kaartsê { position: relative; }
+.speelblad .slot > img { filter: grayscale(1) brightness(.75); }
+.slotjie { width: 3.4rem; height: 3.4rem; padding: .7rem; border-radius: 50%; background: #fff; fill: none; stroke: var(--vloot); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nastorie { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1rem; color: var(--see); font-weight: 700; }
 .kentekens { list-style: none; margin: 1.8rem 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
 .kenteken { display: grid; justify-items: center; max-width: 19rem; color: inherit; text-decoration: none; border-radius: 2rem; padding: .6rem; }
 .kenteken img { width: min(68vw, 17rem); border-radius: 50%; border: 6px solid var(--wit); box-shadow: 0 0 0 5px var(--koper), 0 10px 26px rgb(18 48 71 / .22); }
@@ -29,16 +42,19 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .telling { margin-top: .8rem; font-weight: 700; color: var(--see); }
 .kenteken.ontdek img { box-shadow: 0 0 0 7px var(--see), 0 10px 26px rgb(18 48 71 / .22); }
 .status { margin-top: .6rem; padding: .25rem 1.1rem; border-radius: 2rem; background: var(--see); color: #fff; font-weight: 700; }
-.aflaai { display: grid; place-items: center; min-height: 48px; margin-top: .1rem; }
-.aflaaiknop { display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 0 .5rem; border: 0; background: none; }
-.aflaaiknop span { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .75rem; border-radius: 1rem; background: rgb(18 48 71 / .07); font-size: .85rem; font-weight: 600; line-height: 1.4; }
-.aflaaiknop:active span { background: var(--seelig); }
-.aflaaiknop small { font-size: .78rem; font-weight: 400; }
-.aflaai .lyn { width: 1rem; height: 1rem; }
+.kentekens li { display: grid; justify-items: center; align-content: start; }
+.kentekens li > a { grid-area: 1 / 1; }
+/* Die aflaai-merkie lê links bo op die kenteken, oorkant die ster. Net die knoppie self vang ’n tik. */
+.aflaai { grid-area: 1 / 1; z-index: 1; align-self: start; width: min(68vw, 17rem); padding-top: .2rem; text-align: start; pointer-events: none; }
+.aflaaiknop { display: inline-grid; place-items: center; min-width: 48px; min-height: 48px; margin-left: -.5rem; padding: 0; border: 0; background: none; pointer-events: auto; }
+.aflaaiknop span, .besig, .afgelaai { display: inline-flex; align-items: center; justify-content: center; gap: .25rem; min-height: 2.1rem; padding: 0 .7rem; border: 3px solid var(--wit); border-radius: 1.2rem; background: var(--vloot); color: #fff; font-size: .85rem; font-weight: 700; line-height: 1; white-space: nowrap; box-shadow: 0 3px 9px rgb(18 48 71 / .35); }
+.aflaaiknop:active span { background: var(--see); }
+.besig, .afgelaai { margin: .45rem 0 0 -.5rem; }
+.besig { min-width: 4.4rem; background: linear-gradient(90deg, var(--see) var(--ver, 0%), var(--vloot) var(--ver, 0%)); }
+.afgelaai { width: 2.5rem; min-height: 2.5rem; padding: 0; border-radius: 50%; background: var(--seelig); color: var(--see); }
+.aflaai .lyn { width: 1.15rem; height: 1.15rem; }
 .laaiaf, .veeuit { display: inline-flex; align-items: center; gap: .4rem; min-height: 48px; padding: .2rem 1.1rem; border: 2px solid var(--vloot); border-radius: 1rem; background: none; font-size: 1rem; font-weight: 600; }
-.afgelaai { display: inline-flex; align-items: center; gap: .3rem; color: var(--see); font-size: .85rem; }
 .lyn { width: 1.3rem; height: 1.3rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.aflaai progress { width: 13rem; height: 1rem; accent-color: var(--vloot); }
 .aflaaisê { max-width: 17rem; margin: .2rem auto 0; font-size: .95rem; }
 .aflaaisê:empty { display: none; }
 .veeuit { margin: .7rem .4rem 0 0; }
@@ -106,6 +122,10 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .metspel > .teks { padding-bottom: 1.2rem; }
 .toneel h2 { font-size: clamp(1.6rem, 7vw, 2.1rem); scroll-margin-top: 3.9rem; }
 .toneel h2:focus { outline: none; }
+.kopry { display: flex; align-items: center; justify-content: space-between; gap: .8rem; width: 100%; }
+.luisterbo { height: 56px; border-radius: 50%; }
+.luisterbo.speel { background: var(--see); }
+.luisterbo.speel svg { fill: #fff; stroke: #fff; }
 .skerm { font-size: 1.35rem; line-height: 1.4; font-weight: 700; color: var(--see); }
 .vertel { display: none; gap: .85rem; font-size: 1.17rem; line-height: 1.68; }
 .klank { font-family: Georgia, "Noto Serif", "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.22em; line-height: 1; color: var(--koper); }
@@ -735,28 +755,24 @@ img.doek.regs { left: auto; right: 0; transform: scaleX(-1); }
 @media (min-width: 18em) and (max-width: 39.99em) {
   .tuis main { padding-inline: .7rem; }
   .kentekens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .6rem; margin: 1.2rem 0; }
-  .kentekens li { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding-bottom: 1rem; }
+  .kentekens li { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; justify-items: stretch; padding-bottom: 1rem; }
   .kentekens li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .3rem); }
-  .kenteken { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; max-width: none; padding: .5rem .2rem 0; border-radius: 1.4rem; }
+  .kentekens li > a { grid-area: 1 / 1 / span 4; }
+  .kenteken { grid-template-rows: subgrid; row-gap: 0; align-content: start; max-width: none; padding: .5rem .2rem 0; border-radius: 1.4rem; }
   .kenteken > * { min-width: 0; }
   .kenteken img { width: min(38vw, 13rem); border-width: 4px; box-shadow: 0 0 0 4px var(--koper), 0 6px 16px rgb(18 48 71 / .22); }
   .kenteken.ontdek img { box-shadow: 0 0 0 5px var(--see), 0 6px 16px rgb(18 48 71 / .22); }
-  .kenteken .naam { grid-row: 2; margin-top: .9rem; font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .kenteken .naam { grid-row: 2; margin-top: .9rem; font-size: min(1.25rem, 4.9vw); line-height: 1.2; overflow-wrap: anywhere; }
   .kenteken .medalje, .kenteken .status { grid-area: 1 / 1; }
   .kenteken .status { position: relative; align-self: end; margin: 0 0 -.6rem; padding: .05rem .7rem; font-size: .85rem; white-space: nowrap; }
   .kenteken .etiket { grid-row: 3; align-self: start; margin-top: .4rem; padding: 0 .7rem; font-size: .9rem; }
   .kenteken .onder { grid-row: 4; margin-top: .4rem; font-size: 1rem; line-height: 1.35; }
   .ster { width: 2.8rem; height: 2.8rem; padding: .35rem; border-width: 4px; right: -.3rem; top: -.2rem; }
-  .aflaai { grid-row: 5; align-self: start; }
-  .aflaaisê { grid-row: 6; }
-  .aflaaiknop { padding: 0; }
-  .aflaaiknop span { flex-wrap: wrap; justify-content: center; column-gap: .3rem; row-gap: 0; padding-inline: .6rem; }
-  .aflaai progress { width: 100%; max-width: 9rem; }
-}
-@media (min-width: 18em) and (max-width: 22em) {
-  .aflaaiknop span { gap: .2rem; padding-inline: .45rem; font-size: .8rem; }
-  .aflaaiknop small { font-size: .74rem; }
-  .afgelaai { gap: .15rem; font-size: .75rem; }
+  .aflaai { justify-self: center; width: min(38vw, 13rem); padding-top: 0; }
+  .aflaaisê { grid-row: 5; }
+  .aflaaiknop span, .besig { min-height: 1.8rem; padding: 0 .45rem; border-width: 2px; font-size: .78rem; }
+  .besig { min-width: 3.6rem; }
+  .afgelaai { width: 2.2rem; min-height: 2.2rem; }
 }
 
 /* ’n Speletjie oor die hele skerm: die kaart in die storie, en die laag self (js/volspel.js) */

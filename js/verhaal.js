@@ -95,15 +95,24 @@ function vertelling(teks, klanke) {
     el("p", {}, ...alinea.split(/\*(.+?)\*/).map((deel, i) => (i % 2 ? klankwoord(deel, klanke) : deel)))));
 }
 
+const LUIDSPREKER = "M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11";
+const VIERKANT = "M7 7h10v10H7z";
+/** Die luidspreker bo by die opskrif. */
 function luisterknop(toneel) {
-  const b = el("button", { class: "luister", type: "button", text: "Luister", hidden: true });
+  const b = el("button", { class: "hoor luisterbo", type: "button", hidden: true });
+  const wys = (speelNou) => {
+    b.setAttribute("aria-label", `${speelNou ? "Hou op lees" : "Luister"}: ${toneel.title}`);
+    b.classList.toggle("speel", speelNou);
+    b.replaceChildren(ikoon("", speelNou ? VIERKANT : LUIDSPREKER));
+  };
+  wys(false);
   const klank = toneel.audio_file ? `${wortel}klank/${id}/${toneel.audio_file}` : null;
   let besig = false;
   b.addEventListener("click", () => {
     if (besig) return voorlees.stop();
-    voorlees.begin({ teks: toneel.narration.replaceAll("*", ""), klank }, () => { besig = false; b.textContent = "Luister weer"; });
+    voorlees.begin({ teks: toneel.narration.replaceAll("*", ""), klank }, () => { besig = false; wys(false); });
     besig = true;
-    b.textContent = "Stop";
+    wys(true);
   });
   if (klank) b.hidden = false;
   else voorlees.wagVirStem(() => { b.hidden = false; });
@@ -115,11 +124,11 @@ function maakToneel(toneel, bates, nommer, klanke) {
   const gids = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
   const raam = prent(toneel, bate, nommer === 0, gids);
   const kopId = `toneel-${toneel.id}`;
+  const luister = luisterknop(toneel);
   const teks = el("div", { class: "teks" },
-    el("h2", { id: kopId, tabindex: "-1", text: toneel.title }),
+    el("div", { class: "kopry" }, el("h2", { id: kopId, tabindex: "-1", text: toneel.title }), luister),
     el("p", { class: "skerm", text: toneel.screen_text }),
-    vertelling(toneel.narration, { ...klanke, ...toneel.sounds }),
-    luisterknop(toneel));
+    vertelling(toneel.narration, { ...klanke, ...toneel.sounds }));
   const antwoord = el("p", { class: "ontdekking", "aria-live": "polite" });
   const oorneem = toneel.arrive ? vanself(raam, toneel.arrive) : null;
 
@@ -135,7 +144,7 @@ function maakToneel(toneel, bates, nommer, klanke) {
       }))
       : el("div", { class: "spel" }, raam, el("div", { class: "teks" }, ...dele));
     if (toneel.game.first) { // die speletjie kom voor die storieteks, anders verklap die teks die antwoorde
-      const na = el("div", { class: "teks na" }, ...[...teks.children].slice(2));
+      const na = el("div", { class: "teks na" }, luister, ...[...teks.children].slice(2));
       return el("section", { id: toneel.id, class: `toneel metspel eersspel ${toneel.id}`, "aria-labelledby": kopId }, teks, spel, na);
     }
     return el("section", { id: toneel.id, class: `toneel metspel ${toneel.id}`, "aria-labelledby": kopId }, teks, spel);
