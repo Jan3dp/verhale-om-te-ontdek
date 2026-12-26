@@ -368,7 +368,8 @@ export async function bou(verhaalId, houer) {
     const adres = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
     const tonele = d.scenes.map((t, i) => veiligToneel(t, bates, i, d.sounds));
     // ’n Dinkspeletjie staan as ’n eie blok reg ná sy toneel.
-    const blokke = tonele.flatMap((t, i) => [t, d.scenes[i].think ? dinkspel(d.scenes[i].think, adres, adres(d.scenes[i].think.card ?? d.scenes[i].asset_id)) : null]);
+    const speel = lees("ouers:speletjies") !== "af"; // ’n ouer kan speletjies afsit (js/ouers.js)
+    const blokke = tonele.flatMap((t, i) => [t, speel && d.scenes[i].think ? dinkspel(d.scenes[i].think, adres, adres(d.scenes[i].think.card ?? d.scenes[i].asset_id)) : null]);
     main.append(...[
       el("section", { class: "begin" },
         el("img", { src: beeldgids + d.badge_asset, alt: d.badge_alt, width: 440, height: 440 }),

@@ -1,4 +1,4 @@
-import { el, ikoon, laai, adres, lees, STER, stoor, wortel } from "./gedeel.js";
+import { el, ikoon, laai, adres, lees, STER, stoor, versteek, wortel } from "./gedeel.js";
 import * as aflaai from "./aflaai.js";
 import { isApp, wysInstalleer } from "./installeer.js";
 
@@ -69,6 +69,25 @@ function nuweSter(items) {
   }));
 }
 
+const RAT = "M12 8.800a3.200 3.200 0 1 0 0 6.400a3.200 3.200 0 1 0 0-6.400M10.400 2.500h3.200l.5 2.700 1.900.8 2.300-1.600 2.300 2.300L19 9l.8 1.900 2.700.5v3.200l-2.700.5L19 17l1.600 2.300-2.300 2.300L16 20l-1.900.8-.5 2.700h-3.200l-.5-2.700L8 20l-2.300 1.600-2.300-2.300L5 17l-.8-1.900-2.700-.5v-3.200l2.700-.5L5 9 3.400 6.700l2.300-2.300L8 6l1.900-.8z";
+/** Die klein ratjie bo in die hoek, vir ouers. Die instellings se kode laai eers as iemand druk. */
+function maakRatjie(stories, verander) {
+  const rat = ikoon("lyn", RAT);
+  rat.setAttribute("viewBox", "0 0 24 26");
+  const knop = el("button", { class: "ratjie", type: "button", "aria-label": "Vir ouers", title: "Vir ouers", "aria-haspopup": "dialog" }, rat);
+  knop.addEventListener("click", async () => {
+    if (document.querySelector("dialog.ouers")) return;
+    knop.disabled = true;
+    try {
+      (await import("./ouers.js")).maakOuers(stories, verander);
+    } catch (fout) {
+      console.warn("Die ouerhoekie wil nie oopmaak nie:", fout);
+    }
+    knop.disabled = false;
+  });
+  document.querySelector("main").prepend(knop);
+}
+
 let opruim = null;
 /** ’n Lysie vir grootmense om afgelaaide verhale weer uit te vee. */
 function maakOpruim(stories, wysers) {
@@ -76,7 +95,8 @@ function maakOpruim(stories, wysers) {
   lys.parentElement.append(houer);
   return async () => {
     const af = [];
-    for (const s of stories) if ((await aflaai.toestand(s.id)) !== "nee") af.push(s);
+    const weg = versteek();
+    for (const s of stories) if (!weg.has(s.id) && (await aflaai.toestand(s.id)) !== "nee") af.push(s);
     houer.hidden = !af.length;
     houer.replaceChildren(
       el("summary", { text: "Vir grootmense: afgelaaide verhale" }),
@@ -94,7 +114,7 @@ function maakOpruim(stories, wysers) {
 }
 
 /** Die twee tabs. Die tuisblad maak altyd by Stories oop; net #speletjies (terug van ’n storie af) begin by Speletjies.
- *  Die speletjies se kode laai eers as die kind daardie tab kies. */
+ *  Die speletjies se kode laai eers as die kind daardie tab kies. Gee ’n funksie terug wat die ouer se instellings weer toepas. */
 async function maakTabs(stories) {
   const tabs = ["stories", "speletjies"].map((naam) => ({ naam, knop: document.getElementById(`tab-${naam}`), blad: document.getElementById(naam) }));
   if (tabs.some((t) => !t.knop || !t.blad)) return; // ’n ou bladsy uit die kas
@@ -107,13 +127,19 @@ async function maakTabs(stories) {
     ry.hidden = true;
     return;
   }
-  const isOop = (g) => !blad.lock || lees(`ontdek:${g.story}`) === "ja";
-  const oop = blad.games.filter(isOop).map((g) => `${g.story}/${g.scene}`);
-  const gesien = (lees("speelblad:gesien") ?? "").split(",");
+  const isOop = (g) => !blad.lock || lees("ouers:speletjies") === "oop" || lees(`ontdek:${g.story}`) === "ja";
   const spelTab = tabs[1].knop;
-  spelTab.replaceChildren("Speletjies", ...(oop.some((g) => !gesien.includes(g)) ? [el("span", { class: "nuut", text: "Nuut" })] : []));
-
-  let gebou = false;
+  let games = [], oop = [], gebou = false;
+  const berei = () => {
+    const weg = versteek();
+    games = lees("ouers:speletjies") === "af" ? [] : blad.games.filter((g) => !weg.has(g.story));
+    oop = games.filter(isOop).map((g) => `${g.story}/${g.scene}`);
+    const gesien = (lees("speelblad:gesien") ?? "").split(",");
+    spelTab.replaceChildren("Speletjies", ...(oop.some((g) => !gesien.includes(g)) ? [el("span", { class: "nuut", text: "Nuut" })] : []));
+    ry.hidden = !games.length;
+    gebou = false;
+    houer.replaceChildren();
+  };
   const kies = async (naam) => {
     for (const t of tabs) {
       const hier = t.naam === naam;
@@ -129,7 +155,7 @@ async function maakTabs(stories) {
     document.documentElement.dataset.beweging = lees("beweging") ?? (matchMedia("(prefers-reduced-motion: reduce)").matches ? "af" : "aan");
     try {
       const { bouSpeelblad } = await import("./speelblad.js");
-      await bouSpeelblad(houer, blad.games, stories, isOop);
+      await bouSpeelblad(houer, games, stories, isOop);
     } catch (fout) {
       console.error(fout);
       gebou = false;
@@ -150,7 +176,13 @@ async function maakTabs(stories) {
       kiesSelf(ander.naam);
     };
   });
-  await kies(location.hash === "#speletjies" ? "speletjies" : "stories");
+  const begin = () => {
+    berei();
+    if (!games.length && location.hash === "#speletjies") return kiesSelf("stories");
+    return kies(location.hash === "#speletjies" ? "speletjies" : "stories");
+  };
+  await begin();
+  return begin;
 }
 // Met die terugknoppie wys die blaaier soms die ou bladsy. Laai weer, anders kort die nuwe ster en speletjie.
 addEventListener("pageshow", (ev) => { if (ev.persisted) location.reload(); });
@@ -158,29 +190,44 @@ addEventListener("pageshow", (ev) => { if (ev.persisted) location.reload(); });
 try {
   const { stories } = await laai("inhoud/verhale.json");
   const items = new Map();
-  let klaarTel = 0;
-  for (const s of stories) {
-    const klaar = lees(`ontdek:${s.id}`) === "ja";
-    if (klaar) klaarTel += 1;
-    const li = el("li", {},
-      el("a", { class: klaar ? "kenteken ontdek" : "kenteken", href: adres(s.route) },
-        el("span", { class: "medalje" },
-          el("img", { src: wortel + s.badge, alt: s.badge_alt, width: 440, height: 440 }),
-          klaar ? ikoon("ster", STER) : null),
-        el("span", { class: "naam", text: s.title }),
-        klaar ? el("span", { class: "status", text: "Klaar gedoen" }) : null,
-        s.label ? el("span", { class: "etiket", text: s.label }) : null,
-        el("span", { class: "onder", text: s.subtitle })));
-    lys.append(li);
-    items.set(s.id, li);
-  }
-  if (klaarTel) {
-    lys.before(el("p", { class: "telling", text: klaarTel === stories.length
-      ? `Jy het al ${stories.length} verhale klaar gedoen!`
-      : `Jy het ${klaarTel} van die ${stories.length} verhale klaar gedoen.` }));
-  }
+  const telling = el("p", { class: "telling" });
+  lys.before(telling);
+  const skakel = (s, klaar) => el("a", { class: klaar ? "kenteken ontdek" : "kenteken", href: adres(s.route) },
+    el("span", { class: "medalje" },
+      el("img", { src: wortel + s.badge, alt: s.badge_alt, width: 440, height: 440 }),
+      klaar ? ikoon("ster", STER) : null),
+    el("span", { class: "naam", text: s.title }),
+    klaar ? el("span", { class: "status", text: "Klaar gedoen" }) : null,
+    s.label ? el("span", { class: "etiket", text: s.label }) : null,
+    el("span", { class: "onder", text: s.subtitle }));
+  /** Wys die sterre, en steek weg wat ’n ouer weggesteek het. Die aflaai-merkies bly staan, ook terwyl een nog laai. */
+  const wysLys = () => {
+    const weg = versteek();
+    const sien = stories.filter((s) => !weg.has(s.id));
+    let klaarTel = 0;
+    for (const s of stories) {
+      if (!items.has(s.id)) {
+        items.set(s.id, el("li", {}, el("a")));
+        lys.append(items.get(s.id));
+      }
+      const li = items.get(s.id), klaar = lees(`ontdek:${s.id}`) === "ja";
+      if (klaar && !weg.has(s.id)) klaarTel += 1;
+      li.hidden = weg.has(s.id);
+      li.firstChild.replaceWith(skakel(s, klaar));
+    }
+    telling.hidden = !klaarTel && sien.length > 0;
+    telling.textContent = !sien.length ? "Al die stories is weggesteek."
+      : klaarTel === sien.length ? (klaarTel === 1 ? "Jy het die verhaal klaar gedoen!" : `Jy het al ${klaarTel} verhale klaar gedoen!`)
+      : `Jy het ${klaarTel} van die ${sien.length} verhale klaar gedoen.`;
+  };
+  wysLys();
   nuweSter(items);
-  maakTabs(stories);
+  const tabs = maakTabs(stories);
+  maakRatjie(stories, async () => {
+    wysLys();
+    (await tabs)?.();
+    await opruim?.();
+  });
   if (aflaai.kan) {
     // Aflaai is ’n ekstra: as dit nie wil werk nie, werk die verhale steeds.
     try {

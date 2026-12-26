@@ -134,6 +134,7 @@ const sleutelreël = (naam, teks, klas = "") => el("li", {}, el("span", { class:
 function tuis() {
   const begin = werk.gehoor.length || Object.keys(werk.nota).length;
   wys([
+    el("div", { class: "balk" }, el("button", { type: "button", op: () => { location.href = "../index.html"; } }, ikoon("terug"), "Tuisblad")),
     el("h1", { tabindex: "-1", teks: "Help ons klanke kies" }),
     el("p", { class: "inleiding", teks: "Kies ’n storie en luister. Is dit nou reeds die beste, los dit net so." }),
     el("ul", { class: "sleutel" }, sleutelreël("speel", "Luister", "speel"), sleutelreël("merk", "Kies hierdie een"),

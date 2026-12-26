@@ -61,6 +61,45 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .vanlyn { margin-top: 1.8rem; }
 .later { opacity: .85; }
 
+/* Die ouerhoekie agter die ratjie (js/ouers.js) */
+.tuis main { position: relative; }
+.ratjie { position: absolute; right: .4rem; top: .3rem; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; opacity: .7; }
+.ratjie .lyn { width: 1.6rem; height: 1.7rem; stroke-width: 2; }
+.ouers { width: min(100% - 1.4rem, 34rem); max-height: calc(100dvh - 1.4rem); margin: auto; padding: .9rem 1.1rem 1.2rem; border: 0; border-radius: 1.6rem; background: var(--mis); color: var(--vloot); overflow-y: auto; overscroll-behavior: contain; }
+.ouers::backdrop { background: rgb(18 48 71 / .6); }
+.ouers > header { display: flex; align-items: center; justify-content: space-between; }
+.ouers h2 { font-size: 1.5rem; }
+.ouers :is(h2, legend):focus { outline: 0; }
+.ouerhek { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; padding: 1.4rem 0 .6rem; }
+.som { font-size: 1.8rem; font-weight: 700; }
+.ouerhek input { width: 5.500rem; min-height: 56px; border: 3px solid var(--vloot); border-radius: 1rem; background: #fff; color: inherit; font: inherit; font-size: 1.6rem; font-weight: 700; text-align: center; }
+.ouersê { flex-basis: 100%; min-height: 1.6em; text-align: center; font-weight: 600; }
+.ouerstel { display: grid; gap: 1.1rem; }
+.ouerstel .klein { text-align: center; }
+.ouerblok { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ouerblok legend { padding: 0 0 .5rem; font-size: 1.15rem; font-weight: 700; }
+.ouerkeuse { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.ouerkeuse label { position: relative; display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 5.500rem; padding: .5rem .3rem; border: 3px solid var(--seelig); border-radius: 1.1rem; background: var(--wit); font-size: .95rem; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
+.ouerkeuse input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ouerkeuse .lyn { width: 2rem; height: 2rem; stroke-width: 2; }
+.ouerkeuse label:has(:checked) { border-color: var(--vloot); background: var(--vloot); color: #fff; }
+.ouerkeuse label:has(:focus-visible) { outline: 4px solid var(--koper); outline-offset: 3px; }
+.ouerstories { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.200rem, 1fr)); gap: .8rem .5rem; }
+.ouerstories button { display: grid; justify-items: center; align-content: start; gap: .4rem; padding: .2rem; border: 0; border-radius: 1rem; background: none; font-size: .9rem; font-weight: 600; line-height: 1.2; }
+.ouerprent { position: relative; }
+.ouerprent img { width: 4.600rem; height: 4.600rem; border-radius: 50%; border: 3px solid var(--wit); }
+.oog { position: absolute; right: -.6rem; bottom: -.2rem; display: grid; place-items: center; width: 2.100rem; height: 2.100rem; border: 3px solid var(--mis); border-radius: 50%; background: var(--see); color: #fff; }
+.oog .lyn { width: 1.200rem; height: 1.200rem; }
+.ouerstories [aria-checked="false"] img { filter: grayscale(1); opacity: .45; }
+.ouerstories [aria-checked="false"] .oog { background: var(--koper); }
+.ouerstories [aria-checked="false"] > span:last-child { text-decoration: line-through; }
+.ouerry { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
+.ouerknop { display: inline-flex; align-items: center; gap: .5rem; min-height: 52px; padding: .3rem 1.200rem; border: 3px solid var(--vloot); border-radius: 1.200rem; background: var(--wit); font-weight: 700; }
+a.ouerknop { flex: 1; justify-content: center; color: inherit; text-decoration: none; }
+.ouerknop:disabled { border-color: var(--seelig); opacity: .7; cursor: default; }
+.ouerknop.ja { border-color: #a3342a; background: #a3342a; color: #fff; }
+.ouerster { width: 1.500rem; height: 1.500rem; fill: #ffd766; stroke: var(--koper); stroke-width: 1.500; stroke-linejoin: round; }
+
 /* Boonste balk */
 .balk { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: .3rem; padding: .3rem .5rem; background: rgb(237 245 246 / .96); border-bottom: 1px solid rgb(18 48 71 / .14); }
 .balkregs { display: flex; gap: .3rem; }

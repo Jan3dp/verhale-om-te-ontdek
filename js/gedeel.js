@@ -21,6 +21,22 @@ export function stoor(sleutel, waarde) {
   }
 }
 
+/** Die stories wat ’n ouer weggesteek het (js/ouers.js). */
+export const versteek = () => new Set((lees("ouers:weg") ?? "").split(",").filter(Boolean));
+
+/** Vee die sterre en vordering uit, en niks anders nie: aflaaie, instellings en die opname-, proeflees- en klankblad se werk bly. */
+export function veeVordering() {
+  const isVordering = (s) => s.startsWith("ontdek:") || s === "speelblad:gesien";
+  for (const s of [...net_vir_nou.keys()]) if (isVordering(s)) net_vir_nou.delete(s);
+  try {
+    sessionStorage.removeItem("verhale-ontdek:nuwe-ster");
+    for (const s of Object.keys(localStorage)) if (s.startsWith(VOORVOEGSEL) && isVordering(s.slice(VOORVOEGSEL.length))) localStorage.removeItem(s);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // Prente met loading="lazy" kry hul adres eers as hul raam omtrent een skerm ver is. Die blaaier se eie
 // lui laai begin baie vroeër, veral op stadige internet, en mors dan data as ’n kind halfpad ophou.
 const wagtend = new Map();

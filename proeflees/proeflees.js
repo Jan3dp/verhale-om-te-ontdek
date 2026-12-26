@@ -111,6 +111,7 @@ function stand(s) {
 }
 function tuis() {
   wys([
+    balk("Tuisblad", () => { location.href = "../index.html"; }),
     el("h1", { tabindex: "-1", teks: "Help ons proeflees" }),
     el("p", { class: "inleiding", teks: "Kies ’n storie en lees dit. Tik op enige sin wat verkeerd is of mooier kan wees, en skryf dit oor." }),
     el("ul", { class: "lys stories" }, ...stories.map((s) => el("li", {}, el("button", { type: "button", op: () => gaan(s.id) },
