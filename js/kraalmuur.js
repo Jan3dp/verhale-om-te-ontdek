@@ -1,5 +1,8 @@
 // “Pak die kraalmuur”: ’n legkaart van klippe. Sleep ’n klip na die gat, tik om dit te draai, en maak die muur vol.
-// Vaste reëls: geen tyd, punte of straf nie. Elke muur het ’n oplossing, en Boetie kan altyd een klip inpas.
+// Elke muur het ’n oplossing, en Boetie kan altyd een klip inpas. Elke klip wat weer uit moet of nie pas nie, bring die storm nader.
+// Is die storm daar, gaan die kinders veilig in die huis in en begin dieselfde muur oor.
+import { ikoonknop, stelIkoon, sterre } from "./ikone.js";
+import { meter, verloor } from "./verloor.js";
 import { el } from "./gedeel.js";
 import { klank, speel } from "./klank.js";
 
@@ -13,6 +16,7 @@ const VLAKKE = {
   medium: { k: 4, r: 4, u: 58, klippe: 5, vorms: ["i2", "i3", "l3", "o4", "t4", "l4", "j4", "s4", "z4"] },
   moeilik: { k: 5, r: 5, u: 50, klippe: 6, vorms: ["i3", "l3", "o4", "t4", "l4", "j4", "s4", "z4", "p5", "q5", "v5", "u5", "w5"] },
 };
+const STORM = { maklik: 4, medium: 6, moeilik: 8 }; // so baie foute voor die storm daar is
 const ORDE = Object.keys(VLAKKE);
 const BREED = 400, MUURBO = 156, NS = "http://www.w3.org/2000/svg";
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
@@ -68,14 +72,16 @@ function nuweMuur({ k, r, klippe, vorms }) {
 }
 
 export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
-  const groot = el("button", { class: "groot", type: "button", hidden: true });
+  const groot = ikoonknop("oor", "", null, "groot");
+  groot.hidden = true;
   let doen = null;
   groot.addEventListener("click", () => doen?.());
-  const k = { raam, adres, sê, klaar: sê, bord: el("div", { class: "spelbord" }), knop: (t, w) => { groot.hidden = !t; groot.textContent = t ?? ""; doen = w; } };
+  const k = { raam, adres, sê, klaar: sê, bord: el("div", { class: "spelbord" }), knop: (t, w) => { groot.hidden = !t; if (t) stelIkoon(groot, "oor", t); doen = w; } };
+  let storm = 0, haalWeg = null, lugdonker = null;
+  const tel = meter({ raam, plek, label: stap.time, ikoon: "storm" });
   let V, vlak, u, x0, y0, H, klippe, svg, laagLos, laagMuur, spook, klaar, ligste, gevat = null;
   k.raam.append(k.bord);
-  const knop = (teks) => el("button", { class: "luister", type: "button", text: teks });
-  const help = knop(stap.help), weer = knop(stap.restart), ander = knop(stap.other);
+  const help = ikoonknop("help", stap.help), weer = ikoonknop("oor", stap.restart), ander = ikoonknop("vlak", stap.other);
   const ry = el("div", { class: "pypry" });
   plek.append(groot, ry);
 
@@ -100,13 +106,16 @@ export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
   }
 
   function kies(ev) {
+    haalWeg?.();
+    tel.weg();
     ry.hidden = true;
     k.raam.classList.remove("hoog");
     k.raam.style.aspectRatio = "1";
     k.raam.style.removeProperty("--v");
-    const knoppies = el("div", { class: "vlakke", role: "group", "aria-label": stap.pick }, ...ORDE.map((v) => {
+    const knoppies = el("div", { class: "vlakke", role: "group", "aria-label": stap.pick }, ...ORDE.map((v, i) => {
       const b = el("button", { type: "button" });
-      b.append(prentjie(v), stap.levels[v].label);
+      b.setAttribute("aria-label", stap.levels[v].label);
+      b.append(prentjie(v), sterre(i + 1));
       b.addEventListener("click", (e) => { begin(v); if (e.detail === 0) klippe[0].g.focus({ preventScroll: true }); });
       return b;
     }));
@@ -146,11 +155,13 @@ export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
 <linearGradient id="km-gat" x2="0" y2="1"><stop stop-color="#120b06" stop-opacity=".72"/><stop offset=".35" stop-color="#120b06" stop-opacity=".3"/><stop offset="1" stop-color="#120b06" stop-opacity=".42"/></linearGradient>
 <clipPath id="km-knip"><rect x="${x0 - 4}" y="${y0 - 4}" width="${gapB + 8}" height="${gapH + 8}"/></clipPath></defs>
 <image href="${k.adres("muur-kinders")}" y="-10" width="400" height="240"/><g class="muurkoei"><image href="${k.adres("koei-bles")}" x="-552" y="${MUURBO - 72}" width="290" height="184" transform="scale(-1 1)"/></g>
-<rect y="${MUURBO - 40}" width="400" height="60" fill="url(#km-lug)"/>
+<rect class="stormlug" y="-10" width="400" height="${MUURBO + 20}" fill="#0b1622"/><rect y="${MUURBO - 40}" width="400" height="60" fill="url(#km-lug)"/>
 <rect y="${MUURBO + 10}" width="400" height="${onder - MUURBO - 10}" fill="#2a1e14"/>
 <g clip-path="url(#km-knip)"><image href="${k.adres("muur-kraal")}" x="${x0 - 10}" y="${y0 - 6}" width="${gapB + 20}" height="${gapH + 12}" preserveAspectRatio="xMidYMid slice"/>
 <g class="gatkoei"><image href="${k.adres("koei-bont")}" x="${200 - gapH * 2.0}" y="${y0 + gapH * .2}" width="${gapH * 2.28}" height="${gapH * 1.45}"/></g>
 <rect x="${x0 - 4}" y="${y0 - 4}" width="${gapB + 8}" height="${gapH + 8}" fill="url(#km-gat)"/></g>`;
+    lugdonker = svg.querySelector(".stormlug");
+    lugdonker.style.opacity = 0;
     const vaste = maak("g", { class: "vaste" });
     vasteMuur(vaste);
     const gras = maak("svg", { y: onder - 14, width: BREED, height: H - onder + 14, viewBox: `0 0 750 ${((H - onder + 14) * 750) / BREED}`, preserveAspectRatio: "xMidYMin slice" }, maak("image", { href: k.adres("muur-gras"), width: 750, height: 420 }));
@@ -227,6 +238,19 @@ export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
     }
     return beste;
   }
+  /** Een fout: die lug word donkerder. */
+  function nader() {
+    tel.stel(storm -= 1);
+    lugdonker.style.opacity = String(0.62 * (1 - storm / STORM[vlak]));
+  }
+  function stormHier() {
+    if (klaar || storm > 0) return;
+    klaar = true;
+    ry.replaceChildren(ander);
+    speel([["wind"]], { lyn: "muur" });
+    k.sê(stap.lost);
+    haalWeg = verloor({ raam, teks: stap.lost, knop: stap.retry, weer: () => begin(vlak, true) });
+  }
   function skadu(s, p) {
     spook.replaceChildren(...(p ? bedek(s, p).map((c) => maak("rect", { x: x0 + (c % 100) * u + 1, y: y0 + Math.floor(c / 100) * u + 1, width: u - 2, height: u - 2, rx: 8 })) : []));
   }
@@ -255,6 +279,7 @@ export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
     s.plek = was && naaste(s, x, y, .8);
     if (was && !s.plek) laagLos.append(s.g);
     wys(s, true);
+    if (was) { nader(); stormHier(); }
   }
 
   // ---- Vinger en sleutelbord ----
@@ -277,6 +302,7 @@ export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
       gevat.sleep = true;
       gevat.dx = s.plek ? s.x - gevat.px : 0;
       gevat.dy = s.plek ? s.y - gevat.py : 0;
+      if (s.plek) nader();
       s.plek = null;
       laagLos.append(s.g);
       s.g.classList.add("vas");
@@ -294,10 +320,11 @@ export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
     skadu(s, null);
     if (e.type === "pointercancel") { if (was && !s.plek) neer(s, was); else if (!s.plek) los(s); return; }
     if (!sleep) return draai(s);
-    if (p) return neer(s, p);
+    if (p) { neer(s, p); return stormHier(); }
     const inMuur = s.y > y0 - u / 2 && s.y < y0 + (V.r + .3) * u;
     los(s);
-    if (inMuur) { k.sê(stap.nofit); klank.klik(); }
+    if (inMuur) { k.sê(stap.nofit); klank.klik(); if (!was) nader(); }
+    stormHier();
   }
   function sleutel(s, e) {
     if (klaar) return;
@@ -338,15 +365,12 @@ export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
     klippe.forEach((s) => { s.g.setAttribute("tabindex", "-1"); s.g.setAttribute("aria-disabled", "true"); });
     ry.replaceChildren(ander);
     const volgende = ORDE[ORDE.indexOf(vlak) + 1];
-    if (volgende) {
-      const b = knop(`${stap.harder} ${stap.levels[volgende].label}`);
-      b.addEventListener("click", () => begin(volgende));
-      ry.prepend(b);
-    }
+    if (volgende) ry.prepend(ikoonknop("volgende", `${stap.harder} ${stap.levels[volgende].label}`, () => begin(volgende), "groot", ORDE.indexOf(volgende) + 1));
     speel([["helder"], ["moe"]], { lyn: "muur", wag: .25 });
     k.klaar(stap.done);
     k.raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
-    k.knop(stap.again, () => begin(vlak));
+    if (volgende) ry.lastChild.before(ikoonknop("oor", stap.again, () => begin(vlak)));
+    else k.knop(stap.again, () => begin(vlak));
   }
   function begin(v, dieselfde) {
     vlak = v;
@@ -354,6 +378,9 @@ export function kraalmuur({ W: stap, raam, plek, adres, sê }) {
     u = V.u;
     klaar = false;
     gevat = null;
+    haalWeg?.();
+    storm = STORM[v];
+    tel.begin(storm);
     if (!dieselfde) {
       const { keuse, plan } = nuweMuur(V);
       klippe = keuse.map((naam) => ({ vorm: naam }));

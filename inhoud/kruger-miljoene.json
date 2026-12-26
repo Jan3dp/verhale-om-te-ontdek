@@ -1,0 +1,1713 @@
+{
+  "schema_version": 1,
+  "language": "af",
+  "story_id": "kruger-miljoene",
+  "recordings": [
+    "blaai",
+    "boems",
+    "trein",
+    "tjoef",
+    "fluit",
+    "klop",
+    "blinding",
+    "krap",
+    "poef",
+    "pfff"
+  ],
+  "sounds": {
+    "kadoef": "boems"
+  },
+  "title": "Die raaisel van die Kruger-miljoene",
+  "subtitle": "Is daar regtig ’n skat goud weggesteek?",
+  "kind_label": "Ware verhaal",
+  "route": "/verhale/kruger-miljoene/",
+  "badge_asset": "kenteken_kruger.webp",
+  "badge_alt": "Oom Paul Kruger met sy hoed",
+  "completion_label": "Klaar gedoen",
+  "caregiver_note": "Hierdie storie speel in ’n oorlog af, maar niemand kry seer nie. Party dele het regtig gebeur, en party word net vertel. Die merkie by elke toneel sê watter een dit is.",
+  "narration_status": "teks gereed; geen klankopnames ingesluit nie",
+  "sources_file": "redaksie/kruger-miljoene/01_BRONNE.md",
+  "fact_ids": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11",
+    "K12",
+    "K13",
+    "K14",
+    "K15"
+  ],
+  "source_names": [
+    "O.J.O. Ferreira, Historia 50(2), 2005 (upjournals.up.ac.za)",
+    "Vincent Carruthers, The Fall of Pretoria (theheritageportal.co.za)",
+    "Algemeen Handelsblad, 24 Oktober 1932, aangehaal op angloboerwar.com",
+    "South African History Online: Paul Kruger",
+    "Wikipedia: Kruger Millions",
+    "Die trein, fluit en blinding: bigsoundbank.com (CC0)"
+  ],
+  "caregiver_info": [
+    "Daar was regtig goud, en dit het Pretoria regtig met ’n trein verlaat. Maar president Kruger en hierdie goud het nie saam uit Pretoria vertrek nie. Hy is op 29 Mei 1900 weg. Smuts het die goud op 4 Junie laat laai, en die Britse mag het op 5 Junie ingetrek.",
+    "Smuts skryf in sy herinneringe dat hy tussen £400 000 en £500 000 se goue munte gevat het, nadat hy gedreig het om Thomas Beckett van die National Bank te laat arresteer. Die woorde in ons storie is ons eie, maar die rusie is syne. Hoeveel goud daar altesaam was, weet niemand seker nie. Die bronne stem nie ooreen nie.",
+    "Waarheen is dit? Volgens ’n koerant van 1932 vertel Noome se notaboek van 62 kissies goudstawe wat einde Augustus 1900 na ’n handelshuis in Lourenço Marques is, vandag Maputo. Daarvoor is krediet, kos en voorrade gekry, ook 44 000 sakke meel. Party navorsers dink ’n groot deel is al vroeër Europa toe. Volgens die historikus Vincent Carruthers is die goud gebruik om die oorlog te betaal, nie begrawe nie. Ons het nie die notaboek self gesien nie.",
+    "Kruger het ook geld saamgeneem toe hy die land verlaat het. Een biograaf skat dit op £150 000. Of dit reg was, is ’n goeie vraag om met ouer kinders te bespreek.",
+    "Kruger se woorde by die brug en die blinding wat hy aanhoudend oplig, kom uit ’n artikel deur die historikus O.J.O. Ferreira. Kruger het nooit teruggekeer nie. Gezina is in 1901 oorlede, en hy in 1904 in Switserland. Hulle het mekaar nooit weer gesien nie. Dit staan nie in die storie nie.",
+    "Goud was ook een van die redes vir die oorlog. Die myne het rykdom gebring, maar die swart mynwerkers wat die meeste van die werk gedoen het, het min betaling gekry en kon nie stem nie. Duisende Boere- en swart burgerlikes is later in kampe dood. Ouer kinders kan daarvoor reg wees.",
+    "Die Britse soldate is nie die “slegtes” nie, en Kruger is nie sonder foute nie. Die mense by die gate en wat hulle sê, is uitgedink. Die speletjie ook: die regte trein het nie op drie spore langs mekaar gery nie, maar daar is regtig ’n ou spoortonnel op hierdie roete, by Waterval-Boven.",
+    "Moet asseblief nie gaan soek of grawe nie. Die grond behoort aan mense, en ou terreine word deur die wet beskerm. Daarom wys die kaart in die speletjie geen regte plek nie.",
+    "Die prente is met KI gemaak. Ons weet nie presies hoe die bank, die wa of Meindert Noome gelyk het nie."
+  ],
+  "assets": [
+    {
+      "id": "speurtafel",
+      "source_filename": "02_Die_speurtafel.png",
+      "web_filename": "02_Die_speurtafel.webp",
+      "used_in": [
+        "raaisel"
+      ],
+      "note": "Die kaart het geen woorde of kruisie nie.",
+      "files": [
+        {
+          "file": "02_Die_speurtafel-640.webp",
+          "width": 640
+        },
+        {
+          "file": "02_Die_speurtafel-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "groet",
+      "source_filename": "03_Oom_Paul_groet.png",
+      "web_filename": "03_Oom_Paul_groet.webp",
+      "used_in": [
+        "oom-paul-groet",
+        "volgorde"
+      ],
+      "note": "Heeltemal stil.",
+      "files": [
+        {
+          "file": "03_Oom_Paul_groet-640.webp",
+          "width": 640
+        },
+        {
+          "file": "03_Oom_Paul_groet-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "bank",
+      "source_filename": "04_By_die_bank.png",
+      "web_filename": "04_By_die_bank.webp",
+      "used_in": [
+        "gee-die-goud",
+        "volgorde"
+      ],
+      "note": "Die wa is leeg; die kissies is los.",
+      "files": [
+        {
+          "file": "04_By_die_bank-640.webp",
+          "width": 640
+        },
+        {
+          "file": "04_By_die_bank-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "spoor-nag",
+      "source_filename": "05_Spoor_in_die_nag.png",
+      "web_filename": "05_Spoor_in_die_nag.webp",
+      "used_in": [
+        "goudtrein"
+      ],
+      "note": "Leë spoor; die trein is los.",
+      "files": [
+        {
+          "file": "05_Spoor_in_die_nag-640.webp",
+          "width": 640
+        },
+        {
+          "file": "05_Spoor_in_die_nag-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "05_Spoor_in_die_nag-masker.webp",
+        "horizon": 0.6,
+        "ground": "gras",
+        "pace": 0.6
+      }
+    },
+    {
+      "id": "treinhuis",
+      "source_filename": "06_Huis_op_wiele.png",
+      "web_filename": "06_Huis_op_wiele.webp",
+      "used_in": [
+        "huis-op-wiele",
+        "volgorde"
+      ],
+      "note": "Die groot venster is leeg.",
+      "files": [
+        {
+          "file": "06_Huis_op_wiele-640.webp",
+          "width": 640
+        },
+        {
+          "file": "06_Huis_op_wiele-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "brug",
+      "source_filename": "07_Die_brug.png",
+      "web_filename": "07_Die_brug.webp",
+      "used_in": [
+        "die-brug",
+        "volgorde"
+      ],
+      "note": "Leë brug; die trein is los.",
+      "files": [
+        {
+          "file": "07_Die_brug-640.webp",
+          "width": 640
+        },
+        {
+          "file": "07_Die_brug-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "07_Die_brug-masker.webp",
+        "horizon": 0.66,
+        "pace": 0.6
+      }
+    },
+    {
+      "id": "treinvenster",
+      "source_filename": "08_By_die_venster.png",
+      "web_filename": "08_By_die_venster.webp",
+      "used_in": [
+        "nog-een-keer"
+      ],
+      "note": "Die blinding is los.",
+      "files": [
+        {
+          "file": "08_By_die_venster-640.webp",
+          "width": 640
+        },
+        {
+          "file": "08_By_die_venster-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "gate",
+      "source_filename": "09_Net_gate.png",
+      "web_filename": "09_Net_gate.webp",
+      "used_in": [
+        "storie-groei",
+        "volgorde"
+      ],
+      "note": "Uitgedinkte mense by leë gate.",
+      "files": [
+        {
+          "file": "09_Net_gate-640.webp",
+          "width": 640
+        },
+        {
+          "file": "09_Net_gate-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "09_Net_gate-masker.webp",
+        "horizon": 0.45,
+        "ground": "niks",
+        "pace": 0.7
+      }
+    },
+    {
+      "id": "boekie",
+      "source_filename": "10_Die_boekie.png",
+      "web_filename": "10_Die_boekie.webp",
+      "used_in": [
+        "goud-word-brood",
+        "volgorde"
+      ],
+      "note": "Tafelberg is weggeverf (kus.py): die toneel is by Lourenço Marques.",
+      "files": [
+        {
+          "file": "10_Die_boekie-640.webp",
+          "width": 640
+        },
+        {
+          "file": "10_Die_boekie-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false
+    },
+    {
+      "id": "wat-dink",
+      "source_filename": "11_Wat_dink_jy.png",
+      "web_filename": "11_Wat_dink_jy.webp",
+      "used_in": [
+        "wat-dink-jy"
+      ],
+      "note": "Kinders van vandag.",
+      "files": [
+        {
+          "file": "11_Wat_dink_jy-640.webp",
+          "width": 640
+        },
+        {
+          "file": "11_Wat_dink_jy-1200.webp",
+          "width": 1200
+        }
+      ],
+      "temporary": false,
+      "living": {
+        "mask": "11_Wat_dink_jy-masker.webp",
+        "horizon": 0.42,
+        "ground": "gras",
+        "pace": 0.6
+      }
+    },
+    {
+      "id": "glas",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Vergrootglas.webp",
+      "used_in": [
+        "raaisel"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Vergrootglas.webp",
+          "width": 300,
+          "height": 537
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kissie",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Kissie.webp",
+      "used_in": [
+        "gee-die-goud"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Kissie.webp",
+          "width": 300,
+          "height": 221
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kissie-goud",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Kissie_goud.webp",
+      "used_in": [
+        "goud-word-brood"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Kissie_goud.webp",
+          "width": 360,
+          "height": 385
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "sakkie-goud",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Sakkie_goud.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Sakkie_goud.webp",
+          "width": 260,
+          "height": 273
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "skatkis",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Skatkis.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Skatkis.webp",
+          "width": 340,
+          "height": 371
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "berg-goud",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Berg_goud.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Berg_goud.webp",
+          "width": 420,
+          "height": 311
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "sak-meel",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Sak_meel.webp",
+      "used_in": [
+        "goud-word-brood"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Sak_meel.webp",
+          "width": 300,
+          "height": 388
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "brood",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Brood.webp",
+      "used_in": [
+        "goud-word-brood"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Brood.webp",
+          "width": 360,
+          "height": 287
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "keuse-goud",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Keuse_goud.webp",
+      "used_in": [
+        "wat-dink-jy"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Keuse_goud.webp",
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "keuse-brood",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Keuse_brood.webp",
+      "used_in": [
+        "wat-dink-jy"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Keuse_brood.webp",
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "keuse-glas",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Keuse_glas.webp",
+      "used_in": [
+        "wat-dink-jy"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Keuse_glas.webp",
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kr-lok",
+      "source_filename": "12_Vel_trein.png",
+      "web_filename": "12_Lok.webp",
+      "used_in": [
+        "goudtrein"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "12_Lok.webp",
+          "width": 560,
+          "height": 324
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kr-stang",
+      "source_filename": "12_Vel_trein.png",
+      "web_filename": "12_Stang.webp",
+      "used_in": [
+        "goudtrein"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "12_Stang.webp",
+          "width": 258,
+          "height": 28
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kr-wiel",
+      "source_filename": "13_Vel_wiele.png",
+      "web_filename": "13_Wiel_groot.webp",
+      "used_in": [
+        "goudtrein"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "13_Wiel_groot.webp",
+          "width": 260,
+          "height": 262
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kr-wa",
+      "source_filename": "12_Vel_trein.png",
+      "web_filename": "12_Wa.webp",
+      "used_in": [
+        "goudtrein"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "12_Wa.webp",
+          "width": 620,
+          "height": 301
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "kr-goudwa",
+      "source_filename": "12_Vel_trein.png",
+      "web_filename": "12_Goudwa.webp",
+      "used_in": [
+        "goudtrein"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "12_Goudwa.webp",
+          "width": 640,
+          "height": 296
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "oom-paul",
+      "source_filename": "15_Vel_Oom_Paul.png",
+      "web_filename": "15_Oom_Paul.webp",
+      "used_in": [
+        "huis-op-wiele"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Oom_Paul.webp",
+          "width": 420,
+          "height": 465
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "oom-paul-hoed",
+      "source_filename": "15_Vel_Oom_Paul.png",
+      "web_filename": "15_Oom_Paul_hoed.webp",
+      "used_in": [
+        "huis-op-wiele"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Oom_Paul_hoed.webp",
+          "width": 420,
+          "height": 542
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "blinding",
+      "source_filename": "15_Vel_Oom_Paul.png",
+      "web_filename": "15_Blinding.webp",
+      "used_in": [
+        "nog-een-keer"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "15_Blinding.webp",
+          "width": 560,
+          "height": 1036
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-reguit",
+      "source_filename": "16_Vel_speurtrein.png",
+      "web_filename": "16_Trein_reguit.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "16_Trein_reguit.webp",
+          "width": 270,
+          "height": 523
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-links",
+      "source_filename": "16_Vel_speurtrein.png",
+      "web_filename": "16_Trein_links.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "16_Trein_links.webp",
+          "width": 361,
+          "height": 539
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-regs",
+      "source_filename": "16_Vel_speurtrein.png",
+      "web_filename": "16_Trein_regs.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "16_Trein_regs.webp",
+          "width": 350,
+          "height": 539
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-os",
+      "source_filename": "17_Vel_op_die_spoor.png",
+      "web_filename": "17_Os.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "17_Os.webp",
+          "width": 300,
+          "height": 383
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-koei",
+      "source_filename": "17_Vel_op_die_spoor.png",
+      "web_filename": "17_Koei.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "17_Koei.webp",
+          "width": 330,
+          "height": 255
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-klippe",
+      "source_filename": "17_Vel_op_die_spoor.png",
+      "web_filename": "17_Klippe.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "17_Klippe.webp",
+          "width": 330,
+          "height": 212
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-boom",
+      "source_filename": "17_Vel_op_die_spoor.png",
+      "web_filename": "17_Boom.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "17_Boom.webp",
+          "width": 330,
+          "height": 212
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-trollie",
+      "source_filename": "17_Vel_op_die_spoor.png",
+      "web_filename": "17_Trollie.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "17_Trollie.webp",
+          "width": 330,
+          "height": 281
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-hooiwa",
+      "source_filename": "17_Vel_op_die_spoor.png",
+      "web_filename": "17_Hooiwa.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "17_Hooiwa.webp",
+          "width": 320,
+          "height": 296
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-doringboom",
+      "source_filename": "18_Vel_plante.png",
+      "web_filename": "18_Doringboom.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "18_Doringboom.webp",
+          "width": 420,
+          "height": 264
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-gras",
+      "source_filename": "18_Vel_plante.png",
+      "web_filename": "18_Gras.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "18_Gras.webp",
+          "width": 200,
+          "height": 278
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-aalwyn",
+      "source_filename": "18_Vel_plante.png",
+      "web_filename": "18_Aalwyn.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "18_Aalwyn.webp",
+          "width": 260,
+          "height": 321
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-miershoop",
+      "source_filename": "18_Vel_plante.png",
+      "web_filename": "18_Miershoop.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "18_Miershoop.webp",
+          "width": 260,
+          "height": 282
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-groenboom",
+      "source_filename": "18_Vel_plante.png",
+      "web_filename": "18_Boom.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "18_Boom.webp",
+          "width": 360,
+          "height": 332
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-koorsboom",
+      "source_filename": "18_Vel_plante.png",
+      "web_filename": "18_Koorsboom.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "18_Koorsboom.webp",
+          "width": 380,
+          "height": 390
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-piesang",
+      "source_filename": "18_Vel_plante.png",
+      "web_filename": "18_Piesang.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "18_Piesang.webp",
+          "width": 340,
+          "height": 351
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-bos",
+      "source_filename": "18_Vel_plante.png",
+      "web_filename": "18_Bos.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "18_Bos.webp",
+          "width": 280,
+          "height": 260
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-tonnel",
+      "source_filename": "19_Vel_tonnel_en_stasie.png",
+      "web_filename": "19_Tonnel.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "19_Tonnel.webp",
+          "width": 760,
+          "height": 626
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-stasie",
+      "source_filename": "19_Vel_tonnel_en_stasie.png",
+      "web_filename": "19_Stasie.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "19_Stasie.webp",
+          "width": 620,
+          "height": 329
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-kaartstuk",
+      "source_filename": "19_Vel_tonnel_en_stasie.png",
+      "web_filename": "19_Kaartstuk.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "19_Kaartstuk.webp",
+          "width": 150,
+          "height": 155
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-rooivlag",
+      "source_filename": "19_Vel_tonnel_en_stasie.png",
+      "web_filename": "19_Vlag_rooi.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "19_Vlag_rooi.webp",
+          "width": 90,
+          "height": 376
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-geelvlag",
+      "source_filename": "19_Vel_tonnel_en_stasie.png",
+      "web_filename": "19_Vlag_geel.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "19_Vlag_geel.webp",
+          "width": 200,
+          "height": 339
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-hoeveld",
+      "source_filename": "20_Hoeveld.png",
+      "web_filename": "20_Hoeveld-1200.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "20_Hoeveld-1200.webp",
+          "width": 1200,
+          "height": 800
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-laeveld",
+      "source_filename": "21_Laeveld.png",
+      "web_filename": "21_Laeveld-1200.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "21_Laeveld-1200.webp",
+          "width": 1200,
+          "height": 800
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "st-kaart",
+      "source_filename": "22_Die_kaart.png",
+      "web_filename": "22_Die_kaart-900.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Vir “Die speurtrein”.",
+      "files": [
+        {
+          "file": "22_Die_kaart-900.webp",
+          "width": 900,
+          "height": 600
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "speurtrein-kaart",
+      "source_filename": "16_Vel_speurtrein.png",
+      "web_filename": "16_Speurtrein_kaart.webp",
+      "used_in": [
+        "storie-groei"
+      ],
+      "note": "Prent op die speletjie se kaart: ’n skermskoot uit die speletjie self.",
+      "files": [
+        {
+          "file": "16_Speurtrein_kaart.webp",
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "raaisel",
+      "title": "Die groot raaisel",
+      "mark": {
+        "kind": "vertel",
+        "text": "Dit word vertel"
+      },
+      "screen_text": "Mense soek al meer as honderd jaar na ’n skat.",
+      "narration": "Hou jy van skatte? Dan is hierdie storie vir jou.\n\nMense vertel van ’n groot klomp goud. Dit het lank gelede weggeraak, sê hulle. Hulle noem dit die Kruger-miljoene.\n\nIs dit waar? Vandag is jy die speurder!\n\nKyk by elke prent na die merkie. Party dinge *weet ons*. Ander dinge word net *vertel*. ’n Goeie speurder ken die verskil.",
+      "asset_id": "speurtafel",
+      "interaction": "’n Los vergrootglas skuif oor die kaart. Onder die glas is dieselfde prent, net groter.",
+      "hint": "Skuif die vergrootglas oor die kaart. Sien jy ’n kruisie?",
+      "optional_text": "Nee. Nog nie.",
+      "fact_ids": [
+        "K1"
+      ],
+      "tone": "Nuuskierig.",
+      "audio_file": null,
+      "effect": "vergrootglas",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Ou kaart lê op ’n tafel by ’n brandende lantern. Daar is ’n rivier, bome en berge op, maar geen woorde of kruisie nie.",
+      "glass": {
+        "asset_id": "glas",
+        "w": 30,
+        "zoom": 2,
+        "area": [
+          6,
+          38,
+          94,
+          84
+        ],
+        "spots": [
+          [
+            74,
+            50
+          ],
+          [
+            30,
+            64
+          ],
+          [
+            16,
+            54
+          ],
+          [
+            52,
+            72
+          ],
+          [
+            70,
+            66
+          ]
+        ]
+      }
+    },
+    {
+      "id": "oom-paul-groet",
+      "title": "Oom Paul moet weg",
+      "mark": {
+        "kind": "weet",
+        "text": "Dit weet ons"
+      },
+      "screen_text": "President Kruger groet sy vrou en vertrek.",
+      "narration": "Dit is die jaar 1900, en dit is oorlog. Die Boere wil hulle eie land regeer. Brittanje wil daar baas wees.\n\nDie Britse soldate kom al nader aan Pretoria. Daar woon president Paul Kruger. Baie mense noem hom Oom Paul. Hy is al vier-en-sewentig.\n\nOom Paul moet weg, sodat die soldate hom nie vang nie. Maar sy vrou, Gezina, is te siek om saam te gaan.\n\nHy groet haar in hulle kamer. Toe klim hy in die donker op ’n trein.",
+      "asset_id": "groet",
+      "interaction": "Niks beweeg nie en daar is geen klank nie.",
+      "hint": "Lees of luister gerus saam.",
+      "optional_text": "",
+      "fact_ids": [
+        "K2",
+        "K3"
+      ],
+      "tone": "Stil en sag.",
+      "audio_file": null,
+      "effect": null,
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Oom Paul sit by sy vrou se bed en hou haar hand vas. Sy hoed lê op die kombers en sy tas staan reg."
+    },
+    {
+      "id": "gee-die-goud",
+      "title": "Gee die goud!",
+      "mark": {
+        "kind": "weet",
+        "text": "Dit weet ons"
+      },
+      "screen_text": "Jan Smuts kom haal die goud by die bank.",
+      "narration": "In Pretoria is daar baie goud. Mynwerkers het dit diep uit die grond gehaal. Dit was harde werk.\n\n’n Paar dae ná Oom Paul weg is, stap Jan Smuts by die bank in. Hy werk vir die regering.\n\n“Gee asseblief die goud,” sê hy.\n\n“Nee!” sê die baas van die bank.\n\n“Dan laat ek jou vang,” sê Smuts.\n\nToe gee die baas maar die goud. *Kadoef!* Kissie vir kissie word dit gelaai.",
+      "asset_id": "bank",
+      "interaction": "Elke aanraking sit ’n los kissie op die wa. Vyf maak dit vol.",
+      "hint": "Raak die wa. Help laai die kissies!",
+      "optional_text": "Kadoef! Nog een op die wa.",
+      "fact_ids": [
+        "K4",
+        "K5"
+      ],
+      "tone": "Lewendig.",
+      "audio_file": null,
+      "effect": "kissies",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Voor die bank praat die jong Jan Smuts met die baas van die bank, wat sy arms vou. Langs hulle wag twee mans by ’n leë wa.",
+      "boxes": {
+        "asset_id": "kissie",
+        "says": [
+          "Kadoef! Nog een op die wa."
+        ],
+        "full": "Kadoef! Die wa is vol.",
+        "spots": [
+          [
+            67.5,
+            62.6,
+            14.5
+          ],
+          [
+            84.5,
+            62.6,
+            14.5
+          ],
+          [
+            60,
+            67,
+            15.5
+          ],
+          [
+            76.5,
+            67,
+            15.5
+          ],
+          [
+            93,
+            67,
+            15.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "goudtrein",
+      "title": "Tjoef-tjoef in die nag",
+      "mark": {
+        "kind": "weet",
+        "text": "Dit weet ons"
+      },
+      "screen_text": "Die goud ry met ’n trein weg.",
+      "narration": "Die goud gaan ook op ’n trein. Net betyds! Die volgende dag is die Britse soldate in Pretoria.\n\n*Tjoef-tjoef, tjoef-tjoef!* Deur die donker ry die trein, al verder oos.\n\nLangs die goud sit ’n paar wagte. Sou jy kon slaap langs soveel goud?\n\nVroeg in die oggend stop die trein. Die goud is veilig. En dit het nog nie weggeraak nie!",
+      "asset_id": "spoor-nag",
+      "interaction": "Die los trein ry van links na regs verby. Die wiele en stang loop saam.",
+      "hint": "Raak die spoor. Wat kom daar aan?",
+      "optional_text": "Tjoef-tjoef! Daar kom die goudtrein.",
+      "fact_ids": [
+        "K6"
+      ],
+      "tone": "Spannend.",
+      "audio_file": null,
+      "effect": "trein",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Donker veld onder die sterre en ’n halfmaan. ’n Leë spoor loop dwarsoor die veld.",
+      "train": {
+        "y": 74.8,
+        "w": 44,
+        "secs": 6.4,
+        "night": true,
+        "cars": [
+          "kr-goudwa",
+          "kr-wa"
+        ],
+        "windows": {
+          "kr-wa": [
+            [
+              0.122,
+              0.225,
+              0.066,
+              0.25
+            ],
+            [
+              0.277,
+              0.225,
+              0.066,
+              0.25
+            ],
+            [
+              0.407,
+              0.225,
+              0.066,
+              0.25
+            ],
+            [
+              0.536,
+              0.225,
+              0.066,
+              0.25
+            ],
+            [
+              0.663,
+              0.225,
+              0.066,
+              0.25
+            ],
+            [
+              0.796,
+              0.225,
+              0.066,
+              0.25
+            ]
+          ]
+        },
+        "says": [
+          "Tjoef-tjoef! Daar kom die goudtrein."
+        ]
+      }
+    },
+    {
+      "id": "huis-op-wiele",
+      "title": "Die huis op wiele",
+      "mark": {
+        "kind": "weet",
+        "text": "Dit weet ons"
+      },
+      "screen_text": "Oom Paul woon in ’n treinwa.",
+      "narration": "Weet jy waar woon Oom Paul nou? In ’n treinwa!\n\nSy regering werk by die spoor. Hulle skryf briewe en maak planne.\n\nMaar ’n oorlog kos baie geld. Mense moet betaal word. Almal moet eet.\n\nWaarmee betaal hulle? Ja! Met goud.\n\nSpeurder, skryf dit neer: ’n deel van die goud is gebruik.",
+      "asset_id": "treinhuis",
+      "interaction": "Twee los prente van Oom Paul in die venster: sonder hoed, en dan met sy hoed op.",
+      "hint": "Klop aan die groot venster. Wie is tuis?",
+      "optional_text": "Klop-klop! Oom Paul is tuis.",
+      "fact_ids": [
+        "K7",
+        "K8"
+      ],
+      "tone": "Warm.",
+      "audio_file": null,
+      "effect": "venster",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Oom Paul se treinwa staan by ’n klein stasie. Klerke skryf briewe aan ’n tafel, en een dra ’n pak briewe.",
+      "window": {
+        "x": 50.9,
+        "y": 22.2,
+        "w": 29.7,
+        "h": 17.9,
+        "faces": [
+          {
+            "asset_id": "oom-paul",
+            "w": 66,
+            "top": 16,
+            "sound": "klop",
+            "text": "Klop-klop! Oom Paul is tuis."
+          },
+          {
+            "asset_id": "oom-paul-hoed",
+            "w": 66,
+            "top": 4,
+            "text": "Oom Paul sit sy hoed op en groet jou."
+          }
+        ]
+      }
+    },
+    {
+      "id": "die-brug",
+      "title": "Moenie die brug breek nie",
+      "mark": {
+        "kind": "weet",
+        "text": "Dit weet ons"
+      },
+      "screen_text": "Oom Paul sê die brug moet bly staan.",
+      "narration": "Die soldate kom weer nader. Oom Paul moet oorsee gaan om hulp te vra. Hy ry met die trein tot by die grens.\n\nDaar is ’n groot brug oor ’n rivier. ’n Generaal vra vir Oom Paul:\n\n“Moet ons die brug opblaas as u oor is?”\n\nDan kan die soldate nie agterna kom nie. Wat sou jy sê?\n\n“Nee,” sê Oom Paul. “Daar is al genoeg verwoes.”\n\nEn die brug bly staan.",
+      "asset_id": "brug",
+      "interaction": "Die los trein ry oor die brug.",
+      "hint": "Raak die brug. Sal die trein veilig oorkom?",
+      "optional_text": "Tjoef-tjoef! Die trein is veilig oor.",
+      "fact_ids": [
+        "K9"
+      ],
+      "tone": "Rustig en ernstig.",
+      "audio_file": null,
+      "effect": "trein",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Lang ysterbrug op klippilare oor ’n breë, stil rivier. Die son is amper weg.",
+      "train": {
+        "y": 50.9,
+        "w": 38,
+        "secs": 6.4,
+        "cars": [
+          "kr-wa",
+          "kr-wa"
+        ],
+        "says": [
+          "Tjoef-tjoef! Die trein is veilig oor."
+        ]
+      }
+    },
+    {
+      "id": "nog-een-keer",
+      "title": "Net nog een keer kyk",
+      "mark": {
+        "kind": "weet",
+        "text": "Dit weet ons"
+      },
+      "screen_text": "Oom Paul wil sy land nog een keer sien.",
+      "narration": "Nou is die trein oor die grens. Dit is amper donker.\n\nOom Paul sit by die venster. Hy trek die blinding op. Hy wil nog een keer kyk.\n\n“Netnou sien iemand u!” En af gaan die blinding.\n\nMaar op gaan dit weer! Oom Paul het trane in sy oë. Hy is lief vir sy land.\n\n’n Paar weke later klim hy op ’n groot skip. En die mense wonder: waar is al die goud?",
+      "asset_id": "treinvenster",
+      "interaction": "Die los blinding skuif agter die raam af en weer op.",
+      "hint": "Raak die blinding. Op of af?",
+      "optional_text": "Op! Oom Paul kyk nog een keer.",
+      "fact_ids": [
+        "K10",
+        "K11"
+      ],
+      "tone": "Sag en hartseer.",
+      "audio_file": null,
+      "effect": "blinding",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Oom Paul sit in die trein en kyk by die venster uit. Buite sak die son oor die veld.",
+      "blind": {
+        "asset_id": "blinding",
+        "x": 57.5,
+        "y": 16.6,
+        "w": 37.8,
+        "h": 34.9,
+        "down": "Af! Nou kan niemand hom sien nie.",
+        "up": "Op! Oom Paul kyk nog een keer."
+      }
+    },
+    {
+      "id": "storie-groei",
+      "title": "Die storie groei",
+      "mark": {
+        "kind": "vertel",
+        "text": "Dit word vertel"
+      },
+      "screen_text": "Elke keer as iemand vertel, word die skat groter.",
+      "narration": "“Oom Paul het goud weggesteek!” fluister een.\n\n“’n Hele wa vol!” sê die volgende een.\n\n“Nee, ’n hele trein vol!” roep nog een.\n\nSo word die storie al groter. Mense vat hulle grawe en begin soek. Hulle grawe hier. Hulle grawe daar.\n\nEn wat kry hulle? Gate!\n\nKom ons soek slimmer. Klim op die speurtrein!",
+      "asset_id": "gate",
+      "interaction": "Raak die mense een vir een: elke keer word die skat groter. Onder die teks is die speletjie.",
+      "hint": "Raak die mense. Wat vertel elkeen?",
+      "optional_text": "“’n Hele wa vol!”",
+      "fact_ids": [
+        "K12"
+      ],
+      "tone": "Snaaks.",
+      "audio_file": null,
+      "effect": "groei",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "Drie mense staan tussen ’n klomp gate in die rooi grond en krap kop. Daar is niks in die gate nie.",
+      "grow": {
+        "done": "Elke keer word die skat groter! Maar in die gate is niks.",
+        "spots": [
+          {
+            "asset_id": "sakkie-goud",
+            "px": 13,
+            "x": 14,
+            "y": 33,
+            "w": 13,
+            "text": "“Oom Paul het goud weggesteek!”"
+          },
+          {
+            "asset_id": "skatkis",
+            "px": 47,
+            "x": 44,
+            "y": 35,
+            "w": 21,
+            "text": "“’n Hele wa vol!”"
+          },
+          {
+            "asset_id": "berg-goud",
+            "px": 85,
+            "x": 79,
+            "y": 35,
+            "w": 38,
+            "text": "“Nee, ’n hele trein vol!”"
+          }
+        ]
+      },
+      "think": {
+        "kind": "speurtrein",
+        "title": "Die speurtrein",
+        "text": "Kry die ses kaartstukke. Pas op vir koeie!",
+        "label": "Speletjie",
+        "safety": null,
+        "card": "speurtrein-kaart",
+        "words": {
+          "board": "’n Stoomtrein ry op drie spore. Gebruik die pyltjies links en regs. Kies ’n oop spoor en kry ses stukke van ’n ou kaart.",
+          "levels": {
+            "eie": "Eie tyd",
+            "maklik": "Maklik",
+            "medium": "Medium",
+            "moeilik": "Moeilik"
+          },
+          "pick": "Hoe moeilik?",
+          "start": "Kry die ses kaartstukke. Pas op!",
+          "starts": {
+            "eie": "Kies ’n oop spoor. Die trein wag."
+          },
+          "piece": "’n Kaartstuk! Nog {}.",
+          "piece1": "’n Kaartstuk! Nog een.",
+          "hits": {
+            "os": "’n Os! Toet-toet!",
+            "koei": "’n Koei! Toet-toet!",
+            "klippe": "Oeps, klippe!",
+            "boom": "Oeps, ’n boom!",
+            "trollie": "Oeps, ’n trollie!",
+            "hooiwa": "Oeps, ’n hooiwa!"
+          },
+          "says": {
+            "vlagtoe": "Terug na die vlag!",
+            "begintoe": "Terug na die begin!",
+            "weer": "Tjoef-tjoef!",
+            "wag": "Watter spoor is oop?",
+            "mooi": "Mooi so!",
+            "vlag": "’n Vlag! Jy is veilig.",
+            "alses": "Al ses! Stasie toe!",
+            "tonnel": "’n Donker tonnel!",
+            "laeveld": "Die groen Laeveld!",
+            "klaar": "Die kaart is heel! Maar waar is die kruisie?"
+          },
+          "chance": "Nog {} kanse.",
+          "chance1": "Laaste kans!",
+          "chances": "Kanse oor: {}",
+          "lost": "Verloor! Jy het {} van {} stukke.",
+          "retry": "Probeer weer",
+          "left": "Links",
+          "right": "Regs",
+          "pause": "Wag",
+          "resume": "Ry verder",
+          "paused": "Die trein rus.",
+          "on": "Daar gaan ons!",
+          "restart": "Begin oor",
+          "again": "Ry weer"
+        }
+      }
+    },
+    {
+      "id": "goud-word-brood",
+      "title": "Goud word brood",
+      "mark": {
+        "kind": "weet",
+        "text": "Dit weet ons"
+      },
+      "screen_text": "Party van die goud is vir geld en kos verkoop.",
+      "narration": "Kyk wat het ons speurders gekry! ’n Man met die naam Meindert Noome moes die goud oppas. Hy het alles in ’n boekie geskryf.\n\nDaar staan van twee-en-sestig kissies goud. Dit is met die trein na die see toe gestuur en daar verkoop.\n\nEn wat het hulle vir die goud gekry? Geld om mee te koop, en kos. Ook vier-en-veertig duisend sakke meel!\n\nWeet jy wat maak ’n mens met meel? Brood!\n\nParty van die skat is dalk net … opgeëet. *Njam!*",
+      "asset_id": "boekie",
+      "interaction": "Een ding op die tafel ruil: ’n kissie goud, ’n sak meel, ’n brood.",
+      "hint": "Raak die goud. Wat word dit?",
+      "optional_text": "Njam!",
+      "fact_ids": [
+        "K13",
+        "K14"
+      ],
+      "tone": "Verrassend.",
+      "audio_file": null,
+      "effect": "word",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Man skryf in ’n boekie by ’n hawe. Agter hom lê hope sakke meel. Voor hom is ’n tafel.",
+      "become": {
+        "x": 62,
+        "y": 76.5,
+        "items": [
+          {
+            "asset_id": "kissie-goud",
+            "w": 22,
+            "text": "Goud! Wat kan ’n mens daarmee koop?"
+          },
+          {
+            "asset_id": "sak-meel",
+            "w": 19,
+            "text": "Kyk, nou is dit meel!"
+          },
+          {
+            "asset_id": "brood",
+            "w": 25,
+            "text": "En nou is dit brood. Njam!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wat-dink-jy",
+      "title": "Wat dink jy?",
+      "mark": {
+        "kind": "besluit",
+        "text": "Jy besluit"
+      },
+      "screen_text": "Niemand weet alles nie. Wat glo jy?",
+      "narration": "So, speurder, waar is die Kruger-miljoene?\n\nOns weet daar was goud. Ons weet baie daarvan is gebruik. Maar niemand kan sê waar elke stukkie heen is nie.\n\nEn nog niemand kon wys dat hy die groot skat gekry het nie.\n\nMoenie gaan grawe nie! Die grond is iemand s’n. ’n Goeie speurder grawe in boeke.",
+      "asset_id": "wat-dink",
+      "interaction": "Drie goeie keuses; geen verkeerde een nie.",
+      "hint": "Wat glo jy?",
+      "optional_text": "Raak een van hulle.",
+      "fact_ids": [
+        "K15"
+      ],
+      "tone": "Oop en rustig.",
+      "audio_file": null,
+      "effect": "keuses",
+      "view": {
+        "ratio": 1,
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 1
+      },
+      "alt": "’n Meisie met ’n vergrootglas en ’n seun met ’n boekie sit op ’n klip en kyk oor die groen Laeveld. Ver onder loop ’n spoor.",
+      "choices": [
+        {
+          "id": "goud",
+          "asset_id": "keuse-goud",
+          "label": "Daar lê nog goud",
+          "reply": "Miskien! Maar ’n speurder vra: hoe weet jy dit?"
+        },
+        {
+          "id": "op",
+          "asset_id": "keuse-brood",
+          "label": "Die goud is op",
+          "reply": "Baie mense wat geskiedenis bestudeer, dink ook so."
+        },
+        {
+          "id": "weetnie",
+          "asset_id": "keuse-glas",
+          "label": "Ek weet nie",
+          "reply": "Slim! ’n Goeie speurder mag dit sê."
+        }
+      ]
+    }
+  ],
+  "order_game": {
+    "title": "Onthou jy die verhaal?",
+    "first": "Watter prent kom eerste?",
+    "next": "Watter prent kom nou?",
+    "later": "Daardie prent kom later. Kyk weer.",
+    "done": "Dit is die raaisel van die Kruger-miljoene. Vertel dit vir iemand.",
+    "again": "Speel weer",
+    "items": [
+      {
+        "asset_id": "groet",
+        "label": "Oom Paul hou Gezina se hand vas",
+        "text": "Oom Paul groet en vertrek met die trein."
+      },
+      {
+        "asset_id": "bank",
+        "label": "Jan Smuts praat met die baas van die bank",
+        "text": "Smuts kom haal die goud by die bank."
+      },
+      {
+        "asset_id": "treinhuis",
+        "label": "Oom Paul se treinwa by ’n stasie",
+        "text": "Oom Paul woon in ’n treinwa."
+      },
+      {
+        "asset_id": "brug",
+        "label": "’n Lang brug oor ’n rivier",
+        "text": "Die brug bly staan."
+      },
+      {
+        "asset_id": "gate",
+        "label": "Drie mense tussen leë gate",
+        "text": "Mense grawe gate en kry niks."
+      },
+      {
+        "asset_id": "boekie",
+        "label": "’n Man skryf in ’n boekie by sakke meel",
+        "text": "Party van die goud word meel."
+      }
+    ]
+  }
+}

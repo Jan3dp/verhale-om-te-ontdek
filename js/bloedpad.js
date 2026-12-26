@@ -1,7 +1,10 @@
 // Stap 2 van “Die lang nag”: draai die pype totdat donker bloed by die masjien uitkom en rooi bloed terugloop.
-// Die kind kies eers een van drie vlakke. In die laaste twee kruis die pype op brûe. Niks lek nie en niks loop verkeerd nie.
+// Die kind kies eers een van drie vlakke. In die laaste twee kruis die pype op brûe. Niks lek nie.
+// Elke draai tel. Is die draaie op, haal die span asem en begin dieselfde pad oor. Louis slaap altyd rustig.
 import { el } from "./gedeel.js";
 import { klank, speel } from "./klank.js";
+import { ikoonknop, stelIkoon, sterre } from "./ikone.js";
+import { meter, verloor } from "./verloor.js";
 
 // Ry en kolom as twee syfers; ry 0 is bo, by die masjien. op = donker bloed, af = rooi bloed. ’n Vakkie in albei is ’n brug.
 const VLAKKE = {
@@ -15,6 +18,7 @@ const VLAKKE = {
     { op: [40, 41, 31, 30, 20, 21, 11, 1, 2, 12, 22, 23, 13, 3, 4], af: [0, 10, 11, 12, 13, 14, 24, 34, 33, 32, 42, 43, 44] },
     { op: [40, 41, 31, 21, 22, 32, 42, 43, 33, 23, 24, 14, 13, 12, 2, 3, 4], af: [0, 1, 11, 10, 20, 30, 31, 32, 33, 34, 44] }] },
 };
+const EKSTRA = { kort: 8, lank: 12, kruis: 16 }; // draaie bo die minste wat nodig is
 const ORDE = Object.keys(VLAKKE);
 const D = [[-1, 0], [0, 1], [1, 0], [0, -1]];
 const m4 = (x) => ((x % 4) + 4) % 4;
@@ -33,23 +37,28 @@ function prentjie({ n, paaie }) {
 export function bloedpad(k) {
   const { stap } = k;
   let P, n, sel, loop, pad, vorige, vlak = null, laas = -1, bord;
+  let draaie = 0, op = false, haalWeg = null;
+  const tel = meter({ raam: k.raam, plek: k.bord, label: stap.turns, ikoon: "oor" });
   k.raam.append(k.bord); // die bord is hoër as die vierkantige prent
-  const help = el("button", { class: "luister", type: "button", text: stap.help });
-  const weer = el("button", { class: "luister", type: "button", text: stap.restart });
-  const ander = el("button", { class: "luister", type: "button", text: stap.other });
+  const help = ikoonknop("help", stap.help);
+  const weer = ikoonknop("oor", stap.restart);
+  const ander = ikoonknop("vlak", stap.other);
   const ry = el("div", { class: "pypry" });
   k.ekstra(ry);
 
   // Eers kies die kind hoe moeilik. Die gordyn bly toe totdat daar gekies is.
   function kies(ev) {
     ry.hidden = true;
+    haalWeg?.();
+    tel.weg();
     k.raam.classList.remove("hoog");
     k.raam.style.aspectRatio = "1";
     k.raam.style.removeProperty("--v");
-    const knoppies = el("div", { class: "vlakke", role: "group", "aria-label": stap.pick }, ...ORDE.map((v) => {
+    const knoppies = el("div", { class: "vlakke", role: "group", "aria-label": stap.pick }, ...ORDE.map((v, i) => {
       const b = el("button", { type: "button" });
       b.innerHTML = prentjie(VLAKKE[v]);
-      b.append(stap.levels[v].label);
+      b.setAttribute("aria-label", stap.levels[v].label);
+      b.append(sterre(i + 1));
       b.addEventListener("click", (e) => {
         begin(v);
         if (e.detail === 0) bord.querySelector('[role="button"]').focus({ preventScroll: true });
@@ -191,17 +200,23 @@ ${Object.values(sel).map(pyp).join("")}
     for (const [klas, aan] of [["half", a.klaar], ["heel", klaar], ["loop", loop]]) bord.classList.toggle(klas, aan);
     bord.querySelector(".vog").style.fill = loop ? KLEUR.rooi : "";
     help.hidden = klaar;
-    weer.textContent = loop ? stap.replay : stap.restart;
+    stelIkoon(weer, "oor", loop ? stap.replay : stap.restart);
     if (!loop) {
       k.sê(klaar ? stap.whole : a.klaar ? stap.half : !eerste && a.stap.length > 1 ? stap.flows : stap.levels[vlak].start);
-      k.knop(klaar ? stap.wheel : null, wielOm, "zapknop");
+      k.knop(klaar ? stap.wheel : null, wielOm, "zapknop", "wiel");
     }
   }
   function draai(s) {
-    if (loop) return;
+    if (loop || op || pad.k) return;
     s.d += 1;
     klank.klik();
+    tel.stel(draaie -= 1);
     wys();
+    if (draaie > 0 || pad.k) return;
+    op = true;
+    help.hidden = true;
+    k.sê(stap.lost);
+    haalWeg = verloor({ raam: k.raam, teks: stap.lost, knop: stap.retry, weer: () => begin(vlak, true) });
   }
   function wielOm() {
     if (loop || !pad.k) return;
@@ -210,16 +225,17 @@ ${Object.values(sel).map(pyp).join("")}
     speel([["woesj"], ["woesj"], ["woesj"]], { lyn: "masjien" });
     const volgende = ORDE[ORDE.indexOf(vlak) + 1];
     if (volgende) {
-      const b = el("button", { class: "luister", type: "button", text: `${stap.harder} ${stap.levels[volgende].label}` });
-      b.addEventListener("click", () => begin(volgende));
-      weer.before(b);
+      weer.before(ikoonknop("volgende", `${stap.harder} ${stap.levels[volgende].label}`, () => begin(volgende), "", ORDE.indexOf(volgende) + 1));
     }
     k.klaar();
   }
-  function begin(v) {
+  /** Die minste draaie wat nog nodig is; ’n tik draai altyd na regs. */
+  const nodig = () => Object.values(sel).reduce((t, s) => t + (reg(s) ? 0 : s.reguit ? 1 : m4(s.reg - s.d)), 0);
+  function begin(v, dieselfde) {
+    haalWeg?.();
     const V = VLAKKE[v];
-    let i;
-    do i = Math.floor(Math.random() * V.paaie.length); while (v === vlak && i === laas);
+    let i = laas;
+    if (!dieselfde) do i = Math.floor(Math.random() * V.paaie.length); while (v === vlak && i === laas);
     vlak = v;
     laas = i;
     P = V.paaie[i];
@@ -230,7 +246,10 @@ ${Object.values(sel).map(pyp).join("")}
     k.raam.classList.add("hoog");
     ry.hidden = false;
     ry.replaceChildren(help, weer, ander);
+    op = false;
     bou();
+    draaie = nodig() + EKSTRA[v];
+    tel.begin(draaie);
     teken();
     wys(true);
     const hierdie = bord;

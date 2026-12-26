@@ -1,9 +1,10 @@
 // Chris Barnard: “Die lang nag”. Sewe klein stappe, versprei oor drie tonele. Die woorde is in die JSON.
-// Vaste reëls: geen tyd, punte of straf; geen bloed op mense; Louis gaan nooit dood oor wat ’n kind doen nie.
+// Vaste reëls: geen tyd of punte; net die bloedpad kan verloor word; geen bloed op mense; Louis gaan nooit dood oor wat ’n kind doen nie.
 // Oral waar ’n kind kan sleep, werk ’n gewone tik en die groot knop ook.
 import { el } from "./gedeel.js";
 import * as voorlees from "./voorlees.js";
 import { bloedpad } from "./bloedpad.js";
+import { stelIkoon } from "./ikone.js";
 import { klank, klankAan, speel, stil } from "./klank.js";
 
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
@@ -361,10 +362,12 @@ export function hartspel(toneel, raam, adres) {
     return el("li", {}, b);
   }));
 
-  function stelKnop(teks, werk, klas = "") {
+  /** ikoon: wys net ’n prentjie; die woord is dan die naam vir skermlesers. */
+  function stelKnop(teks, werk, klas = "", ikoon = null) {
     knop.hidden = !teks;
-    knop.className = `groot ${klas}`;
-    knop.textContent = teks ?? "";
+    knop.className = `groot ${klas}${ikoon ? " ikoonknop" : ""}`;
+    if (ikoon) stelIkoon(knop, ikoon, teks ?? "");
+    else { knop.textContent = teks ?? ""; knop.removeAttribute("aria-label"); knop.removeAttribute("title"); }
     doen = werk;
   }
   function begin(i, eerste) {
@@ -374,6 +377,8 @@ export function hartspel(toneel, raam, adres) {
     nou = i;
     const stap = g.steps[i];
     bord?.remove();
+    raam.querySelector(".verloor")?.remove();
+    raam.closest("dialog")?.querySelector(".meter")?.remove();
     bord = el("div", { class: `spelbord ${stap.kind}` });
     laag.append(bord);
     plek.replaceChildren();
@@ -405,7 +410,7 @@ export function hartspel(toneel, raam, adres) {
         stelKnop(laaste ? g.again : g.next, () => {
           begin(laaste ? 0 : i + 1);
           raam.scrollIntoView({ block: "nearest", behavior: beweeg() ? "smooth" : "auto" });
-        }, laaste ? "lig" : "");
+        }, laaste ? "lig" : "", laaste ? "oor" : "volgende");
         if (klaar.size === g.steps.length) raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
         if (hetFokus) knop.focus({ preventScroll: true });
       },

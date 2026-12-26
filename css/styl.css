@@ -243,7 +243,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 [data-beweging="aan"] .gloei .aan { animation: flikker 2.6s ease-in-out infinite; }
 @keyframes flikker { 40% { opacity: .65; } 60% { opacity: .95; } }
 
-/* Beesspeletjie: voete staan op die punt */
+/* Die beeste stap kraal toe: voete staan op die punt */
 .koei { position: absolute; transform: translate(-50%, -97%); visibility: hidden; pointer-events: none; }
 .koei.hier { visibility: visible; }
 .koei.wag { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -252,7 +252,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .koei::before { content: ""; position: absolute; left: 6%; right: 16%; bottom: -5%; height: 15%; border-radius: 50%; background: radial-gradient(closest-side, rgb(45 28 10 / .5), transparent); }
 .koei.links img { transform: scaleX(-1); }
 .laag .voormuur { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
-.teiken.hek { left: 71%; top: 51%; z-index: 45; }
+.kraal .wenkplek { z-index: 80; }
 .wolkie { position: absolute; left: 83%; top: 29%; width: 21%; aspect-ratio: 1.25; z-index: 70; transform: translate(-50%, -50%); display: grid; place-items: center; background: var(--wit); border-radius: 50%; box-shadow: 0 3px 10px rgb(18 48 71 / .3); opacity: 0; transition: opacity .8s; pointer-events: none; }
 .wolkie::before, .wolkie::after { content: ""; position: absolute; border-radius: 50%; background: var(--wit); }
 .wolkie::before { width: 18%; aspect-ratio: 1; left: 14%; bottom: -14%; }
@@ -599,11 +599,10 @@ img.doek.regs { left: auto; right: 0; transform: scaleX(-1); }
 .dink-brandpad .raam > svg:focus { outline: none; }
 .dink-brandpad .raam > svg:focus-visible { outline: 4px solid var(--koper); outline-offset: -4px; }
 .dink-brandpad .vlakke { inset: 24% 0 8%; }
-.dink-brandpad .luister.kyk { background: #ffd766; border-color: #ffd766; color: #3a2300; }
 .dink-wolke .vlakke { inset: 0 0 24%; }
 .dink-kraalmuur .vlakke { align-content: end; padding-bottom: 3%; }
 .dink-kraalmuur .vlakke svg { width: 58%; }
-@media (max-width: 480px) { .dink-wolke .pypry { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .dink-wolke .wolkleer, .dink-wolke .windpyle { max-width: none; } }
+@media (max-width: 480px) { .dink-wolke .wolkleer, .dink-wolke .windpyle { max-width: none; } }
 .dink-brandpad .vakkies rect { fill: #dff3f2; fill-opacity: .07; stroke: #eafafa; stroke-opacity: .3; stroke-width: 1.6; }
 .dink-brandpad .strome .water { fill: none; stroke: #c4efee; stroke-opacity: .4; stroke-linecap: round; stroke-linejoin: round; }
 .dink-brandpad .pyle path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: .88; }
@@ -736,18 +735,12 @@ img.doek.regs { left: auto; right: 0; transform: scaleX(-1); }
 .dink-padoop .wyshand { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
 .dink-padoop .skim { position: absolute; inset: 0; opacity: .5; }
 .dink-padoop .vinger { position: absolute; left: calc(50% - 20px); top: calc(50% - 8px); width: 58px; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .55)); }
-.dink-padoop .knopry { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .dink-padoop .vlakry { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; width: min(100%, 26rem); }
-.dink-padoop .vlakry button { display: grid; justify-items: center; align-content: end; gap: .2rem; min-height: 62px; padding: .4rem .2rem; border: 2px solid var(--see); border-radius: 1.1rem; background: var(--wit); color: var(--see); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.dink-padoop .vlakry button { display: grid; place-items: center; gap: .2rem; min-height: 62px; padding: .4rem .2rem; border: 2px solid var(--see); border-radius: 1.1rem; background: var(--wit); color: var(--see); font-weight: 700; font-size: 1rem; line-height: 1.2; }
 .dink-padoop .vlakry button[aria-pressed="true"] { background: var(--see); color: #fff; }
 .dink-padoop .bale { display: flex; gap: .15rem; }
 .dink-padoop .bale img { width: 1.6rem; }
 .dink-padoop .raam { background: #2b2530; }
-.dink-padoop .luister { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; color: var(--see); }
-.dink-padoop .luister svg { width: 1.6rem; height: 1.8rem; }
-.dink-padoop .pylsvg, .dink-padoop .volgende svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.dink-padoop .volgende { gap: .7rem; background: var(--see); border-color: var(--see); }
-.dink-padoop .volgende svg { width: 2rem; order: 2; }
 
 @media (min-width: 1000px) { .dinkspel { display: block; max-width: 37rem; } }
 
@@ -793,22 +786,54 @@ html.speloop { overflow: hidden; }
 .volplek .raam, .volplek .raam.hoog { flex: none; width: min(100%, max(13rem, calc((100dvh - 18rem) * var(--v, 1)))); margin-inline: auto; border-radius: 1.2rem; }
 .volplek .teks { width: 100%; max-width: 34rem; padding-top: .5rem; gap: .5rem; }
 .volplek .opdrag .speltaal { min-height: 0; }
-.volplek .stapplek .pypry { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .4rem; width: 100%; }
-.volplek .stapplek .pypry .luister { padding: 0 .3rem; font-size: .95rem; }
 @media (max-height: 700px) { .volplek .raam.hoog + .teks .wie { display: none; } }
 @media (orientation: landscape) and (max-height: 640px), (min-width: 900px) {
   .volplek { display: grid; grid-template-columns: auto minmax(16rem, 26rem); align-items: center; justify-content: center; column-gap: 1.5rem; padding-inline: 1rem; }
   .volplek .raam, .volplek .raam.hoog { width: min(52vw, max(13rem, calc((100dvh - 6.5rem) * var(--v, 1)))); }
 }
-.volspel > .terugstorie { justify-self: center; margin: .4rem 0 max(.6rem, env(safe-area-inset-bottom)); background: var(--see); border-color: var(--see); }
+.volspel > .terugstorie { justify-self: center; margin: .4rem 0 max(.6rem, env(safe-area-inset-bottom)); background: var(--see); border-color: var(--see); color: #fff; }
+.volspel > .terugstorie.ikoonknop { border-color: var(--see); background: var(--see); color: #fff; }
 .spelkaart.klaar .beginspel { background: #fff; }
 .spelkaart .etiket { border-color: #ffd766; color: #ffd766; margin: 0; }
 .volplek .raam { scroll-margin: 0; }
 .dinkspel .spelkaart > img { aspect-ratio: 1.12; }
 @media (min-width: 640px) { .spelkaart { border-radius: 1.6rem; } }
 .volspel > header .kaartkop { font-size: clamp(1.15rem, 5.4vw, 1.6rem); }
-.volplek .knopry { flex-wrap: nowrap; }
-.volplek .knopry .luister { padding: 0 .9rem; }
+/* Ikoonknoppies (js/ikone.js): prentjies in plaas van woorde */
+.ikoonknop { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 60px; min-height: 60px; padding: 0 .8rem; border: 3px solid var(--see); border-radius: 2rem; background: var(--wit); color: var(--see); box-shadow: 0 3px 0 rgb(18 48 71 / .22); }
+.ikoonknop:active { translate: 0 3px; box-shadow: none; }
+.ikoonknop:disabled { opacity: .35; box-shadow: none; }
+.ikoon { display: block; flex: none; width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.i-gaan, .i-hart, .i-krag { fill: currentColor; }
+.ikoonknop svg { pointer-events: none; }
+.ikoonknop.groot { min-width: 84px; min-height: 72px; padding: 0 1.4rem; border-color: var(--vloot); background: #ffd766; color: var(--vloot); }
+.ikoonknop.groot .ikoon { width: 2.6rem; height: 2.6rem; stroke-width: 2.8; }
+.ikoonknop.kyk { background: #ffd766; color: var(--vloot); }
+.sterre { display: inline-flex; justify-content: center; gap: .1rem; }
+.sterre svg, .vlakke .sterre svg { flex: none; width: clamp(1.1rem, 5vw, 1.5rem); fill: #f2ad1f; stroke: #8a5a00; stroke-width: 1.6; stroke-linejoin: round; }
+.sterre .slak { width: 2.3rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.volplek .pypry, .volplek .knopry { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .7rem; width: 100%; }
+.volplek .dinkplek, .volplek .stapplek { width: 100%; justify-items: center; }
+.volplek .teks > .groot { justify-self: center; }
+.volplek:has(.verloor) .speltaal, .volplek:has(.verloor) .wie, .volplek:has(.verloor) .pypry, .volplek:has(.verloor) .knopry { visibility: hidden; } /* die skerm sê en doen dit klaar */
+
+/* Verloor en weer probeer (js/verloor.js) */
+.meter { display: flex; align-items: center; gap: .3rem; margin-left: auto; padding: .35rem .7rem; border-radius: 1.2rem; background: var(--wit); font-weight: 700; line-height: 1; }
+.meter i { width: 1.05rem; height: 1.05rem; border: 2px solid var(--see); border-radius: 50%; background: var(--see); }
+.meter i.op { background: none; opacity: .5; }
+.meter .balkie { width: 3.6rem; height: .85rem; border-radius: 1rem; background: var(--seelig); overflow: hidden; }
+.meter .balkie b { display: block; height: 100%; border-radius: 1rem; background: var(--see); transition: width .3s; }
+.meter.min { color: #9c2f1f; }
+.meter.min i:not(.op), .meter.min .balkie b { background: #c8402c; border-color: #c8402c; }
+.volspel > header .stappe + .meter .balkie { display: none; }
+.verloor { position: absolute; inset: 0; z-index: 90; display: grid; align-content: center; justify-items: center; gap: 1.2rem; padding: 1.2rem; background: rgb(12 34 51 / .84); color: #fff; text-align: center; cursor: default; touch-action: manipulation; }
+.verloor .kaartkop { max-width: 20rem; font-size: clamp(1.25rem, 5.6vw, 1.7rem); }
+.verloor .groot { width: 96px; height: 96px; padding: 0; border-radius: 50%; border-color: #fff; }
+.verloor .groot .ikoon { width: 3.4rem; height: 3.4rem; }
+.meter .wat .ikoon { width: 1.4rem; height: 1.4rem; }
+@media (prefers-reduced-motion: no-preference) { .verloor { animation: verloorin .35s ease-out; } }
+@keyframes verloorin { from { opacity: 0; } }
+@media (max-width: 360px) { .ikoonknop { min-width: 56px; min-height: 56px; padding: 0 .5rem; } .volplek .pypry, .volplek .knopry { gap: .45rem; } .meter .balkie, .stappe + .meter .wat { display: none; } .meter { padding: .3rem .5rem; gap: .2rem; } .meter i { width: .8rem; height: .8rem; } }
 
 /* Christiaan de Wet: los figure bo-oor die prente (js/dewet.js) */
 .effek.dewet { opacity: 1; overflow: hidden; }
@@ -844,14 +869,54 @@ html.speloop { overflow: hidden; }
 .dink-soldate .volplek .raam.hoog { width: min(100%, max(13rem, calc((100dvh - 17rem) * var(--v, 1)))); border-radius: .8rem; }
 .dink-soldate .volplek .teks { padding-inline: .7rem; }
 .dink-soldate .volplek .speltaal { min-height: 2.9rem; line-height: 1.3; }
-.dink-soldate .knopry { display: flex; gap: .5rem; width: 100%; }
 .dink-soldate .knopry[hidden] { display: none; }
-.dink-soldate .knopry .luister { flex: 1 1 0; padding: 0 .4rem; color: var(--see); white-space: nowrap; }
-.dink-soldate .volgende { justify-self: stretch; background: var(--see); border-color: var(--see); }
 .dink-soldate .vlakry { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; width: 100%; }
-.dink-soldate .vlakry button { min-height: 48px; padding: .2rem; border: 2px solid var(--see); border-radius: 1.1rem; background: var(--wit); color: var(--see); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.dink-soldate .vlakry button { display: grid; place-items: center; min-height: 52px; padding: .2rem; border: 2px solid var(--see); border-radius: 1.1rem; background: var(--wit); color: var(--see); font-weight: 700; font-size: 1rem; line-height: 1.2; }
 .dink-soldate .vlakry button[aria-pressed="true"] { background: var(--see); color: #fff; }
-@media (max-width: 350px) { .dink-soldate .vlakry button { font-size: .88rem; } }
 @media (orientation: landscape) and (max-height: 640px), (min-width: 900px) {
   .dink-soldate .volplek .raam.hoog { width: min(52vw, max(13rem, calc((100dvh - 6.5rem) * var(--v, 1)))); }
+}
+
+/* Die Kruger-miljoene: die merkie by elke toneel, en los figure bo-oor die prente (js/kruger.js) */
+.merkie { display: inline-flex; align-items: center; gap: .45rem; justify-self: start; margin: 0; padding: .15rem .95rem .15rem .6rem; border-radius: 2rem; background: var(--see); color: #fff; font-size: 1.05rem; font-weight: 700; }
+.merkie svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.merkie.vertel-merk { background: #fff3d6; color: #7a4a10; box-shadow: inset 0 0 0 2px #c98f1d; }
+.merkie.besluit-merk { background: var(--vloot); }
+.effek.kruger { opacity: 1; overflow: hidden; }
+.effek.kruger .staan { position: absolute; translate: -50% -100%; opacity: 0; }
+.effek.kruger .staan.wys { opacity: 1; }
+.laag .effek.kruger .staan img { position: static; display: block; width: 100%; height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 4px 3px rgb(40 25 10 / .35)); }
+.effek.vergrootglas { z-index: 1; }
+.vergrootglas .lens { position: absolute; aspect-ratio: 300 / 537; translate: -50% -28%; pointer-events: auto; touch-action: none; cursor: grab; filter: drop-shadow(0 8px 7px rgb(20 10 0 / .45)); }
+.vergrootglas .lens.vas { cursor: grabbing; }
+.vergrootglas .ruit { position: absolute; left: 4%; top: 2.2%; width: 92%; aspect-ratio: 1; border-radius: 50%; background-repeat: no-repeat; }
+.laag .effek.vergrootglas .lens img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.effek.kruger .gat { position: absolute; overflow: hidden; }
+.effek.venster .gat { background: radial-gradient(circle at 50% 60%, #4a2c18, #120a06 85%); }
+.laag .effek.venster .gat img { left: 50%; transform: translate(-50%, 0); opacity: 0; }
+.laag .effek.venster .gat img.wys { opacity: 1; }
+.laag .effek.blinding .gat img { left: -2%; bottom: 0; width: 104%; transform: translateY(-38%); }
+.laag .effek.blinding .gat.toe img { transform: translateY(10%); }
+.raaisel .wenkplek { z-index: 2; }
+[data-beweging="aan"] .effek.blinding .gat img { transition: transform .75s cubic-bezier(.35, 0, .3, 1); }
+
+/* “Die speurtrein” (js/speurtrein.js): dieselfde raam as “Verby die soldate” */
+.dink-speurtrein .raam { background: #d2a35a; }
+.dink-speurtrein .veld { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.dink-speurtrein .veld:focus { outline: none; }
+.dink-speurtrein .veld:focus-visible { outline: 4px solid var(--koper); outline-offset: -4px; }
+.dink-speurtrein canvas { display: block; width: 100%; height: 100%; }
+.dink-speurtrein .volplek .raam.hoog { width: min(100%, max(13rem, calc((100dvh - 17.5rem) * var(--v, 1)))); border-radius: .8rem; }
+.dink-speurtrein .volplek .teks { padding-inline: .7rem; }
+.dink-speurtrein .volplek .speltaal { min-height: 2.9rem; line-height: 1.3; }
+.dink-speurtrein .knopry[hidden] { display: none; }
+.dink-speurtrein .knopry { flex-wrap: nowrap; }
+.dink-speurtrein .volplek:has(.verloor) .vlakry { visibility: hidden; }
+@media (max-height: 600px) and (orientation: portrait) { .dink-speurtrein .volplek .raam.hoog { width: max(9.8rem, calc((100dvh - 20.5rem) * var(--v, 1))); } }
+.dink-speurtrein .pyl { flex: 1 1 0; background: var(--see); color: #fff; touch-action: manipulation; }
+.dink-speurtrein .vlakry { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; width: 100%; }
+.dink-speurtrein .vlakry button { display: grid; place-items: center; min-height: 52px; padding: .2rem; border: 2px solid var(--see); border-radius: 1.1rem; background: var(--wit); color: var(--see); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.dink-speurtrein .vlakry button[aria-pressed="true"] { background: var(--see); color: #fff; }
+@media (orientation: landscape) and (max-height: 640px), (min-width: 900px) {
+  .dink-speurtrein .volplek .raam.hoog { width: min(52vw, max(13rem, calc((100dvh - 6.5rem) * var(--v, 1)))); }
 }

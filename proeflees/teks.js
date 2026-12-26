@@ -48,7 +48,9 @@ export const stukke = (deel) => [...deel.opskrif, ...deel.kort, ...deel.storie, 
 /** ’n Foon tik ' en ". Maak dit soos die res van die stories: ’n, “ en ”. */
 export function netjies(teks) {
   return teks.normalize("NFC").replace(/\r/g, "")
+    .replace(/(^|[.!?…]”? |\n|“)(?:['‘’]?N|n) (\p{L})/gu, (_, voor, l) => `${voor}’n ${l.toUpperCase()}`) // die foon maak self “N storm” aan die begin van ’n sin
     .replace(/(^|[^\p{L}\p{N}])['‘](?=n(?![\p{L}\p{N}]))/gu, "$1’")
+    .replace(/(^|[\s(“‘—–*])n(?= \p{L})/gu, "$1’n") // “kom n storm”
     .replace(/(^|[\s(“—–])'/g, "$1‘").replace(/'/g, "’")
     .replace(/(^|[\s(‘—–*])"/g, "$1“").replace(/"/g, "”")
     .replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{2,}/g, "\n\n").trim();

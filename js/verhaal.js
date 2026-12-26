@@ -4,7 +4,7 @@ import { effek } from "./effekte.js";
 import * as voorlees from "./voorlees.js";
 import { klank, klankAan, laai as laaiKlanke, speel, stil } from "./klank.js";
 import { klankskakel, klankwoord, vanself } from "./klankwoord.js";
-import { beesspel, dekspel, kyksoek, reddingspel, swemtoneel, volgordespel, vraespel } from "./speletjies.js";
+import { beeste, dekspel, kyksoek, reddingspel, swemtoneel, volgordespel, vraespel } from "./speletjies.js";
 import { leef } from "./lewend.js";
 import { hartspel } from "./hart.js";
 import { kamer } from "./kamer.js";
@@ -12,7 +12,7 @@ import { volspel } from "./volspel.js";
 import { dinkspel } from "./dinkspel.js";
 import { karossoek, oefenspel, wonder } from "./racheltjie.js";
 
-const SPELE = { kraal: beesspel, dek: dekspel, vrae: vraespel, hart: hartspel, oefening: oefenspel };
+const SPELE = { dek: dekspel, vrae: vraespel, hart: hartspel, oefening: oefenspel };
 addEventListener("beforeinstallprompt", (e) => e.preventDefault()); // geen “installeer”-balk in ’n verhaal nie; js/installeer.js doen dit
 // Tonele sonder eie effek-kode: wat ’n mens hoor as die kind die prent raak of vee.
 const RAAKKLANK = { wind: ["wind", 3.6], streel: ["runnik", 1.2], lig: ["gloei", 1] };
@@ -119,6 +119,11 @@ function luisterknop(toneel) {
   return b;
 }
 
+const MERKE = { // is dit seker, of word dit net vertel?
+  weet: "M5 12.500l4.500 4.500L19 7.500", vertel: "M4 5h16v11h-9l-4 4v-4H4zM8 10.500h.01M12 10.500h.01M16 10.500h.01", besluit: "M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.200-1.500 2.300M12 18.500h.01",
+};
+const merkie = ({ kind, text }) => el("p", { class: `merkie ${kind}-merk` }, ikoon("", MERKE[kind]), text);
+
 function maakToneel(toneel, bates, nommer, klanke) {
   const bate = bates.get(toneel.asset_id);
   const gids = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
@@ -126,6 +131,7 @@ function maakToneel(toneel, bates, nommer, klanke) {
   const kopId = `toneel-${toneel.id}`;
   const luister = luisterknop(toneel);
   const teks = el("div", { class: "teks" },
+    toneel.mark ? merkie(toneel.mark) : null,
     el("div", { class: "kopry" }, el("h2", { id: kopId, tabindex: "-1", text: toneel.title }), luister),
     el("p", { class: "skerm", text: toneel.screen_text }),
     vertelling(toneel.narration, { ...klanke, ...toneel.sounds }));
@@ -156,6 +162,11 @@ function maakToneel(toneel, bates, nommer, klanke) {
     teks.append(el("p", { class: "ontdekking", text: toneel.optional_text }));
     const soek = el("div", { class: "soekblok" }, raam, toneel.dress ? karossoek(toneel, raam, gids, kyksoek) : kyksoek(toneel, raam));
     return el("section", { id: toneel.id, class: `toneel ${toneel.id}`, "aria-labelledby": kopId }, soek, teks);
+  } else if (toneel.herd) { // geen speletjie nie: tik, en ’n koei stap kraal toe
+    const wenk = el("p", { class: "wenk", "aria-hidden": "true" });
+    vulWenk(wenk, toneel.hint);
+    raam.append(el("div", { class: "wenkplek" }, wenk, antwoord));
+    beeste(toneel, raam, gids, wenk, antwoord);
   } else if (toneel.room) {
     kamer(toneel, raam, gids);
   } else if (!toneel.effect && !toneel.swim) {
@@ -207,7 +218,7 @@ function veiligToneel(toneel, bates, nommer, klanke) {
     return maakToneel(toneel, bates, nommer, klanke);
   } catch (fout) {
     console.warn(`Toneel ${toneel.id} wys sonder sy speletjie:`, fout);
-    return maakToneel({ ...toneel, effect: null, swim: null, game: null, find: null, room: null }, bates, nommer, klanke);
+    return maakToneel({ ...toneel, effect: null, swim: null, game: null, find: null, room: null, herd: null }, bates, nommer, klanke);
   }
 }
 

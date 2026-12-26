@@ -1066,27 +1066,30 @@
             "moeilik": "Moeilik"
           },
           "pick": "Hoe moeilik?",
-          "start": "Kry jou manne en bring hulle bo uit. Moenie dat ’n soldaat jou vang nie!",
+          "start": "Kry jou manne en bring hulle bo uit!",
           "starts": {
-            "eie": "Kry jou manne. Die soldate loop net as jy loop.",
-            "moeilik": "Kry jou manne. Jaag ’n soldaat jou? Vinnig in ’n bos in!"
+            "eie": "Die soldate loop net as jy loop.",
+            "moeilik": "Jaag hulle jou? Kruip weg in ’n bos!"
           },
-          "man": "Kom saam! Nog {} manne.",
-          "man1": "Kom saam! Nog net een man.",
-          "almal": "Almal is by jou! Nou op na die bobbejaan toe.",
-          "wag": "Wag! Daar is nog {} manne.",
-          "wag1": "Wag! Daar is nog een man.",
-          "sien": "Hy sien jou! Vinnig, kruip in ’n bos weg!",
-          "gevang": "Hokaai! Die soldaat het jou. Terug na die bos toe!",
-          "veilig": "Jy is veilig in die bos. Kyk eers waar die soldate loop.",
-          "klaar": "Almal is verby die soldate! Waar ’n bobbejaan kan oor, kan ons ook oor!",
+          "man": "Kom saam! Nog {}.",
+          "man1": "Kom saam! Nog een.",
+          "almal": "Almal is hier! Nou op!",
+          "wag": "Wag! Nog {} manne.",
+          "wag1": "Wag! Nog een man.",
+          "sien": "Hy sien jou! Kruip weg!",
+          "gevang": "Hokaai! Terug bos toe!",
+          "veilig": "Kyk eers waar hulle loop.",
+          "klaar": "Almal is verby die soldate!",
           "pause": "Wag",
           "resume": "Gaan aan",
-          "paused": "Ons rus ’n bietjie.",
-          "on": "Daar gaan ons weer!",
+          "paused": "Ons rus.",
+          "on": "Daar gaan ons!",
           "restart": "Begin oor",
           "mountain": "Nuwe berg",
-          "another": "Nog ’n berg"
+          "another": "Nog ’n berg",
+          "chances": "Kanse oor: {}",
+          "lost": "Drie keer gevang! Kyk eers hoe hulle loop.",
+          "retry": "Probeer weer"
         }
       }
     },
@@ -1298,7 +1301,7 @@
     "Piet de Wet het in Julie 1900 oorgegee, omtrent ’n maand voor die tog oor die berg. Hy het gedink die oorlog is verlore en dat dit net meer ellende oor die mense sou bring. In Januarie 1901 het hy Christiaan in ’n ope brief gevra om op te hou. Later het hy gehelp om Boere te werf wat aan die Britse kant geveg het. Vir Christiaan was dit verraad, en die broers is nooit versoen nie. Die storie sê dit was verkeerd. Met ouer kinders kan julle praat oor hoekom Piet dit gedoen het, en wat hy anders kon doen.",
     "Die Britse soldate is nie die “slegtes” nie. Hulle was ook ver van die huis af. As ’n kind vra hoekom hulle geveg het, kan julle sê: “Die Boere wou hulle eie lande regeer, en Brittanje wou daar baas wees.”",
     "Die oorlog was baie swaarder as hierdie een dag. Plase is afgebrand, en duisende Boere- en swart mense, meestal kinders, is in kampe dood. Dit is nie in die storie nie, maar ouer kinders kan daarvoor reg wees.",
-    "Die speletjie is opsioneel en ’n kind kan nie verloor nie. Dit is uitgedink: in die ware verhaal het die soldate nie teen die berg agternagekom nie.",
+    "Die speletjie is opsioneel. Vang die soldate jou drie keer, begin jy weer onder teen die berg. Dit is uitgedink: in die ware verhaal het die soldate nie teen die berg agternagekom nie.",
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die prente is met KI gemaak. Ons weet nie hoe die man by die hut of Adriaan regtig gelyk het nie."
   ],

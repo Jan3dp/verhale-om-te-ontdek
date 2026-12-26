@@ -2,7 +2,17 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "van-hunks",
-  "recordings": ["wind", "stamp", "poef", "paf", "uche", "me", "pfff", "boems", "fladder"],
+  "recordings": [
+    "wind",
+    "stamp",
+    "poef",
+    "paf",
+    "uche",
+    "me",
+    "pfff",
+    "boems",
+    "fladder"
+  ],
   "title": "Van Hunks",
   "subtitle": "’n Ou storie oor ’n berg se tafeldoek",
   "kind_label": "Ou storie",
@@ -681,7 +691,7 @@
         "title": "Groter as joune!",
         "safety": null,
         "words": {
-          "start": "Wie blaas die grootste wolk? Kies hoe moeilik jy dit wil hê.",
+          "start": "Wie blaas die grootste wolk?",
           "pick": "Kies hoe moeilik",
           "levels": {
             "maklik": "Maklik",
@@ -689,9 +699,9 @@
             "moeilik": "Moeilik"
           },
           "begin": {
-            "maklik": "Vee oor die lug. Jy is die wind! Twee eenderse wolke word een groter wolk.",
-            "medium": "Tafelberg staan in die pad. Kyk waar die wolke gaan stop.",
-            "moeilik": "Hierdie lug is klein. Dink eers, en waai dan."
+            "maklik": "Vee oor die lug. Twee eenderse wolke word een!",
+            "medium": "Pasop vir Tafelberg!",
+            "moeilik": "Klein lug! Dink eers."
           },
           "clouds": [
             "’n skaap",
@@ -722,19 +732,22 @@
           "row": "Ry {}",
           "mountain": "berg",
           "empty": "leeg",
-          "stuck": "Soontoe kan niks skuif nie. Probeer ’n ander kant.",
+          "stuck": "Probeer ’n ander kant.",
           "puff": "Poef!",
           "paff": "Paf!",
-          "bigger": "’n Wolk so groot soos {}!",
+          "bigger": "So groot soos {}!",
           "merged": "Twee word een: {}.",
-          "full": "Die lug is propvol! Van Hunks se neus kriewel …",
+          "full": "Die lug is vol! Sy neus kriewel …",
           "cough": "Uche, uche!",
-          "cleared": "Uche, uche! Daar waai die klein wolkies weg. Nou is daar weer plek.",
-          "undone": "Een terug. Dink weer!",
+          "cleared": "Uche! Nou is daar weer plek.",
+          "undone": "Dink weer!",
           "hundred": "Honderd wolkolifante vul die hele lug.",
-          "done": "POEF! Honderd olifante! Nou is daar genoeg wolk vir ’n tafeldoek.",
+          "done": "POEF! Honderd olifante!",
           "harder": "Moeiliker: {}",
-          "again": "Speel weer"
+          "again": "Speel weer",
+          "coughs": "Hoeste oor: {}",
+          "lost": "Die lug is vol! Die vreemdeling wen.",
+          "retry": "Probeer weer"
         }
       }
     },
@@ -935,7 +948,7 @@
     "Die storie is waarskynlik nie so oud soos mense dink nie. Die oudste Kaapse weergawe wat ons ken, is deur Ian Colvin geskryf en het in 1909 verskyn. Dit lyk of hy by ’n Engelse gedig geleen het.",
     "Colvin sê sy storie kom van ’n ou Maleise verteller in die Kaap. Navorsers betwyfel dit. In sy weergawe het Van Hunks ook slawe. Ons laat dit uit die kinderstorie, maar steek dit nie vir jou weg nie.",
     "Sommige mense sê Duiwelspiek het sy naam by hierdie storie gekry. Dit klop waarskynlik nie, want die naam is ouer as die storie.",
-    "Die speletjies is opsioneel en ’n kind kan nie verloor nie.",
+    "Die speletjies is opsioneel. ’n Kind kan verloor en dan dadelik weer probeer.",
     "“Groter as joune!” is ’n dinkspeletjie: die kind is die wind en waai eenderse wolke teen mekaar. Een speletjie kan ’n rukkie duur. Julle kan enige tyd ophou.",
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die klanke en die verteltrant is ons s’n. Die prente is met KI gemaak."

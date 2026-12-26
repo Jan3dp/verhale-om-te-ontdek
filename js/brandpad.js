@@ -1,12 +1,15 @@
 // “Pad deur die branders”: vind die pad na die skip en weer terug. Strome dra die perd saam, rotse keer hom.
-// Niks kan verkeerd loop nie: ’n tree terug kan altyd, en daar is geen tyd, punte of straf nie.
+// Elke slag, ook ’n tree terug, vat krag. Is Vonk se krag op voor almal veilig is, rus hy en begin dieselfde bord oor. Niemand verdrink nie.
 import { el } from "./gedeel.js";
 import { klank, speel } from "./klank.js";
 import { BORDE } from "./borde.js";
 import { D, KANTE, kortste, lees, swem } from "./reels.js";
+import { ikoonknop, sterre } from "./ikone.js";
+import { meter, verloor } from "./verloor.js";
 
 const ORDE = Object.keys(BORDE);
 const B = 640, H = 894, BO = 30, HOOG = 830, X0 = 12, Y0 = 200, BREED = 616; // die bord se plek op die geskilderde see
+const EKSTRA = { maklik: 5, medium: 5, moeilik: 6 }; // slae bo die kortste pad heen en terug
 const HOEK = { "^": -90, ">": 0, v: 90, "<": 180 };
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
 const wag = (ms) => new Promise((k) => setTimeout(k, ms));
@@ -26,9 +29,11 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
   plek.append(ry);
   let nouTaal = "";
   const knop = (teks, doen, klas = "luister") => { const k = el("button", { class: klas, type: "button", text: teks }); k.addEventListener("click", doen); return k; };
-  const terugKnop = knop(W.terug, () => terug()), helpKnop = knop(W.help, () => wenk());
+  const terugKnop = ikoonknop("terug", W.terug, () => terug()), helpKnop = ikoonknop("help", W.help, () => wenk());
 
   let b, n, s, vlak, nr = {}, spore, been, besig = false, klaar = false, svg, perd, greep, kyk = 1, beurt = 0;
+  let krag = 0, haalWeg = null;
+  const tel = meter({ raam, plek, label: W.strength, ikoon: "krag" });
   const X = (c) => X0 + s * ((c % n) + 0.5), Y = (c) => Y0 + s * (Math.floor(c / n) + 0.5);
   const hier = () => spore.at(-1).na;
   const sê = (t) => { nouTaal = t; wysTaal(t); };
@@ -37,11 +42,14 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
 
   function kies(ev) {
     beurt++;
+    haalWeg?.();
+    tel.weg();
     besig = klaar = false;
-    const knoppe = el("div", { class: "vlakke", role: "group", "aria-label": W.kies }, ...ORDE.map((v) => {
+    const knoppe = el("div", { class: "vlakke", role: "group", "aria-label": W.kies }, ...ORDE.map((v, i) => {
       const k = knop("", () => begin(v), "vlak");
       k.innerHTML = prentjie(BORDE[v][0]);
-      k.append(W.vlakke[v]);
+      k.setAttribute("aria-label", W.vlakke[v]);
+      k.append(sterre(i + 1));
       return k;
     }));
     raam.replaceChildren(el("img", { class: "agter", src: `${adres("branders")}`, alt: "Tafelbaai in die storm, met die houtskip op die see.", width: 1180, height: 1648 }), knoppe);
@@ -52,17 +60,21 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
 
   function begin(v, dieselfde) {
     beurt++;
+    haalWeg?.();
     vlak = v;
     if (!dieselfde) nr[v] = nr[v] === undefined ? 0 : (nr[v] + 1) % BORDE[v].length;
     b = lees(BORDE[v][nr[v]]);
     n = b.n;
     s = BREED / n;
+    krag = kortste(b, b.strand, b.skip).length + kortste(b, b.skip, b.strand).length + EKSTRA[v];
+    tel.begin(krag);
     besig = klaar = false;
     been = "heen";
     spore = [{ na: b.strand, deur: [b.strand] }];
     kyk = -1;
+    helpKnop.disabled = false;
     teken();
-    ry.replaceChildren(terugKnop, helpKnop, knop(W.oor, () => begin(vlak, true)), knop(W.ander, kies));
+    ry.replaceChildren(terugKnop, helpKnop, ikoonknop("oor", W.oor, () => begin(vlak, true)), ikoonknop("vlak", W.ander, kies));
     sê(W.begin);
     wys();
     svg.focus({ preventScroll: true });
@@ -179,6 +191,7 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
       return false;
     }
     besig = true;
+    tel.stel(krag -= 1);
     if (D[k][1]) kyk = D[k][1];
     const van = hier(), ou = spore.findIndex((x) => x.na === u.na);
     const roete = [van, ...u.deur];
@@ -193,9 +206,19 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
     if (my !== beurt) return false;
     besig = false;
     if (hier() === doel()) { aangekom(); return u.deur.length === 1; }
+    if (krag <= 0) { moeg(); return false; }
     sê(u.deur.length > 1 ? W.stroom : spore.length === 2 && been === "heen" ? W.weg : nouTaal === W.begin || Object.values([W.teen, W.rots, W.rand, W.wenk, W.vas, W.stroom]).includes(nouTaal) ? W.weg : nouTaal);
     wys();
     return u.deur.length === 1;
+  }
+
+  function moeg() {
+    klaar = true;
+    terugKnop.disabled = helpKnop.disabled = true;
+    sê(W.lost);
+    wys();
+    terugKnop.disabled = true;
+    haalWeg = verloor({ raam, teks: W.lost, knop: W.retry, weer: () => begin(vlak, true) });
   }
 
   function aangekom() {
@@ -205,8 +228,9 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
       spore = [{ na: b.skip, deur: [b.skip] }];
       kyk = 1;
       plaas(X(b.skip), Y(b.skip));
-      sê(W.skip);
       klank.vind();
+      if (krag <= 0) return moeg();
+      sê(W.skip);
     } else {
       klaar = true;
       kyk = -1;
@@ -215,7 +239,7 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
       raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
       klank.helder();
       const volgende = ORDE[ORDE.indexOf(vlak) + 1];
-      ry.replaceChildren(...[knop(W.nog, () => begin(vlak), "groot"), volgende && knop(`${W.hoër} ${W.vlakke[volgende].toLowerCase()}`, () => begin(volgende)), knop(W.ander, kies)].filter(Boolean));
+      ry.replaceChildren(...[volgende && ikoonknop("volgende", `${W.hoër} ${W.vlakke[volgende].toLowerCase()}`, () => begin(volgende), "groot", ORDE.indexOf(volgende) + 1), ikoonknop("oor", W.nog, () => begin(vlak), volgende ? "" : "groot"), ikoonknop("vlak", W.ander, kies)].filter(Boolean));
     }
     wys();
   }
@@ -224,11 +248,13 @@ export function brandpad({ W, raam, plek, adres, sê: wysTaal }) {
     if (besig || klaar || spore.length < 2) return;
     const my = beurt, laaste = spore.pop();
     besig = true;
+    tel.stel(krag -= 1);
     wys();
     klank.klik();
     await reis([...laaste.deur].reverse().concat(hier()), true);
     if (my !== beurt) return;
     besig = false;
+    if (krag <= 0) return moeg();
     sê(been === "heen" ? W.begin : W.skip);
     wys();
   }

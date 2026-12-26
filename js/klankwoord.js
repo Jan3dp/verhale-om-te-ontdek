@@ -7,7 +7,7 @@ import { gereed, klankAan, magVanself, speel, stelKlank, stil } from "./klank.js
 const WOORDE = {
   doef: "hart", klop: "klop", moe: "moe", woeeee: "wind", sjoe: "sjoe", plof: "brander", plas: "plas", fwieeee: "ketel",
   boem: "boem", krrraak: "kraak", stamp: "stamp", boems: "boems", poef: "poef", paf: "paf", uche: "uche", pfff: "pfff",
-  krap: "krap", wapper: "fladder", ritsel: "ritsel", woesj: "woesj", zap: "zap", kletter: "hoef",
+  krap: "krap", wapper: "fladder", ritsel: "ritsel", woesj: "woesj", zap: "zap", kletter: "hoef", tjoef: "tjoef",
 };
 
 /** “Poef! Paf! Uche, uche!” word [[poef, 1], [paf, 1], [uche, 1], [uche, 1]]; “doef-doef” word [[hart, 2]]. */

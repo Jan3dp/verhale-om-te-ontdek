@@ -8,7 +8,15 @@
     10
   ],
   "story_id": "wolraad-woltemade",
-  "recordings": ["wind", "brander", "boem", "kraak", "klop", "plas", "runnik"],
+  "recordings": [
+    "wind",
+    "brander",
+    "boem",
+    "kraak",
+    "klop",
+    "plas",
+    "runnik"
+  ],
   "title": "Wolraad Woltemade",
   "subtitle": "’n Man, ’n perd en ’n dapper redding",
   "route": "/verhale/wolraad-woltemade/",
@@ -665,24 +673,24 @@
         "text": "Vind die pad na die skip, en weer terug.",
         "label": "Dinkspeletjie",
         "title": "Pad deur die branders",
-        "safety": "Dit is net ’n speletjie. By regte water roep ons ’n grootmens.",
+        "safety": "Net ’n speletjie. By regte water roep ons ’n grootmens.",
         "words": {
-          "kies": "Kies eers: maklik, medium of moeilik?",
+          "kies": "Kies jou see.",
           "vlakke": {
             "maklik": "Maklik",
             "medium": "Medium",
             "moeilik": "Moeilik"
           },
-          "begin": "Help Wolraad en Vonk na die skip toe. Trek Vonk met jou vinger.",
-          "weg": "Mooi! Kyk waar die strome jou kan help.",
-          "stroom": "Sjoe! Die stroom dra Vonk saam.",
-          "teen": "Die stroom is te sterk. Vonk kan nie daarteen swem nie.",
+          "begin": "Swem na die skip! Elke slag vat krag.",
+          "weg": "Mooi! Gebruik die strome.",
+          "stroom": "Sjoe! Die stroom dra Vonk.",
+          "teen": "Die stroom is te sterk!",
           "rots": "’n Rots! Kies ’n ander pad.",
-          "rand": "Bly tussen die strand en die skip.",
-          "skip": "Twee mense hou vas! Nou terug strand toe. Pas op: die strome stoot nog dieselfde kant toe.",
-          "klaar": "Twee mense is veilig. Jy het die pad heen én terug gevind!",
-          "wenk": "Probeer hierdie kant toe.",
-          "vas": "Van hier af is daar nie ’n pad nie. Gaan ’n tree terug.",
+          "rand": "Bly in die water.",
+          "skip": "Twee mense hou vas! Terug strand toe.",
+          "klaar": "Twee mense is veilig!",
+          "wenk": "Hierheen!",
+          "vas": "Geen pad nie. Gaan ’n tree terug.",
           "terug": "Tree terug",
           "help": "Help my",
           "oor": "Begin oor",
@@ -690,7 +698,10 @@
           "nog": "Nog ’n pad",
           "hoër": "Probeer",
           "bord": "Die see met strome en rotse. Gebruik die pyltjies op die sleutelbord om te swem.",
-          "start": "Kies eers: maklik, medium of moeilik?"
+          "start": "Kies jou see.",
+          "strength": "Vonk se krag: {}",
+          "lost": "Vonk is moeg. Hy rus eers.",
+          "retry": "Probeer weer"
         }
       }
     },
@@ -717,7 +728,10 @@
       },
       "alt": "Tafelbaai met die houtskip op die see en die strand reg voor.",
       "game": {
-        "full": {"title": "Swem na die skip", "text": "Help Wolraad en Vonk om die mense te gaan haal."},
+        "full": {
+          "title": "Swem na die skip",
+          "text": "Help Wolraad en Vonk om die mense te gaan haal."
+        },
         "figure": "ruiter-los",
         "people": "matrose-los",
         "trips": 7,
@@ -962,7 +976,7 @@
     "Die woorde met klank, soos “Woeeee!” en “Boem!”, is daar om saam te maak. Die gebeure kom uit ons bronne; die klanke en die verteltrant is ons s’n.",
     "Die bronne verskil oor party dinge: of die perd geleen was, en of die mense aan ’n tou of aan die perd vasgehou het.",
     "By die laaste rit was die mense op die skip baie bang, en te veel van hulle het gelyk by die perd hulp gesoek. Dit was niemand se skuld nie. Sommige hervertellings noem ses mense, maar ons kon nie dié getal bevestig nie.",
-    "Die speletjies is opsioneel. In die reddingspeletjie bring die kind altyd sewe keer twee mense terug, soos in die bekende verslag. Die golwe word elke keer groter en die perd swem stadiger, sodat ’n kind kan voel hoe moeg hulle raak. ’n Kind kan nie verloor nie, en die hartseer slot kom nie in daardie speletjie voor nie.",
+    "Die speletjies is opsioneel. In die reddingspeletjie bring die kind altyd sewe keer twee mense terug, soos in die bekende verslag. Die golwe word elke keer groter en die perd swem stadiger, sodat ’n kind kan voel hoe moeg hulle raak. In daardie een kan ’n kind nie verloor nie, en die hartseer slot kom nie daarin voor nie. In “Red almal” kan Vonk se krag opraak. Dan rus hy op die strand en probeer julle weer.",
     "“Pad deur die branders” is ’n dinkspeletjie: die kind soek ’n pad vir Vonk deur strome en rotse, na die skip en terug. Dit is ons eie raaisel. Die plek van die strome en rotse is versin.",
     "By die hartseer einde kan ’n kind ’n lantern op die strand neersit. Dit is ons eie manier om te onthou; dit kom nie uit die bronne nie. Julle kan ook net stil saam kyk.",
     "Die prente is kunstenaarsindrukke wat met KI gemaak is. Ons weet nie presies hoe Wolraad, die perd of die skip gelyk het nie.",

@@ -1,4 +1,4 @@
-// Dinkspeletjies: ’n eie blok ná ’n toneel (`think` in die JSON). Alles is opsioneel, sonder tyd, punte of straf.
+// Dinkspeletjies: ’n eie blok ná ’n toneel (`think` in die JSON). Alles is opsioneel. ’n Kind kan verloor (js/verloor.js) en dan dadelik weer probeer.
 // Woorde staan in die JSON. In die storie staan net ’n kaart; die speletjie maak oor die hele skerm oop (js/volspel.js) en word eers dan gebou.
 import { el } from "./gedeel.js";
 import { brandpad } from "./brandpad.js";
@@ -6,11 +6,12 @@ import { stil } from "./klank.js";
 import { kraalmuur } from "./kraalmuur.js";
 import { padoop } from "./padoop.js";
 import { soldate } from "./soldate.js";
+import { speurtrein } from "./speurtrein.js";
 import { volspel } from "./volspel.js";
 import * as voorlees from "./voorlees.js";
 import { wolkspel } from "./wolkspel.js";
 
-const SPELE = { brandpad: [brandpad, 640 / 830], wolke: [wolkspel, 900 / 1120], kraalmuur: [kraalmuur, 1], padoop: [padoop, 400 / 562], soldate: [soldate, 9 / 13] };
+const SPELE = { brandpad: [brandpad, 640 / 830], wolke: [wolkspel, 900 / 1120], kraalmuur: [kraalmuur, 1], padoop: [padoop, 400 / 562], soldate: [soldate, 9 / 13], speurtrein: [speurtrein, 9 / 13] };
 const LUISTER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
 
 /** prent: die toneel se prent, vir die kaart in die storie. woorde: ander knoppiewoorde vir js/volspel.js. */

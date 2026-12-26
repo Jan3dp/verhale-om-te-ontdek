@@ -1,9 +1,11 @@
 // “Verby die soldate”: De Wet ry deur die paadjies teen die berg, kry sy manne en bring hulle bo uit.
-// ’n Soldaat vang jou net as hy by jou uitkom. Dan gaan jy terug na die laaste bos, en jy hou al jou manne. Geen tyd, punte of straf nie.
+// ’n Soldaat vang jou net as hy by jou uitkom. Dan gaan jy terug na die laaste bos, en jy hou al jou manne. Die derde keer is dit verby en begin dieselfde berg van voor af.
 // Die berge (soldateberge.js) is vooraf gemaak en getoets met gereedskap/christiaan-de-wet/2_berge.js: elkeen kan altyd klaargemaak word.
 import { el } from "./gedeel.js";
 import { klank } from "./klank.js";
 import { BERGE } from "./soldateberge.js";
+import { ikoonknop, stelIkoon, sterre } from "./ikone.js";
+import { meter, verloor } from "./verloor.js";
 
 // k, r: kolomme en rye. loop, sold: blokkies per sekonde. eie: die soldate loop net as jy loop. volg, sien: hoe vinnig ’n soldaat jaag en hoe ver hy kyk.
 export const VLAKKE = {
@@ -12,6 +14,7 @@ export const VLAKKE = {
   medium: { berge: "medium", k: 11, r: 15, loop: 3.4, sold: 1.8, sien: 2 },
   moeilik: { berge: "moeilik", k: 11, r: 15, loop: 3.8, sold: 1.9, sien: 4, volg: 2.9 },
 };
+export const KANSE = 3;
 const D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
 
@@ -33,7 +36,7 @@ export function maakSpel(vlak, b, sê = () => {}, hoor = () => {}) {
   function sig(c, d, ver) { const uit = [c]; for (let i = 0; i < ver; i++) { c = stapNa(c, d); if (c < 0 || bosse.has(c)) break; uit.push(c); } return uit; }
 
   const s = { v, k, r, oop, bosse, einde: b.einde, XY, roete, c: b.begin, n: b.begin, p: 0, d: 0, kant: 1, wil: -1, pad: [], spoor: [XY(b.begin)], bos: b.begin,
-    manne: b.manne.map((c, i) => ({ c, by: 0, i })), klaar: false, pouse: false, terug: 0, stil: 0, gevang: 0, loop: 0,
+    manne: b.manne.map((c, i) => ({ c, by: 0, i })), klaar: false, verloor: false, pouse: false, terug: 0, stil: 0, gevang: 0, loop: 0,
     wagte: b.wagte.map((w) => ({ w, i: 0, op: 1, c: w[0], n: w[0], p: 0, d: rigting(w[0], w[1]), kant: 1, rus: 0, agter: 0, tuis: null })) };
   const plek = (o) => { const [x, y] = XY(o.c), [a, e] = XY(o.n); return [x + (a - x) * o.p, y + (e - y) * o.p]; };
   const oorManne = () => s.manne.filter((m) => !m.by).length;
@@ -119,9 +122,10 @@ export function maakSpel(vlak, b, sê = () => {}, hoor = () => {}) {
   }
   function stap(dt) {
     s.loop = 0;
-    if (s.pouse || s.klaar) return;
+    if (s.pouse || s.klaar || s.verloor) return;
     if (s.terug > 0) {
       s.terug -= dt;
+      if (s.terug <= 0 && s.gevang >= KANSE) { s.verloor = true; sê("verloor"); return; }
       if (s.terug <= 0) {
         s.c = s.n = s.bos;
         s.p = 0;
@@ -154,7 +158,7 @@ export function maakSpel(vlak, b, sê = () => {}, hoor = () => {}) {
     if (!v.eie || geloop) for (const w of s.wagte) loopWag(w, dt);
     if (!s.klaar) gesien();
   }
-  const kan = () => !(s.klaar || s.pouse || s.terug > 0);
+  const kan = () => !(s.klaar || s.verloor || s.pouse || s.terug > 0);
   return Object.assign(s, {
     stap, plek, oorManne,
     vee(d) { if (kan()) { s.pad = []; s.wil = d; } },
@@ -178,8 +182,15 @@ export function soldate({ W: T_, raam, plek: onder, adres, sê }) {
   raam.replaceChildren(veld);
   let vlak = beweeg() ? "maklik" : "eie", s, berg, B = 0, H = 0, t = 0, agter = null, tyd = 0;
   const nommer = {}, P = {};
+  const tel = meter({ raam, plek: onder, label: T_.chances });
+  let haalWeg = null;
 
   const praat = (sleutel, n) => {
+    if (sleutel === "gevang") tel.stel(KANSE - s.gevang);
+    if (sleutel === "verloor") {
+      haalWeg = verloor({ raam, teks: T_.lost, knop: T_.retry, weer: () => { begin(); veld.focus({ preventScroll: true }); } });
+      return sê(T_.lost);
+    }
     if (sleutel === "man" || sleutel === "wag") return sê(n === 1 ? T_[`${sleutel}1`] : T_[sleutel].replace("{}", n));
     sê(T_[sleutel]);
     if (sleutel === "klaar") raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
@@ -187,13 +198,13 @@ export function soldate({ W: T_, raam, plek: onder, adres, sê }) {
   const hoor = (n) => { const [naam, krag] = KLANK[n]; klank[naam](krag); };
 
   // ---- Knoppies ----
-  const knop = (klas, teks, doen) => { const b = el("button", { class: klas, type: "button", text: teks }); b.addEventListener("click", doen); return b; };
-  const wag = knop("luister", T_.pause, () => stelPouse(!s.pouse));
-  const nog = knop("groot volgende", T_.another, () => { nuweBerg(); veld.focus({ preventScroll: true }); });
-  const oorknop = knop("luister", T_.restart, begin);
-  const nuut = knop("luister", T_.mountain, nuweBerg);
-  const vlakke = Object.keys(VLAKKE).map((n) => {
-    const b = knop("", T_.levels[n], () => { vlak = n; nuweBerg(); });
+  const wag = ikoonknop("wag", T_.pause, () => stelPouse(!s.pouse));
+  const nog = ikoonknop("volgende", T_.another, () => { nuweBerg(); veld.focus({ preventScroll: true }); }, "groot");
+  const oorknop = ikoonknop("oor", T_.restart, () => begin());
+  const nuut = ikoonknop("nuut", T_.mountain, nuweBerg);
+  const vlakke = Object.keys(VLAKKE).map((n, i) => {
+    const b = el("button", { type: "button", "aria-label": T_.levels[n], title: T_.levels[n] }, sterre(i));
+    b.addEventListener("click", () => { vlak = n; nuweBerg(); });
     b.dataset.vlak = n;
     return b;
   });
@@ -201,9 +212,9 @@ export function soldate({ W: T_, raam, plek: onder, adres, sê }) {
   onder.append(nog, ry, el("div", { class: "vlakry", role: "group", "aria-label": T_.pick }, ...vlakke));
 
   function stelPouse(aan) {
-    if (s.klaar) return;
+    if (s.klaar || s.verloor) return;
     s.pouse = aan;
-    wag.textContent = aan ? T_.resume : T_.pause;
+    stelIkoon(wag, aan ? "gaan" : "wag", aan ? T_.resume : T_.pause);
     sê(aan ? T_.paused : T_.on);
   }
   function nuweBerg() {
@@ -213,10 +224,12 @@ export function soldate({ W: T_, raam, plek: onder, adres, sê }) {
     begin();
   }
   function begin() {
+    haalWeg?.();
     s = maakSpel(vlak, berg, praat, hoor);
+    tel.begin(KANSE);
     veld.spel = s; // vir toetse
     vlakke.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vlak === vlak)));
-    wag.textContent = T_.pause;
+    stelIkoon(wag, "wag", T_.pause);
     nog.hidden = true;
     ry.hidden = false;
     raam.style.aspectRatio = `${s.k} / ${s.r}`;

@@ -2,7 +2,17 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "japie-greyling",
-  "recordings": ["ketel", "perde", "runnik", "ritsel", "blaai", "kraak", "stamp", "skrop", "plas"],
+  "recordings": [
+    "ketel",
+    "perde",
+    "runnik",
+    "ritsel",
+    "blaai",
+    "kraak",
+    "stamp",
+    "skrop",
+    "plas"
+  ],
   "sounds": {
     "doef": "perde"
   },
@@ -672,14 +682,17 @@
             "vate": "Twee vate",
             "trog": "Die watertrog"
           },
-          "start": "Maak die pad oop vir Pa!",
-          "show": "Kyk, so skuif jy dit.",
-          "blocked": "Die perd wil loop, maar daar is goed in die pad!",
-          "stuck": "Dit sit vas. Skuif eers iets anders.",
-          "done": "Die pad is oop! Doef-doef, daar gaan Pa!",
+          "start": "Maak die pad oop vir Pa! Die ruiters kom nader.",
+          "show": "Kyk, so.",
+          "blocked": "Daar is goed in die pad!",
+          "stuck": "Dit sit vas.",
+          "done": "Die pad is oop! Daar gaan Pa!",
           "help": "Wys my",
           "restart": "Begin oor",
-          "another": "Nog een"
+          "another": "Nog een",
+          "moves": "Skuiwe oor: {}",
+          "lost": "Die ruiters is te naby!",
+          "retry": "Probeer weer"
         }
       }
     },
@@ -1069,7 +1082,7 @@
     "Die woorde in die boek is Seely s’n, uit Fear, and Be Slain (1931). Ons het dit self vertaal. In Engels: “Then I saw one of the most beautiful things that I have ever seen in my life.” “He lifted his head, looked me straight in the face, put his hands behind his back, and said in a loud clear voice, ‘Ich sall ne sag.’” “Nothing on earth would have induced me to hurt a hair on the head of this gallant lad.” “As long as I live I shall never forget that wonderful moment …” Ons het die woorde op die Greyling-familie se webblad gelees, nie in die boek self nie. Party sinne gaan in die boek nog verder.",
     "Japie het ’n geheim bewaar om ander te beskerm. ’n Kind moet ook weet dat ’n geheim wat hom bang maak of seermaak, altyd vertel mag word. Daarom eindig die storie daarmee. Kinders in Suid-Afrika kan Childline gratis bel by 116.",
     "Volgens een bron het Japie gevra dat sy storie nooit as propaganda teen die Britte gebruik word nie. Ons probeer dit so vertel.",
-    "Die speletjies is opsioneel en ’n kind kan nie verloor nie. By die muur is daar geen speletjie nie, net ’n uitnodiging om soos Japie te staan. Slaan dit gerus oor.",
+    "Die speletjies is opsioneel. ’n Kind kan verloor en dan dadelik weer probeer. By die muur is daar geen speletjie nie, net ’n uitnodiging om soos Japie te staan. Slaan dit gerus oor.",
     "Die bronne vertel dat Japie se pa en twee ander ruiters net betyds weggejaag het. Dat die werf vol goed gestaan het, het ons vir “Maak die pad oop!” uitgedink. Kyk gerus eers of jou kind dit sonder hulp regkry.",
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die klanke en die verteltrant is ons s’n. Die prente is met KI gemaak. Ons weet nie hoe Japie, die kaptein of die huis regtig gelyk het nie."

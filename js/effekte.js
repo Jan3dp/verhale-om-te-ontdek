@@ -3,6 +3,7 @@
 import { klank, speel as laatHoor } from "./klank.js";
 import { ontleed } from "./klankwoord.js";
 import { bobbejaan, bosse, geenpad, gladdeklip, langgesig } from "./dewet.js";
+import { blinding, groei, kissies, trein, venster, vergrootglas, word } from "./kruger.js";
 import { harte, klop, masjien } from "./hart.js";
 import { spoor } from "./racheltjie.js";
 import { lantern } from "./wolraad.js";
@@ -348,6 +349,7 @@ function boek(e, { pages, by, next, last, closed }) {
 const EFFEKTE = {
   lig: () => maak("div", "warmlig"), sneeu, spoor: (toneel, gids) => spoor(toneel, gids, sneeu), gloei, wedstryd, mis, hoewe, fluister, pakkie, klop, masjien, harte, lantern,
   geenpad, bobbejaan, langgesig, bosse, gladdeklip,
+  vergrootglas, kissies, trein, venster, blinding, groei, word,
   rookweg: komEnGaan("rookweg", "waai", "groei", () => laatHoor([["wind"], ["poef"]], { lyn: "raak" })),
   hoedrol: komEnGaan("hoedrol", "rol", "terug", () => klank.rol()),
 };

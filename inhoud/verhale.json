@@ -55,6 +55,15 @@
       "route": "/verhale/christiaan-de-wet/",
       "badge": "beelde/christiaan-de-wet/kenteken_christiaan.webp",
       "badge_alt": "Christiaan de Wet met sy perd"
+    },
+    {
+      "id": "kruger-miljoene",
+      "title": "Die Kruger-miljoene",
+      "subtitle": "Is daar regtig ’n skat goud weggesteek?",
+      "label": "Ware verhaal",
+      "route": "/verhale/kruger-miljoene/",
+      "badge": "beelde/kruger-miljoene/kenteken_kruger.webp",
+      "badge_alt": "Oom Paul Kruger met sy hoed"
     }
   ]
 }

@@ -9,6 +9,8 @@ Almal is gesny, sterker of sagter gemaak, en party is stadiger gemaak of saamgev
 | sjoe1 | felix.blume, [freesound 217506](https://freesound.org/people/felix.blume/sounds/217506/), via [Blanket](https://github.com/rafaelmardojai/blanket) | CC0 |
 | boem1, plas1-2, kraak1, poef1, paf1, uche1, skrop1, ritsel1, blaai1 | [CC0 Public Domain Sounds](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds), via Robj1925/free-sfx-library | CC0 1.0 |
 | hoef1-2 | [BigSoundBank 0496](https://bigsoundbank.com/horse-steps-on-concrete-s0496.html): ’n perd stap op beton. Los trappe is nader aan mekaar gesit (gereedskap/klanke/hoef.py) | CC0 |
+| trein1, tjoef1, fluit1 | [BigSoundBank 3009](https://bigsoundbank.com/steam-locomotive-passage-s3009.html): ’n regte stoomtrein ry verby en fluit | CC0 |
+| blinding1-2 | BigSoundBank [2472](https://bigsoundbank.com/manual-roller-shutter-closing-in-1-s2472.html) en [2469](https://bigsoundbank.com/manual-roller-shutter-opening-int--s2469.html): ’n rolblinding gaan toe en oop | CC0 |
 | runnik1 | GoodListener, [freesound 322445](https://freesound.org/people/GoodListener/sounds/322445/), via [VoxeLibre](https://github.com/VoxeLibre/VoxeLibre) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | me1 | Blender Foundation, via [VoxeLibre](https://github.com/VoxeLibre/VoxeLibre); hoër gemaak | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | ketel1 | [CC0 Public Domain Sounds](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds): ’n skuiffluitjie, via Robj1925/free-sfx-library | CC0 1.0 |

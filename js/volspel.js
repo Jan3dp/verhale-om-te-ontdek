@@ -3,12 +3,13 @@
 // Ons gebruik ’n laag oor die bladsy (<dialog>), nie die blaaier se eie volskerm nie: dié werk nie op ’n iPhone nie.
 // ’n Speletjie sê hy is klaar met: element.dispatchEvent(new Event("spelklaar", { bubbles: true })).
 import { el } from "./gedeel.js";
+import { ikoonknop } from "./ikone.js";
 
 const KRUIS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const SPEEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg>';
 let tel = 0;
 
-const WOORDE = { begin: "Begin", resume: "Speel verder", again: "Speel weer", back: "Terug na die storie", close: "Maak toe" };
+const WOORDE = { begin: "Speel", resume: "Speel", again: "Speel", back: "Terug na die storie", close: "Maak toe" };
 
 /** woorde: { title, text } en, as dit anders moet wees, die ander in WOORDE. opskrif: die kaart kry ’n eie h2 met hierdie id.
  *  eers() bou die speletjie die eerste keer dat dit oopgaan; gee dit false terug, gaan die laag weer toe.
@@ -24,7 +25,8 @@ export function volspel({ kop = null, inhoud, prent, woorde, etiket = null, opsk
       el(opskrif ? "h2" : "p", { class: "kaartkop", id: opskrif, text: W.title }), el("p", { text: W.text }), begin));
   const toe = el("button", { class: "maaktoe", type: "button", "aria-label": W.close });
   toe.innerHTML = KRUIS;
-  const terug = el("button", { class: "groot terugstorie", type: "button", hidden: true, text: W.back });
+  const terug = ikoonknop("klaar", W.back, null, "groot terugstorie");
+  terug.hidden = true;
   const laag = el("dialog", { class: "volspel", "aria-label": W.title },
     el("header", {}, kop ?? el("p", { class: "kaartkop", text: W.title }), toe),
     el("div", { class: "volplek" }, ...inhoud), terug);

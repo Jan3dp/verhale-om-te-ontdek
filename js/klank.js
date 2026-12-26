@@ -147,6 +147,7 @@ const OPNAMES = {
   ketel: { lêers: 1, heel: true }, zap: { lêers: 1, heel: true }, boems: { lêers: 1, heel: true }, // zap laai eers 0.75 s op
   fladder: { lêers: 1, heel: true }, pfff: { lêers: 1, heel: true },
   hoef: { lêers: 2, heel: true }, // hoewe wat op klip gly en vastrap
+  trein: { lêers: 1, heel: true }, tjoef: { lêers: 1, heel: true }, fluit: { lêers: 1, heel: true }, blinding: { lêers: 2, heel: true }, // blinding: af, op
   poef: { lêers: 1, na: 1.3 }, paf: { lêers: 1, na: 0.75 }, uche: { lêers: 1, na: 1.05 }, woesj: { lêers: 2, na: 1.1 },
 };
 const bande = new Map(); // lêer -> die klank self, of ’n belofte daarvan

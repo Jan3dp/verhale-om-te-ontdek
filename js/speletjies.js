@@ -296,40 +296,24 @@ export function reddingspel(toneel, raam, adres) {
   return [taal, knop, groepies, el("p", { class: "veiligheid", text: g.safety })];
 }
 
-// Waar die tien koeie in die kraal gaan staan: x (middel), y (voete) en breedte in persentasie.
-const STAANPLEKKE = [[88, 47.6, 11.5], [79, 47.4, 11.5], [67, 47.2, 11.5], [55, 47.4, 11.5], [43.5, 47.8, 11.5],
-  [85, 51.2, 13], [73.5, 51, 13], [49, 51, 13], [61.5, 50.8, 13], [71, 54.4, 15]];
+// Waar die koeie in die kraal gaan staan: x (middel), y (voete) en breedte in persentasie. Die laaste koei staan altyd voor.
+const STAANPLEKKE = [[80, 47.6, 11.5], [61, 48.2, 12], [90, 48, 11.5]], LAASTE = [71, 54.4, 15];
 const WAGPLEK = { x: 36, y: 81 };
 const HEK = { x: 71, y: 54 };
 const byDieHek = (p) => p.x > 57 && p.y < 66;
 
-function koeikop() {
-  const s = document.createElementNS(NS, "svg");
-  s.setAttribute("viewBox", "0 0 24 24");
-  s.setAttribute("aria-hidden", "true");
-  const p = document.createElementNS(NS, "path");
-  p.setAttribute("d", "M7 9C4 8 3 5 4 3c1 2 3 3 5 3h6c2 0 4-1 5-3 1 2 0 5-3 6l4 1c0 2-2 3-4 3l-1 6c-.5 2-2 3-4 3s-3.500-1-4-3l-1-6c-2 0-4-1-4-3z");
-  s.append(p);
-  return s;
-}
-
-/** Bring die beeste een vir een kraal toe en tel saam. Kan nie misluk nie. */
-export function beesspel(toneel, raam, adres) {
-  const g = toneel.game;
+/** ’n Klein aanraking, geen speletjie nie: ’n paar koeie stap een vir een kraal toe. Die laaste een se kalfie is weg. */
+export function beeste(toneel, raam, adres, wenk, taal) {
+  const g = toneel.herd;
   const laag = raam.querySelector(".laag");
   const totaal = g.cows.length;
   const koeie = g.cows.map((naam) => el("div", { class: "koei" }, el("div", { class: "stap" },
     el("img", { src: adres(naam), alt: "", loading: "lazy", draggable: "false" }))));
-  const teiken = el("div", { class: "teiken hek", "aria-hidden": "true" });
-  const wolk = el("div", { class: "wolkie", role: "img", "aria-label": "Die koei dink aan die kalfie" },
+  const wolk = el("div", { class: "wolkie", role: "img", "aria-label": g.thinks, hidden: true },
     el("img", { src: adres(g.calf), alt: "", loading: "lazy", draggable: "false" }));
-  laag.append(...koeie, el("img", { class: "voormuur", src: adres(g.wall), alt: "", loading: "lazy", draggable: "false" }), teiken, wolk);
+  laag.append(...koeie, el("img", { class: "voormuur", src: adres(g.wall), alt: "", loading: "lazy", draggable: "false" }), wolk);
 
-  const koppe = el("div", { class: "groepies koppe", role: "img" }, ...g.cows.map(() => el("span", { class: "groepie" }, koeikop())));
-  const taal = el("p", { class: "speltaal", role: "status" });
-  const knop = el("button", { class: "groot swem", type: "button" });
-
-  let nr, plek, besig = 0, vry = false; // vry: die koei wag vir die kind
+  let nr = 0, plek, besig = 0, vry = false; // vry: die koei wag vir die kind
 
   function sit(koei, p, breedte) {
     koei.style.left = `${p.x}%`;
@@ -358,52 +342,46 @@ export function beesspel(toneel, raam, adres) {
     };
     besig = requestAnimationFrame(stap);
   }
-  function wys() {
-    [...koppe.children].forEach((k, i) => k.classList.toggle("vol", i < nr));
-    koppe.setAttribute("aria-label", g.label.replace("{}", nr));
-    const klaar = nr === totaal;
-    knop.textContent = klaar ? g.again : g.go;
-    knop.classList.toggle("lig", klaar);
-    teiken.hidden = klaar;
-    wolk.classList.toggle("wys", klaar);
-  }
   function kom() { // die volgende koei stap van die veld af nader
     const koei = koeie[nr];
     koei.classList.add("hier", "wag");
+    koei.setAttribute("role", "button");
+    koei.setAttribute("tabindex", "0");
+    koei.setAttribute("aria-label", g.send);
     vry = true;
     plek = { ...WAGPLEK };
     const van = { x: -20, y: 80 };
     sit(koei, van); // dadelik, anders het ’n baie vinnige tik nog geen plek om van te begin nie
     loop(koei, [van, WAGPLEK], () => {});
   }
-  function in_() {
+  function in_(sleutels) {
     if (!vry) return;
     vry = false;
     cancelAnimationFrame(besig);
+    wenk.hidden = true;
     const koei = koeie[nr];
     koei.classList.remove("wag", "vas");
+    ["role", "tabindex", "aria-label"].forEach((n) => koei.removeAttribute(n));
     speel(Array(5).fill(["pote"]), { lyn: "pote", krag: 0.6 });
     plek = { x: parseFloat(koei.style.left), y: parseFloat(koei.style.top) };
-    const [x, y, b] = STAANPLEKKE[nr];
+    const laaste = nr === totaal - 1;
+    const [x, y, b] = laaste ? LAASTE : STAANPLEKKE[nr % STAANPLEKKE.length];
     const pad = byDieHek(plek) ? [plek] : [plek, { x: 58, y: 66 }];
     const by = 15 + ((plek.y - 54) / 33) * 19;
     loop(koei, [...pad, { ...HEK, b: 15 }, { x, y, b }].map((p, i) => (i === 0 && pad.length === 1 ? { ...p, b: by } : p)), () => {
       nr += 1;
-      if (nr === totaal) merkKlaar(knop);
-      taal.textContent = g.counts[nr - 1];
-      klank.moe(nr === totaal ? 1 : 0.7);
-      wys();
-      if (nr < totaal) kom();
+      klank.moe(laaste ? 1 : 0.7);
+      if (laaste) {
+        wolk.hidden = false;
+        wolk.getBoundingClientRect(); // sodat die wolkie sag inkom
+        wolk.classList.add("wys");
+        taal.textContent = g.done;
+        return;
+      }
+      if (nr === totaal - 1) taal.textContent = g.alone;
+      kom();
+      if (sleutels) koeie[nr].focus({ preventScroll: true });
     });
-  }
-  function begin() {
-    cancelAnimationFrame(besig);
-    besig = 0;
-    nr = 0;
-    for (const k of koeie) k.className = "koei";
-    taal.textContent = toneel.hint;
-    wys();
-    kom();
   }
 
   koeie.forEach((koei, i) => {
@@ -429,18 +407,21 @@ export function beesspel(toneel, raam, adres) {
     });
     const los = (ev) => {
       if (!greep) return;
-      const tik = ev.type === "pointerup" && !greep.geskuif;
+      const tik = ev.type === "pointerup"; // ná ’n tik of ’n skuif stap sy self verder
       greep = null;
       koei.classList.remove("vas");
       if (tik) in_(); // ’n gewone tik werk ook
     };
     koei.addEventListener("pointerup", los);
     koei.addEventListener("pointercancel", los);
+    koei.addEventListener("keydown", (ev) => {
+      if (i !== nr || (ev.key !== "Enter" && ev.key !== " ")) return;
+      ev.preventDefault();
+      in_(true);
+    });
+    koei.addEventListener("click", (ev) => { if (i === nr && ev.detail === 0) in_(true); }); // skermlesers
   });
-  knop.addEventListener("click", () => (nr === totaal ? magWeer(knop) && begin() : in_()));
-
-  begin();
-  return [taal, knop, koppe, el("p", { class: "veiligheid", text: g.safety })];
+  kom();
 }
 
 function windjie() {

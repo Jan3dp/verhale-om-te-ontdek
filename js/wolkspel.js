@@ -1,10 +1,13 @@
 // “Groter as joune!”: die kind is die wind en waai eenderse wolke teen mekaar totdat daar honderd olifante is.
-// Geen tyd, punte of straf nie. ’n Vol lug is nie verloor nie: Van Hunks hoes en maak self weer plek.
+// Is die lug vol, hoes Van Hunks en maak self weer plek. Is sy hoeste op en die lug weer vol, wen die vreemdeling en die kind begin oor.
 import { el } from "./gedeel.js";
 import { klank, speel } from "./klank.js";
 import { DOEL, RIGTINGS, VLAKKE, hoes, kan, leë, waai } from "./wolkreels.js";
+import { ikoonknop, stelIkoon, sterre } from "./ikone.js";
+import { meter, verloor } from "./verloor.js";
 
 const ORDE = Object.keys(VLAKKE);
+const HOESTE = { maklik: 0, medium: 0, moeilik: 1 }; // op die klein bord raak die lug gou vol
 const PYLE = { links: "M19 12H5M11 5l-7 7 7 7", op: "M12 19V5M5 11l7-7 7 7", af: "M12 5v14M5 13l7 7 7-7", regs: "M5 12h14M13 5l7 7-7 7" };
 const SLEUTELS = { ArrowLeft: "links", ArrowRight: "regs", ArrowUp: "op", ArrowDown: "af" };
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
@@ -26,12 +29,13 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
     b.addEventListener("click", () => skuif(r));
     return b;
   }));
-  const knop = (teks, fn) => { const b = el("button", { class: "luister", type: "button", text: teks }); b.addEventListener("click", fn); return b; };
-  const terug = knop(W.undo, gaanTerug), help = knop(W.help, wenk), oor = knop(W.restart, () => begin(vlak)), ander = knop(W.other, kies);
-  const groot = el("button", { class: "groot", type: "button" });
+  const terug = ikoonknop("terug", W.undo, gaanTerug), help = ikoonknop("help", W.help, wenk), oor = ikoonknop("oor", W.restart, () => begin(vlak)), ander = ikoonknop("vlak", W.other, kies);
+  const groot = ikoonknop("oor", W.again, null, "groot");
   const ry = el("div", { class: "pypry" }, terug, help, oor, ander);
   blad.append(groot, ry, leer, pyle);
 
+  let hoesOor = 0, haalWeg = null;
+  const tel = meter({ raam, plek: blad, label: W.coughs, ikoon: "wolk" });
   let vlak, n, bord, stukke, volgende, hoogste, geskiedenis, klaar, besig, tydhouers = [];
   const later = (fn, ms) => { const t = setTimeout(fn, beweeg() ? ms : 0); tydhouers.push(t); };
   const plek = (e, i) => { e.style.left = `${((i % n) * 100) / n}%`; e.style.top = `${(Math.floor(i / n) * 100) / n}%`; };
@@ -86,6 +90,7 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
   function skuif(rigting) {
     if (!vlak || klaar) return;
     if (besig) besig(); // ’n vinnige vinger hoef nie te wag nie
+    if (klaar) return;
     const u = waai(bord, n, rigting);
     lug.querySelector(".windwys")?.remove();
     if (!u) {
@@ -93,7 +98,7 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
       lug.animate?.(beweeg() ? [{ transform: "none" }, { transform: `translate(${RIGTINGS[rigting][1] * 5}px, ${RIGTINGS[rigting][0] * 5}px)` }, { transform: "none" }] : [], 160);
       return;
     }
-    geskiedenis.push({ bord: [...bord], volgende: { ...volgende }, hoogste });
+    geskiedenis.push({ bord: [...bord], volgende: { ...volgende }, hoogste, hoesOor });
     if (geskiedenis.length > 60) geskiedenis.shift();
     lug.querySelector(".kom")?.remove();
     bord = u.bord;
@@ -136,10 +141,12 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
 
   function volLug() {
     klaar = true; // wag vir die hoes
+    if (!hoesOor) return op();
     sê(W.full);
     later(() => {
       pof(W.cough, "vh");
       speel([["uche"]], { lyn: "storie" });
+      tel.stel(hoesOor -= 1);
       const gaan = hoes(bord);
       for (const i of gaan) {
         const e = stukke[i];
@@ -158,13 +165,22 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
     }, 1100);
   }
 
+  function op() {
+    terug.disabled = help.disabled = true;
+    sê(W.lost);
+    pof(W.paff, "duiwel");
+    speel([["paf"]], { lyn: "storie" });
+    haalWeg = verloor({ raam, teks: W.lost, knop: W.retry, weer: () => begin(vlak) });
+  }
+
   function gaanTerug() {
     if (besig) besig();
     const g = geskiedenis.pop();
     if (!g) return;
     tydhouers.forEach(clearTimeout);
     klaar = false;
-    ({ bord, volgende, hoogste } = g);
+    ({ bord, volgende, hoogste, hoesOor } = g);
+    tel.stel(hoesOor);
     teken();
     sê(W.undone);
   }
@@ -204,17 +220,21 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
     raam.dispatchEvent(new Event("spelklaar", { bubbles: true }));
     later(() => { pof(W.cough, "duiwel"); speel([["uche"]], { lyn: "storie" }); }, 1600);
     const i = ORDE.indexOf(vlak) + 1;
-    groot.textContent = ORDE[i] ? vul(W.harder, NAAM[ORDE[i]]) : W.again;
+    if (ORDE[i]) stelIkoon(groot, "volgende", vul(W.harder, NAAM[ORDE[i]]), i + 1); else stelIkoon(groot, "oor", W.again);
     groot.onclick = () => begin(ORDE[i] ?? vlak);
     groot.hidden = false;
-    pyle.hidden = help.hidden = terug.hidden = true;
+    pyle.hidden = help.hidden = terug.hidden = oor.hidden = true;
   }
 
   function begin(v) {
     tydhouers.forEach(clearTimeout);
     tydhouers = [];
     besig = null;
+    haalWeg?.();
     vlak = v;
+    hoesOor = HOESTE[v];
+    tel.begin(hoesOor);
+    help.disabled = false;
     n = VLAKKE[v].n;
     bord = Array(n * n).fill(0);
     for (const i of VLAKKE[v].berge) bord[i] = -1;
@@ -228,7 +248,7 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
     lug.classList.remove("klaar");
     lug.setAttribute("role", "group");
     lug.tabIndex = 0;
-    pyle.hidden = help.hidden = terug.hidden = ry.hidden = leer.hidden = false;
+    pyle.hidden = help.hidden = terug.hidden = oor.hidden = ry.hidden = leer.hidden = false;
     groot.hidden = true;
     teken();
     sê(W.begin[v]);
@@ -243,14 +263,17 @@ export function wolkspel({ W, raam, plek: blad, adres, sê }) {
   function kies() {
     tydhouers.forEach(clearTimeout);
     besig = null;
+    haalWeg?.();
+    tel.weg();
     vlak = null;
     lug.replaceChildren();
     raam.classList.remove("wolkvee");
     raam.querySelector(".vlakke")?.remove();
-    raam.append(el("div", { class: "vlakke", role: "group", "aria-label": W.pick }, ...ORDE.map((v) => {
+    raam.append(el("div", { class: "vlakke", role: "group", "aria-label": W.pick }, ...ORDE.map((v, i) => {
       const b = el("button", { type: "button" });
       b.innerHTML = klein(VLAKKE[v]);
-      b.append(NAAM[v]);
+      b.setAttribute("aria-label", NAAM[v]);
+      b.append(sterre(i + 1));
       b.addEventListener("click", () => begin(v));
       return b;
     })));

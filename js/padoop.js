@@ -1,12 +1,16 @@
 // “Maak die pad oop!”: skuif die goed op die werf uit die pad, dan jaag Pa vanself by die hek uit.
 // ’n Kind hoef niks te lees nie: die pad blink, ’n hand wys die eerste skuif, en Pa ry sodra die pad oop is.
 // Die raaisels (padoopborde.js) kom uit gereedskap/japie-greyling/2_raaisels.py. Elke skuif kan teruggeskuif word, so niks kan vashaak nie.
+// Met elke skuif kom die ruiters op die heuwel nader. Is die skuiwe op voor die pad oop is, begin dieselfde werf oor. Niemand word gevang nie.
 import { el } from "./gedeel.js";
 import { klank, speel } from "./klank.js";
 import { RAAISELS as raaisels } from "./padoopborde.js";
+import { ikoonknop, sterre } from "./ikone.js";
+import { meter, verloor } from "./verloor.js";
 
 const beweeg = () => document.documentElement.dataset.beweging !== "af";
 const ORDE = ["maklik", "medium", "moeilik"];
+const EKSTRA = { maklik: 3, medium: 4, moeilik: 5 }; // skuiwe bo die minste wat nodig is
 const LENGTE = { wa: 3, hout: 3, hooi: 2, vate: 2, trog: 2 };
 const KLANK = { wa: "kraak", hout: "skrop", hooi: "ritsel", vate: "stamp", trog: "plas" };
 const BO = 168; // so hoog is die strook met die huis, die veld en die hek (alles in 400ste van die prent se breedte)
@@ -15,6 +19,8 @@ const HAND = '<svg viewBox="0 0 48 56" aria-hidden="true"><path d="M17 30V8.500a
 export function padoop({ W: teks, raam, plek, adres: prent, sê }) {
   const adres = (n) => prent(`po-${n}`);
   let V, S, e, x0, H, vlak = "maklik", klaar, werf, perd, trek = null, beurt = 0, geraak = false;
+  let vol = 1, oor = 1, haalWeg = null;
+  const tel = meter({ raam, plek, label: teks.moves, ikoon: "skuif" });
   const nr = { maklik: 0, medium: 0, moeilik: 0 };
 
   // ---- Reëls. S is [soort, staan, kolom, ry] per stuk; plek i is die een getal wat kan verander. ----
@@ -55,21 +61,11 @@ export function padoop({ W: teks, raam, plek, adres: prent, sê }) {
   // ---- Knoppies ----
   // Op ’n klein skerm staan die knoppies onder die werf. Bring die werf terug as een gedruk word.
   const kyk = () => raam.scrollIntoView({ block: "nearest", behavior: beweeg() ? "smooth" : "auto" });
-  const prentknop = (klas, svg, woord, werk) => {
-    const b = el("button", { class: klas, type: "button" });
-    b.innerHTML = svg;
-    b.append(woord);
-    b.addEventListener("click", werk);
-    return b;
-  };
-  const nog = prentknop("groot volgende", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>', teks.another, () => { begin(); kyk(); });
-  const help = prentknop("luister", HAND, teks.help, () => { geraak = true; kyk(); wysHand(1); });
-  const weer = prentknop("luister", '<svg class="pylsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.300M8 2.500v4.700h4.700"/></svg>', teks.restart, () => { if (!klaar) { begin(); kyk(); } });
-  const bale = (n) => `<span class="bale" aria-hidden="true">${`<img src="${adres("hooi1")}" alt="">`.repeat(n)}</span>`;
+  const nog = ikoonknop("volgende", teks.another, () => { begin(); kyk(); }, "groot");
+  const help = ikoonknop("help", teks.help, () => { geraak = true; kyk(); wysHand(1); });
+  const weer = ikoonknop("oor", teks.restart, () => { if (!klaar) { begin(); kyk(); } });
   const vlakke = ORDE.map((v, i) => {
-    const b = el("button", { type: "button" });
-    b.innerHTML = bale(i + 1);
-    b.append(teks.levels[v]);
+    const b = el("button", { type: "button", "aria-label": teks.levels[v], title: teks.levels[v] }, sterre(i + 1));
     b.addEventListener("click", () => { vlak = v; begin(); kyk(); });
     return b;
   });
@@ -142,14 +138,35 @@ ${heining.join("")}<rect class="laan" x="${mx - e / 2 + 5}" y="${BO - 30}" width
 
   // ---- Skuif ----
   const wikkel = (d) => { if (beweeg()) d.firstChild.animate([{ translate: "0" }, { translate: "4px 0" }, { translate: "-4px 0" }, { translate: "3px 0" }, { translate: "0" }], 320); };
-  function neersit(i, p) {
+  let laasteSleutel = -1; // met die sleutelbord skuif ’n ding vakkie vir vakkie; dit bly een skuif
+  function neersit(i, p, sleutels) {
     const s = S[i], was = s[as(s)];
     s[as(s)] = p;
     plaas(i);
-    if (p !== was) klank[KLANK[s[0]]](0.7);
+    if (p !== was) {
+      klank[KLANK[s[0]]](0.7);
+      if (!sleutels || laasteSleutel !== i) tel.stel(oor -= 1);
+      laasteSleutel = sleutels ? i : -1;
+      nader();
+    }
     pyltjies();
     if (oop(stand())) wen();
+    else if (oor <= 0) teLaat();
     else sê(teks.start);
+  }
+  // Die ruiters word ewe veel groter soos hulle nader kom; hulle voete bly op die heuwel.
+  function nader() {
+    const f = 1 + 0.75 * (1 - Math.max(0, oor) / vol);
+    werf.querySelector(".heuwel").setAttribute("transform", `translate(${250 * (1 - f)} ${97 * (1 - f)}) scale(${f})`);
+  }
+  function teLaat() {
+    klaar = true;
+    hou();
+    pyltjies();
+    help.disabled = true;
+    speel([["hoef"]], { lyn: "klop" });
+    sê(teks.lost);
+    haalWeg = verloor({ raam, teks: teks.lost, knop: teks.retry, weer: begin });
   }
   function vat(ev, i) {
     if (klaar || trek) return;
@@ -190,7 +207,7 @@ ${heining.join("")}<rect class="laan" x="${mx - e / 2 + 5}" y="${BO - 30}" width
     geraak = true;
     hou();
     const [a, b] = ruimte(i, stand()), p = s[as(s)] + r[1];
-    if (r[0] === s[1] && p >= a && p <= b) neersit(i, p); else { wikkel(s.d); klank.klik(); }
+    if (r[0] === s[1] && p >= a && p <= b) neersit(i, p, true); else { wikkel(s.d); klank.klik(); }
   }
   // Raak ’n kind vir Pa, wil die perd loop. Alles wat in die pad is, wikkel dan.
   function runnik() {
@@ -264,6 +281,10 @@ ${heining.join("")}<rect class="laan" x="${mx - e / 2 + 5}" y="${BO - 30}" width
     V = raaisels[vlak][nr[vlak] % raaisels[vlak].length];
     S = V.s.map((s) => [...s]);
     klaar = false;
+    haalWeg?.();
+    laasteSleutel = -1;
+    vol = oor = V.skuiwe + EKSTRA[vlak];
+    tel.begin(vol);
     nog.hidden = true;
     knopry.hidden = false;
     help.disabled = false;

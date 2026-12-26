@@ -2,7 +2,14 @@
   "schema_version": 1,
   "language": "af",
   "story_id": "chris-barnard",
-  "recordings": ["hart", "moeg", "woesj", "skrop", "krr", "zap"],
+  "recordings": [
+    "hart",
+    "moeg",
+    "woesj",
+    "skrop",
+    "krr",
+    "zap"
+  ],
   "title": "Chris Barnard",
   "subtitle": "Die nag toe ’n nuwe hart begin klop het",
   "kind_label": "Ware verhaal",
@@ -1081,12 +1088,15 @@
       "alt": "’n Operasieteater in die nag. ’n Groot span in groen maak reg onder ’n helder lamp. Regs staan die masjien.",
       "game": {
         "kind": "hart",
-        "full": {"title": "Help die span", "text": "Was hande, maak die pype heel en maak die hart koud."},
+        "full": {
+          "title": "Help die span",
+          "text": "Was hande, maak die pype heel en maak die hart koud."
+        },
         "label": "Kies ’n stap",
         "step": "Stap {}",
         "listen": "Luister na die opdrag",
         "next": "Volgende stap",
-        "safety": "Dit is net ’n speletjie, en die stappe is vereenvoudig. ’n Pasiënt slaap diep en voel niks nie.",
+        "safety": "Net ’n speletjie. ’n Pasiënt slaap diep en voel niks nie.",
         "from": 1,
         "again": "Speel weer",
         "steps": [
@@ -1095,18 +1105,18 @@
             "title": "Was hande",
             "who": "Die verpleegster",
             "call": "“Skoon hande eerste!”",
-            "start": "Vryf oor die hande totdat al die kieme weg is.",
+            "start": "Vryf al die kieme weg.",
             "go": "Skrop, skrop!",
-            "count": "Skrop, skrop! Nog {} kieme.",
-            "one": "Skrop, skrop! Nog net een kiem.",
-            "done": "Blinkskoon! Al die kieme is weggespoel."
+            "count": "Nog {} kieme.",
+            "one": "Nog een kiem.",
+            "done": "Blinkskoon!"
           },
           {
             "kind": "bloedpad",
             "title": "Die bloedpad",
             "who": "Die masjienspan",
             "call": "“Maak die pad heel!”",
-            "start": "Kies eers: maklik, medium of moeilik?",
+            "start": "Kies jou pad.",
             "board": "Pype tussen Louis en die masjien",
             "pick": "Kies hoe moeilik",
             "help": "Help my",
@@ -1122,35 +1132,38 @@
             "levels": {
               "kort": {
                 "label": "Maklik",
-                "start": "Tik op ’n pyp om dit te draai. Help die donker bloed tot by die masjien."
+                "start": "Tik op die pype. Bring die donker bloed na die masjien."
               },
               "lank": {
                 "label": "Medium",
-                "start": "Hier kruis twee pype op ’n brug. Waar gaan die donker bloed heen?"
+                "start": "Volg die donker bloed oor die brug."
               },
               "kruis": {
                 "label": "Moeilik",
-                "start": "Die hele span hou asem op. Drie brûe! Volg die donker bloed."
+                "start": "Drie brûe! Volg die donker bloed."
               }
             },
-            "flows": "Mooi! Die bloed loop verder. Watter pyp is volgende?",
-            "half": "Die eerste lig brand! Maak nou die rooi pad terug na Louis toe.",
-            "whole": "Die pad is heel! Die hele span kyk vir jou. Draai die wiel!",
+            "flows": "Mooi! Watter pyp is volgende?",
+            "half": "Een lig brand! Nou die rooi pad.",
+            "whole": "Die pad is heel! Draai die wiel.",
             "wheel": "Draai die wiel!",
-            "done": "Woesj, woesj! Donker bloed gaan op, rooi bloed kom terug. Nou kan Louis se hart rus."
+            "done": "Woesj, woesj! Nou kan Louis se hart rus.",
+            "turns": "Draaie oor: {}",
+            "lost": "Louis slaap rustig. Ons begin weer.",
+            "retry": "Probeer weer"
           },
           {
             "kind": "koud",
             "title": "Hou dit koud",
             "who": "Die dokter",
             "call": "“’n Koue hart kan rus.”",
-            "start": "Skuif die knop van warm na koud.",
+            "start": "Skuif van warm na koud.",
             "slider": "Van warm na koud",
             "warm": "Warm",
             "cold": "Koud",
             "go": "Maak kouer",
-            "slow": "Brr! Die hart klop al hoe stadiger.",
-            "done": "Die nuwe hart is koud en stil. Dit rus nou. Lees hier onder verder."
+            "slow": "Brr! Dit klop stadiger.",
+            "done": "Koud en stil. Die hart rus nou."
           }
         ]
       }
@@ -1179,12 +1192,15 @@
       "alt": "Blou-groen lappe van bo gesien, met ’n sagte kol lig in die middel.",
       "game": {
         "kind": "hart",
-        "full": {"title": "Help vir Chris", "text": "Sit die nuwe hart in, steek vir steek."},
+        "full": {
+          "title": "Help vir Chris",
+          "text": "Sit die nuwe hart in, steek vir steek."
+        },
         "label": "Kies ’n stap",
         "step": "Stap {}",
         "listen": "Luister na die opdrag",
         "next": "Volgende stap",
-        "safety": "Dit is net ’n speletjie, en die stappe is vereenvoudig. ’n Pasiënt slaap diep en voel niks nie.",
+        "safety": "Net ’n speletjie. ’n Pasiënt slaap diep en voel niks nie.",
         "from": 4,
         "again": "Speel weer",
         "steps": [
@@ -1193,17 +1209,17 @@
             "title": "Sit die hart in",
             "who": "Chris",
             "call": "“Stadig nou. Mooi so.”",
-            "start": "Sleep die nuwe hart na die plek wat gloei.",
+            "start": "Sleep die hart na die lig.",
             "go": "Sit die hart in",
-            "near": "Amper! Nog ’n bietjie nader aan die lig.",
-            "done": "Dit pas! Nou moet dit vas."
+            "near": "Amper! Nog nader.",
+            "done": "Dit pas!"
           },
           {
             "kind": "nate",
             "title": "Werk dit vas",
             "who": "Chris",
             "call": "“Steek vir steek.”",
-            "start": "Raak die goue kol. Trek dan die draad van kol tot kol.",
+            "start": "Trek die draad van kol tot kol.",
             "go": "Volgende steek",
             "numbers": [
               "Een …",
@@ -1215,7 +1231,7 @@
               "Vier! Twee nate is klaar.",
               "Vier! Drie nate. Nog net een."
             ],
-            "done": "Vier! Al vier nate is vas. Dit het ure gevat. Lees hier onder verder."
+            "done": "Al vier nate is vas!"
           }
         ]
       }
@@ -1246,12 +1262,16 @@
       "alt": "Blou-groen lappe van bo gesien, met ’n sagte kol lig in die middel.",
       "game": {
         "kind": "hart",
-        "full": {"card": "klop", "title": "Maak die hart wakker", "text": "Help die span. Luister mooi wanneer dit begin klop."},
+        "full": {
+          "card": "klop",
+          "title": "Maak die hart wakker",
+          "text": "Help die span. Luister mooi wanneer dit begin klop."
+        },
         "label": "Kies ’n stap",
         "step": "Stap {}",
         "listen": "Luister na die opdrag",
         "next": "Volgende stap",
-        "safety": "Dit is net ’n speletjie, en die stappe is vereenvoudig. ’n Pasiënt slaap diep en voel niks nie.",
+        "safety": "Net ’n speletjie. ’n Pasiënt slaap diep en voel niks nie.",
         "from": 6,
         "again": "Speel weer",
         "steps": [
@@ -1260,7 +1280,7 @@
             "title": "Maak wakker",
             "who": "Die hele span",
             "call": "“Een, twee, drie, staan terug!”",
-            "start": "Tel saam met die span. Druk dan die geel knop.",
+            "start": "Tel saam. Druk dan die geel knop.",
             "go": "Tel saam",
             "numbers": [
               "Een!",
@@ -1552,7 +1572,7 @@
     "Hamilton Naki was nie by die operasie nie, al word dit dikwels vertel. Sy werk was in die laboratorium, waar daar op honde en varke geoefen is.",
     "Praat gerus saam oor orgaanskenking. Vra: wat sou jy vir Denise se pa wou sê?",
     "Toneel 10 vertel van mense met wie dit goed gegaan het. In die eerste jare was dit nog swaar: min mense met ’n nuwe hart het langer as twee jaar geleef. Philip Blaiberg het negentien maande gekry. Die dokters het eers later geleer hoe om die nuwe hart beter te beskerm.",
-    "Die speletjies is opsioneel en ’n kind kan nie verloor nie. By Denise se toneel is daar geen speletjie nie, maar ’n kind mag sag aan haar klavier, lamp en rok raak. Dit wys wie sy was. Julle hoef niks te raak nie, en die luidspreker bo-aan maak dit stil. In stap 7 misluk die eerste twee pogings altyd, want so het dit regtig gebeur.",
+    "Die speletjies is opsioneel. Net by die bloedpad kan ’n kind verloor: is die draaie op, begin die span weer. Louis kom nooit iets oor weens wat ’n kind doen nie. By Denise se toneel is daar geen speletjie nie, maar ’n kind mag sag aan haar klavier, lamp en rok raak. Dit wys wie sy was. Julle hoef niks te raak nie, en die luidspreker bo-aan maak dit stil. In stap 7 misluk die eerste twee pogings altyd, want so het dit regtig gebeur.",
     "Die storie is geskryf om hardop voor te lees. Kan jou kind al self lees? Druk “Storie” bo-aan die blad om net die kort sinne te wys.",
     "Die prente is met KI gemaak en is nie portrette nie. Die mense en plekke het nie presies so gelyk nie."
   ],
