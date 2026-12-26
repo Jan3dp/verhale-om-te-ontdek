@@ -1,0 +1,39 @@
+/* Bo-op opneem/opneem.css: net wat die klankblad ekstra nodig het. */
+.sleutel { list-style: none; margin: 1.2rem 0 0; padding: .9rem 1rem; background: var(--sand); border-radius: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem .8rem; }
+.sleutel li { display: flex; align-items: center; gap: .6rem; line-height: 1.2; }
+.sleutel .rond { width: 2.4rem; height: 2.4rem; }
+.sleutel .rond svg { width: 1.3rem; height: 1.3rem; }
+
+.kaarte { display: grid; gap: 1.1rem; margin-top: 1.2rem; }
+.kaart { background: var(--wit); border-radius: 1.2rem; padding: .9rem; display: grid; gap: .7rem; }
+.kop { display: grid; grid-template-columns: 5.6rem 1fr auto; gap: .8rem; align-items: center; }
+.kop img { width: 5.6rem; height: 5.6rem; object-fit: cover; border-radius: .8rem; display: block; background: var(--seelig); }
+.kop h2 { font-size: 1.25rem; }
+.sin { margin-top: .2rem; line-height: 1.35; }
+.sin em { font-family: Georgia, serif; font-size: 1.12em; color: var(--koper); font-weight: 600; }
+.nuut { display: inline-block; font-size: 1rem; font-weight: 600; background: var(--koper); color: #fff; border-radius: 1rem; padding: 0 .7rem; margin-bottom: .2rem; }
+
+.opsies { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.opsie { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; border: 3px solid var(--seelig); border-radius: 2rem; padding: .25rem; }
+.opsie.gekies { border-color: var(--see); background: #e6f2f1; }
+.opsie .wat { line-height: 1.2; }
+.rond { width: 3.2rem; height: 3.2rem; padding: 0; border-radius: 50%; border: 3px solid var(--see); background: var(--wit); color: var(--see); display: grid; place-items: center; flex: none; }
+.rond svg { width: 1.6rem; height: 1.6rem; }
+.rond.speel { background: var(--see); color: #fff; }
+.rond.speel svg { fill: currentColor; }
+.rond.gehoor { background: var(--wit); color: var(--see); }
+.rond.klink { background: var(--koper); border-color: var(--koper); color: #fff; animation: klink .7s ease-in-out infinite alternate; }
+.rond.kies { border-color: #7d98a3; color: transparent; }
+.rond.kies[aria-checked="true"] { background: var(--see); border-color: var(--see); color: #fff; }
+.ander { display: flex; gap: .6rem; align-items: center; }
+.ander .rond { border-color: #7d98a3; color: var(--vloot); }
+.ander .rond[aria-pressed="true"] { background: var(--koper); border-color: var(--koper); color: #fff; }
+.ander p { line-height: 1.25; }
+@keyframes klink { to { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .rond.klink { animation: none; } }
+
+textarea { width: 100%; font: inherit; font-size: 1.15rem; line-height: 1.4; color: var(--vloot); background: #fff; border: 2px solid #7d98a3; border-radius: .8rem; padding: .7rem .8rem; resize: vertical; min-height: 4.5rem; }
+.bronne { margin-top: 1.6rem; }
+.bronne summary { cursor: pointer; padding: .8rem 0; }
+.bronne li { overflow-wrap: anywhere; }
+.bronne li + li { margin-top: .4rem; }

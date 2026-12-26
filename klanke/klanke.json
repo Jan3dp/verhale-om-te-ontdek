@@ -1,0 +1,1061 @@
+{
+ "klanke": {
+  "wind": {
+   "n": "Die wind",
+   "f": [
+    "wind1"
+   ],
+   "ops": [
+    {
+     "id": "wind-2",
+     "n": "Wind deur bome",
+     "f": [
+      "wind-2"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    },
+    {
+     "id": "wind-3",
+     "n": "Lang, lae wind",
+     "f": [
+      "wind-3"
+     ],
+     "b": "felix.blume, freesound.org (CC0)"
+    }
+   ]
+  },
+  "brander": {
+   "n": "’n Golf breek",
+   "f": [
+    "brander1"
+   ],
+   "ops": [
+    {
+     "id": "brander-2",
+     "n": "’n Brander op die strand",
+     "f": [
+      "brander-2"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    },
+    {
+     "id": "brander-3",
+     "n": "Golwe oor klippies",
+     "f": [
+      "brander-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "boem": {
+   "n": "Die kanon",
+   "f": [
+    "boem1"
+   ],
+   "ops": [
+    {
+     "id": "boem-2",
+     "n": "’n Slag met donder agterna",
+     "f": [
+      "boem-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "boem-3",
+     "n": "Kort en droog",
+     "f": [
+      "boem-3"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0); Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "kraak": {
+   "n": "Die skip breek",
+   "f": [
+    "kraak1"
+   ],
+   "ops": [
+    {
+     "id": "kraak-2",
+     "n": "Ou deur wat kreun",
+     "f": [
+      "kraak-2"
+     ],
+     "b": "Kenney (CC0)"
+    },
+    {
+     "id": "kraak-3",
+     "n": "Kreun en breek",
+     "f": [
+      "kraak-3"
+     ],
+     "b": "Kenney (CC0); CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "klop": {
+   "n": "’n Perd se hoewe",
+   "f": [
+    "klop1"
+   ],
+   "ops": [
+    {
+     "id": "klop-2",
+     "n": "Hoewe op hout",
+     "f": [
+      "klop-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "klop-3",
+     "n": "Hoewe op klip",
+     "f": [
+      "klop-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "plas": {
+   "n": "Plas in die water",
+   "f": [
+    "plas1",
+    "plas2"
+   ],
+   "na": 0.6,
+   "tel": 2,
+   "ops": [
+    {
+     "id": "plas-2",
+     "n": "Groot plons",
+     "f": [
+      "plas-2a",
+      "plas-2b"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "plas-3",
+     "n": "Roeispaan in water",
+     "f": [
+      "plas-3a",
+      "plas-3b"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "runnik": {
+   "n": "’n Perd runnik",
+   "f": [
+    "runnik1"
+   ],
+   "ops": [
+    {
+     "id": "runnik-2",
+     "n": "Vrolike perd",
+     "f": [
+      "runnik-2"
+     ],
+     "b": "ERH, freesound.org (CC BY 3.0)"
+    },
+    {
+     "id": "runnik-3",
+     "n": "Kort runnik",
+     "f": [
+      "runnik-3"
+     ],
+     "b": "GoodListener, freesound.org (CC BY 3.0)"
+    },
+    {
+     "id": "runnik-4",
+     "n": "Harde runnik",
+     "f": [
+      "runnik-4"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "moe": {
+   "n": "Die koeie",
+   "f": [
+    "moe1"
+   ],
+   "ops": [
+    {
+     "id": "moe-2",
+     "n": "Een koei",
+     "f": [
+      "moe-2"
+     ],
+     "b": "Zozzy, freesound.org (CC0)"
+    },
+    {
+     "id": "moe-3",
+     "n": "’n Kalfie, hoër",
+     "f": [
+      "moe-3"
+     ],
+     "b": "Zozzy, freesound.org (CC0)"
+    }
+   ]
+  },
+  "sjoe": {
+   "n": "Wind in die sneeu",
+   "f": [
+    "sjoe1"
+   ],
+   "ops": [
+    {
+     "id": "sjoe-2",
+     "n": "Wind deur bome, drie keer",
+     "f": [
+      "sjoe-2"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    },
+    {
+     "id": "sjoe-3",
+     "n": "Een sagte vlaag",
+     "f": [
+      "sjoe-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "krap": {
+   "n": "Krap in die grond",
+   "f": [
+    "krap1",
+    "krap2",
+    "krap3"
+   ],
+   "na": 0.55,
+   "tel": 3,
+   "ops": [
+    {
+     "id": "krap-2",
+     "n": "Saag deur hout",
+     "f": [
+      "krap-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "krap-3",
+     "n": "Mes op klip",
+     "f": [
+      "krap-3"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "stamp": {
+   "n": "Swaar voetstappe",
+   "f": [
+    "stamp1",
+    "stamp2",
+    "stamp3"
+   ],
+   "na": 0.6,
+   "tel": 3,
+   "ops": [
+    {
+     "id": "stamp-2",
+     "n": "Stewels op hout",
+     "f": [
+      "stamp-2a",
+      "stamp-2b",
+      "stamp-2c"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "stamp-3",
+     "n": "Stewels op harde grond",
+     "f": [
+      "stamp-3a",
+      "stamp-3b",
+      "stamp-3c"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "poef": {
+   "n": "Van Hunks blaas rook",
+   "f": [
+    "poef1"
+   ],
+   "ops": [
+    {
+     "id": "poef-2",
+     "n": "Kort stoot lug",
+     "f": [
+      "poef-2"
+     ],
+     "b": "SoundKit (CC0)"
+    },
+    {
+     "id": "poef-3",
+     "n": "Kurkprop en ’n wolk lug",
+     "f": [
+      "poef-3"
+     ],
+     "b": "SoundKit (CC0); CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "paf": {
+   "n": "Die vreemdeling blaas rook",
+   "f": [
+    "paf1"
+   ],
+   "ops": [
+    {
+     "id": "paf-2",
+     "n": "Kort asem",
+     "f": [
+      "paf-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "paf-3",
+     "n": "Lippe wat plof",
+     "f": [
+      "paf-3"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "uche": {
+   "n": "Hoes",
+   "f": [
+    "uche1"
+   ],
+   "ops": [
+    {
+     "id": "uche-2",
+     "n": "Hoes 1",
+     "f": [
+      "uche-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "uche-3",
+     "n": "Hoes 2",
+     "f": [
+      "uche-3"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "pfff": {
+   "n": "’n Klein wolkie rook",
+   "f": [
+    "pfff1"
+   ],
+   "ops": [
+    {
+     "id": "pfff-2",
+     "n": "Poef, maar klein",
+     "f": [
+      "pfff-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "pfff-3",
+     "n": "Klein windjie",
+     "f": [
+      "pfff-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "boems": {
+   "n": "Iets val swaar",
+   "f": [
+    "boems1"
+   ],
+   "ops": [
+    {
+     "id": "boems-2",
+     "n": "Swaar sak wat val",
+     "f": [
+      "boems-2"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    },
+    {
+     "id": "boems-3",
+     "n": "Iemand land in die grond",
+     "f": [
+      "boems-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "fladder": {
+   "n": "Die tafeldoek wapper",
+   "f": [
+    "fladder1"
+   ],
+   "ops": [
+    {
+     "id": "fladder-2",
+     "n": "Vlag wat vinniger wapper",
+     "f": [
+      "fladder-2"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "me": {
+   "n": "Die bok en die skaap",
+   "f": [
+    "me1"
+   ],
+   "ops": [
+    {
+     "id": "me-2",
+     "n": "Een skaap, naby",
+     "f": [
+      "me-2"
+     ],
+     "b": "Blender Foundation (CC BY 3.0)"
+    },
+    {
+     "id": "me-3",
+     "n": "’n Ander skaap",
+     "f": [
+      "me-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    },
+    {
+     "id": "me-4",
+     "n": "Nog ’n skaap",
+     "f": [
+      "me-4"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "ketel": {
+   "n": "Die ketel fluit",
+   "f": [
+    "ketel1"
+   ],
+   "ops": [
+    {
+     "id": "ketel-2",
+     "n": "Water kook, dan fluit dit",
+     "f": [
+      "ketel-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "ketel-3",
+     "n": "Lang, skerp fluit",
+     "f": [
+      "ketel-3"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "perde": {
+   "n": "Baie perde kom aan",
+   "f": [
+    "perde1"
+   ],
+   "ops": [
+    {
+     "id": "perde-2",
+     "n": "Perde op harde grond",
+     "f": [
+      "perde-2"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    },
+    {
+     "id": "perde-3",
+     "n": "Een perd, van naby",
+     "f": [
+      "perde-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "ritsel": {
+   "n": "Papier en gras ritsel",
+   "f": [
+    "ritsel1"
+   ],
+   "ops": [
+    {
+     "id": "ritsel-2",
+     "n": "Papier wat kreukel",
+     "f": [
+      "ritsel-2"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    },
+    {
+     "id": "ritsel-3",
+     "n": "Papier, sagter",
+     "f": [
+      "ritsel-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "blaai": {
+   "n": "’n Blad slaan om",
+   "f": [
+    "blaai1"
+   ],
+   "ops": [
+    {
+     "id": "blaai-2",
+     "n": "Boek wat oopmaak",
+     "f": [
+      "blaai-2"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    },
+    {
+     "id": "blaai-3",
+     "n": "Boek wat vinnig blaai",
+     "f": [
+      "blaai-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "hart": {
+   "n": "’n Gesonde hart",
+   "f": [
+    "hart1"
+   ],
+   "na": 0.86,
+   "tel": 3,
+   "ops": [
+    {
+     "id": "hart-2",
+     "n": "Helderder hart",
+     "f": [
+      "hart-2"
+     ],
+     "b": "PhysioNet Challenge 2016 (ODC-By)"
+    },
+    {
+     "id": "hart-3",
+     "n": "Dieper hart",
+     "f": [
+      "hart-3"
+     ],
+     "b": "PhysioNet Challenge 2016 (ODC-By)"
+    }
+   ]
+  },
+  "moeg": {
+   "n": "’n Moeë hart",
+   "f": [
+    "moeg1"
+   ],
+   "na": 1.75,
+   "tel": 2,
+   "ops": [
+    {
+     "id": "moeg-2",
+     "n": "Helderder",
+     "f": [
+      "moeg-2"
+     ],
+     "b": "PhysioNet Challenge 2016 (ODC-By)"
+    },
+    {
+     "id": "moeg-3",
+     "n": "Baie laag",
+     "f": [
+      "moeg-3"
+     ],
+     "b": "PhysioNet Challenge 2016 (ODC-By)"
+    }
+   ]
+  },
+  "woesj": {
+   "n": "Die hartmasjien",
+   "f": [
+    "woesj1",
+    "woesj2"
+   ],
+   "na": 1.1,
+   "tel": 2,
+   "ops": [
+    {
+     "id": "woesj-2",
+     "n": "Asem deur ’n pyp",
+     "f": [
+      "woesj-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "woesj-3",
+     "n": "Kort suie",
+     "f": [
+      "woesj-3a",
+      "woesj-3b"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  },
+  "zap": {
+   "n": "Die skok",
+   "f": [
+    "zap1"
+   ],
+   "nuut": true,
+   "ops": [
+    {
+     "id": "zap-2",
+     "n": "Masjien wat opwen",
+     "f": [
+      "zap-2"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0); Stargate Sample Pack (CC0)"
+    },
+    {
+     "id": "zap-3",
+     "n": "Langer knetter",
+     "f": [
+      "zap-3"
+     ],
+     "b": "Stargate Sample Pack (CC0)"
+    }
+   ]
+  },
+  "skrop": {
+   "n": "Hande skrop",
+   "f": [
+    "skrop1"
+   ],
+   "na": 0.32,
+   "tel": 3,
+   "ops": [
+    {
+     "id": "skrop-2",
+     "n": "Growwe lap",
+     "f": [
+      "skrop-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "krr": {
+   "n": "Die ou radio",
+   "f": [
+    "krr1"
+   ],
+   "ops": [
+    {
+     "id": "krr-2",
+     "n": "Radio wat ruis",
+     "f": [
+      "krr-2"
+     ],
+     "b": "SoundKit (CC0)"
+    },
+    {
+     "id": "krr-3",
+     "n": "Ou radio wat brom",
+     "f": [
+      "krr-3"
+     ],
+     "b": "SoundKit (CC0)"
+    }
+   ]
+  },
+  "hoef": {
+   "n": "Hoewe gly op klip",
+   "f": [
+    "hoef1",
+    "hoef2"
+   ],
+   "nuut": true,
+   "ops": [
+    {
+     "id": "hoef-2",
+     "n": "Klippe teen mekaar",
+     "f": [
+      "hoef-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "hoef-3",
+     "n": "Hoewe wat gly op klip",
+     "f": [
+      "hoef-3"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0); CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "tjoef": {
+   "n": "Tjoef-tjoef",
+   "f": [
+    "tjoef1"
+   ],
+   "nuut": true,
+   "ops": [
+    {
+     "id": "tjoef-2",
+     "n": "Kort stoomstote",
+     "f": [
+      "tjoef-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "tjoef-3",
+     "n": "Stadig en swaar",
+     "f": [
+      "tjoef-3"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "trein": {
+   "n": "Die trein ry verby",
+   "f": [
+    "trein1"
+   ],
+   "nuut": true,
+   "ops": [
+    {
+     "id": "trein-2",
+     "n": "Stoomstote wat naderkom en weggaan",
+     "f": [
+      "trein-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "fluit": {
+   "n": "Die trein se fluit",
+   "f": [
+    "fluit1"
+   ],
+   "nuut": true,
+   "ops": [
+    {
+     "id": "fluit-2",
+     "n": "Twee fluite saam",
+     "f": [
+      "fluit-2"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    },
+    {
+     "id": "fluit-3",
+     "n": "Dieper fluit, een lang blaas",
+     "f": [
+      "fluit-3"
+     ],
+     "b": "CC0 Public Domain Sounds (CC0)"
+    }
+   ]
+  },
+  "blinding": {
+   "n": "Die blinding gaan toe en oop",
+   "f": [
+    "blinding1",
+    "blinding2"
+   ],
+   "nuut": true,
+   "ops": [
+    {
+     "id": "blinding-2",
+     "n": "Klein roldeur",
+     "f": [
+      "blinding-2a",
+      "blinding-2b"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    },
+    {
+     "id": "blinding-3",
+     "n": "Papier wat oprol",
+     "f": [
+      "blinding-3a",
+      "blinding-3b"
+     ],
+     "b": "Oculus Audio Pack 01, Oculus VR, LLC (CC BY 4.0)"
+    }
+   ]
+  }
+ },
+ "plekke": {
+  "wolraad-woltemade": [
+   {
+    "k": "wind",
+    "t": "storm",
+    "w": "*Woeeee!*"
+   },
+   {
+    "k": "brander",
+    "t": "storm",
+    "w": "*plof*"
+   },
+   {
+    "k": "boem",
+    "t": "skip",
+    "w": "*Boem!*"
+   },
+   {
+    "k": "kraak",
+    "t": "skip",
+    "w": "*Krrraak!*"
+   },
+   {
+    "k": "klop",
+    "t": "wolraad",
+    "w": "*Klop-klop, klop-klop.*"
+   },
+   {
+    "k": "runnik",
+    "t": "wolraad",
+    "w": "As jy Vonk streel."
+   },
+   {
+    "k": "plas",
+    "t": "redding",
+    "w": "*Plas! Plas!*"
+   }
+  ],
+  "racheltjie-de-beer": [
+   {
+    "k": "wind",
+    "t": "wind",
+    "w": "*Woeeee!*"
+   },
+   {
+    "k": "moe",
+    "t": "kraal",
+    "w": "*Moe-oe-oe!*"
+   },
+   {
+    "k": "sjoe",
+    "t": "sneeu",
+    "w": "*Sjoe-sjoe-sjoe*"
+   },
+   {
+    "k": "krap",
+    "t": "miershoop",
+    "w": "*Krap, krap, krap.*"
+   }
+  ],
+  "van-hunks": [
+   {
+    "k": "stamp",
+    "t": "rookpyp",
+    "w": "*Stamp, stamp, stamp.*"
+   },
+   {
+    "k": "poef",
+    "t": "rookpyp",
+    "w": "*Poef!*"
+   },
+   {
+    "k": "paf",
+    "t": "wedstryd",
+    "w": "*Paf!*"
+   },
+   {
+    "k": "uche",
+    "t": "wedstryd",
+    "w": "*Uche, uche!*"
+   },
+   {
+    "k": "me",
+    "t": "dorp",
+    "w": "As jy die bok kry wat die hoed eet."
+   },
+   {
+    "k": "pfff",
+    "t": "hoed",
+    "w": "*pfff.*"
+   },
+   {
+    "k": "boems",
+    "t": "hoed",
+    "w": "*Boems!*"
+   },
+   {
+    "k": "fladder",
+    "t": "dek",
+    "w": "*Wapper, wapper, wapper.*"
+   },
+   {
+    "k": "wind",
+    "t": "dek",
+    "w": "*Woeeee!*"
+   }
+  ],
+  "japie-greyling": [
+   {
+    "k": "ketel",
+    "t": "koffie",
+    "w": "*Fwieeee!*"
+   },
+   {
+    "k": "perde",
+    "t": "perde",
+    "w": "*Doef-doef, doef-doef, doef-doef.*"
+   },
+   {
+    "k": "runnik",
+    "t": "soldate",
+    "w": "As jy die kaptein se perd raak."
+   },
+   {
+    "k": "ritsel",
+    "t": "boek",
+    "w": "*Ritsel, ritsel.*"
+   },
+   {
+    "k": "blaai",
+    "t": "boek",
+    "w": "As jy in die ou boek blaai."
+   }
+  ],
+  "chris-barnard": [
+   {
+    "k": "hart",
+    "t": "karoo",
+    "w": "*Doef-doef, doef-doef.*"
+   },
+   {
+    "k": "woesj",
+    "t": "pomp",
+    "w": "*Woesj, woesj.*"
+   },
+   {
+    "k": "moeg",
+    "t": "moeg",
+    "w": "*Doef … doef …*"
+   },
+   {
+    "k": "skrop",
+    "t": "lang-nag",
+    "w": "As jy die dokter se hande skrop."
+   },
+   {
+    "k": "zap",
+    "t": "doef",
+    "w": "*Zap!*"
+   },
+   {
+    "k": "krr",
+    "t": "agtien",
+    "w": "As jy die ou radio raak."
+   }
+  ],
+  "christiaan-de-wet": [
+   {
+    "k": "perde",
+    "t": "soldate-oral",
+    "w": "*Doef-doef, doef-doef.*"
+   },
+   {
+    "k": "sjoe",
+    "t": "lang-gesig",
+    "w": "As Adriaan ’n lang gesig trek."
+   },
+   {
+    "k": "ritsel",
+    "t": "klim",
+    "w": "*Ritsel, ritsel.*"
+   },
+   {
+    "k": "hoef",
+    "t": "gladde-klip",
+    "w": "*Gly! Kletter!*"
+   },
+   {
+    "k": "wind",
+    "t": "bo-op",
+    "w": "As jy die wind laat waai."
+   },
+   {
+    "k": "runnik",
+    "t": "dankie",
+    "w": "As jy die perde kies."
+   }
+  ],
+  "kruger-miljoene": [
+   {
+    "k": "boems",
+    "t": "gee-die-goud",
+    "w": "*Kadoef!*"
+   },
+   {
+    "k": "tjoef",
+    "t": "goudtrein",
+    "w": "*Tjoef-tjoef, tjoef-tjoef!*"
+   },
+   {
+    "k": "trein",
+    "t": "goudtrein",
+    "w": "As jy die prent van die trein raak."
+   },
+   {
+    "k": "fluit",
+    "t": "goudtrein",
+    "w": "In die speletjie met die trein."
+   },
+   {
+    "k": "klop",
+    "t": "huis-op-wiele",
+    "w": "As jy aan die venster klop."
+   },
+   {
+    "k": "blinding",
+    "t": "nog-een-keer",
+    "w": "As jy die blinding toe- en ooptrek."
+   },
+   {
+    "k": "krap",
+    "t": "storie-groei",
+    "w": "As jy die mense raak."
+   }
+  ]
+ }
+}
