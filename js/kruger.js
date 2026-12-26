@@ -42,29 +42,58 @@ function eenkeer(ms, doen) {
 }
 const opspring = (b, van = "scale(.5)") => beweeg() && b.animate([{ transform: van, opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 450, easing: "ease-out" });
 
-/** ’n Los vergrootglas. Onder die glas is dieselfde prent, net groter. Skuif dit met die vinger, of raak ’n plek op die kaart. */
-export function vergrootglas({ asset_id, glass, optional_text }, adres) {
+/** ’n Los vergrootglas. Onder die glas is dieselfde prent, net groter, en drie ink-tekeninge wat ’n mens nêrens anders sien nie.
+ *  Kry die kind een, kom dit bo in ’n sirkel en die sin sê wat dit is. Voor dit bly die wenk staan. */
+export function vergrootglas({ asset_id, glass }, adres) {
   const e = maak("vergrootglas");
-  const lens = document.createElement("div"), ruit = document.createElement("div");
+  const lens = document.createElement("div"), ruit = document.createElement("div"), bo = document.createElement("div");
   lens.className = "lens";
   ruit.className = "ruit";
+  bo.className = "vondse";
   lens.style.width = `${glass.w}%`;
   ruit.style.backgroundImage = `url("${adres(asset_id)}")`;
   const g = glass.w * 0.92; // hoe breed die ruit is, in persentasie van die prent
   ruit.style.backgroundSize = `${(glass.zoom * 1e4) / g}%`;
+  const vondse = glass.finds.map((v) => {
+    const b = figuur(adres(v.asset_id)), sirkel = document.createElement("span");
+    b.style.width = `${(v.w * glass.zoom * 100) / g}%`;
+    ruit.append(b);
+    sirkel.textContent = "?";
+    bo.append(sirkel);
+    return { ...v, b, sirkel, gekry: false };
+  });
   lens.append(ruit, figuur(adres(glass.asset_id)));
-  e.append(lens);
+  e.append(lens, bo);
   const [x0, y0, x1, y1] = glass.area;
-  let p = { x: glass.spots[0][0], y: glass.spots[0][1] }, n = 0;
+  let p, n = 0, sin = "";
+  /** Is daar nou iets nuuts in die middel van die glas? */
+  function kyk() {
+    const v = vondse.find((q) => !q.gekry && Math.hypot(q.x - p.x, q.y - p.y) < (g / glass.zoom) * 0.34);
+    if (!v) return false;
+    v.gekry = true;
+    const b = figuur(adres(v.asset_id));
+    v.sirkel.replaceChildren(b);
+    v.sirkel.classList.add("wys");
+    opspring(b);
+    klank.poef(0.6);
+    const oor = vondse.filter((q) => !q.gekry).length;
+    sin = oor ? `${v.text} ${glass.left.replace("{}", oor)}` : glass.done;
+    return true;
+  }
   const sit = (x, y) => {
     p = { x: Math.min(x1, Math.max(x0, x)), y: Math.min(y1, Math.max(y0, y)) };
     lens.style.left = `${p.x}%`;
     lens.style.top = `${p.y}%`;
     const pos = (v) => ((glass.zoom * v - g / 2) / (glass.zoom * 100 - g)) * 100;
     ruit.style.backgroundPosition = `${pos(p.x)}% ${pos(p.y)}%`;
+    for (const v of vondse) {
+      v.b.style.left = `${50 + ((v.x - p.x) * glass.zoom * 100) / g}%`;
+      v.b.style.top = `${50 + ((v.y - p.y) * glass.zoom * 100) / g}%`;
+    }
   };
-  sit(p.x, p.y);
-  let af = null, gesleep = false;
+  sit(...glass.start);
+  let af = null, meld = false;
+  const roep = () => { meld = true; e.closest(".raam")?.querySelector(".raak")?.click(); }; // die sin verskyn, soos by enige ander aanraking
   lens.addEventListener("pointerdown", (ev) => {
     const q = plek(e, ev);
     af = { x: p.x - q.x, y: p.y - q.y };
@@ -76,23 +105,18 @@ export function vergrootglas({ asset_id, glass, optional_text }, adres) {
     if (!af) return;
     const q = plek(e, ev);
     sit(q.x + af.x, q.y + af.y);
+    if (kyk()) roep();
   });
-  const los = () => {
-    if (!af) return;
-    af = null;
-    lens.classList.remove("vas");
-    gesleep = true;
-    e.closest(".raam")?.querySelector(".raak")?.click(); // die antwoord verskyn, soos by enige ander aanraking
-  };
+  const los = () => { af = null; lens.classList.remove("vas"); };
   lens.addEventListener("pointerup", los);
   lens.addEventListener("pointercancel", los);
   e.raakEffek = (ev) => {
+    if (meld) { meld = false; return sin; }
     const q = plek(e, ev);
-    if (gesleep) gesleep = false;
-    else if (q) sit(q.x, q.y);
-    else { n += 1; sit(...glass.spots[n % glass.spots.length]); }
-    speel([["blaai"]], { lyn: "raak", krag: 0.5, rus: 2 });
-    return optional_text;
+    if (q) sit(q.x, q.y);
+    else { const v = vondse.find((w) => !w.gekry) ?? vondse[n++ % vondse.length]; sit(v.x, v.y); } // sleutelbord: spring na die volgende een
+    if (!kyk()) speel([["blaai"]], { lyn: "raak", krag: 0.5, rus: 2 });
+    return sin;
   };
   return e;
 }
@@ -136,8 +160,8 @@ export function stoomwolk(rgb = "250 250 248") {
 
 // Waar die lokomotief se wiele en stang sit, as breuke van sy prent (uit gereedskap/kruger-miljoene/1_prente.py).
 const LOK = { b: 560, h: 324, wiele: [[0.3017, 0.8464], [0.5113, 0.8464], [0.7195, 0.8464]], skyf: 0.175, stang: [0.5075, 0.8724, 0.4615], krukas: 0.026, skoorsteen: [0.829, 0.03], spoor: 0.985 };
-/** Die trein ry van links na regs oor die prent. Die wiele draai so vinnig as wat hy ry, en die stang loop saam. */
-export function trein({ train }, adres) {
+/** klaar() word geroep as die trein oor is. Die trein ry van links na regs oor die prent. Die wiele draai so vinnig as wat hy ry, en die stang loop saam. */
+export function trein({ train }, adres, klaar = null) {
   const e = maak("trein", "canvas"), g = e.getContext("2d");
   const P = {};
   const wa = train.cars.map((naam) => [naam, ""]);
@@ -212,8 +236,8 @@ export function trein({ train }, adres) {
     }
     for (const w of wolke) { w.t += dt / 2.4; w.r += lb() * 0.05 * dt; w.y -= lb() * 0.2 * dt; w.x += lb() * 0.06 * dt; }
     wolke = wolke.filter((w) => w.t < 1);
-    const klaar = x > B + lengte();
-    if (klaar && !wolke.length) { x = null; loop = 0; teken(); return; }
+    const oor = x > B + lengte();
+    if (oor && (klaar || !wolke.length)) { x = null; loop = 0; wolke = []; teken(); klaar?.(); return; }
     teken();
     loop = e.isConnected && !document.hidden ? requestAnimationFrame(slag) : 0;
     if (!loop) { x = null; wolke = []; }
@@ -266,10 +290,43 @@ export function blinding({ blind }, adres) {
   let toe = false;
   e.raakEffek = eenkeer(700, () => {
     toe = !toe;
+    e.toe = toe;
     gat.classList.toggle("toe", toe);
     klank.blinding(0.8);
     return toe ? blind.down : blind.up;
   });
+  return e;
+}
+
+/** Twee prente in een toneel: die trein ry oor die brug, en dan sien ’n mens Oom Paul binne-in by die venster. Ná die blinding begin dit weer. */
+export function brugvenster(toneel, adres) {
+  const e = maak("brugvenster");
+  let binne = false, n = 0, laas = 0;
+  const raak = () => e.closest(".raam")?.querySelector(".raak")?.click();
+  const brug = trein(toneel, adres, () => { binne = true; raak(); }); // die prent en die sin ruil vanself
+  const kamer = document.createElement("div"), venster = blinding(toneel.then, adres), agter = figuur("", "agter");
+  kamer.className = "kamer";
+  kamer.append(agter, venster);
+  e.append(brug, kamer);
+  e.raakEffek = (ev) => {
+    if (!agter.getAttribute("src")) agter.src = adres(toneel.then.asset_id);
+    if (!binne) {
+      n += 1;
+      if (!beweeg() && n % 2 === 0) { brug.raakEffek(ev); binne = true; } else return brug.raakEffek(ev); // sonder beweging: eers die trein, dan die venster
+    }
+    if (!kamer.classList.contains("wys")) { kamer.classList.add("wys"); n = 0; laas = performance.now(); return toneel.then.text; }
+    if (performance.now() - laas < 700) return n % 2 ? toneel.then.blind.down : n ? toneel.then.blind.up : toneel.then.text; // ’n vee tel een keer
+    laas = performance.now();
+    if (n >= 2) { // af en weer op was daar: terug na die brug
+      binne = false;
+      n = 1;
+      kamer.classList.remove("wys");
+      return brug.raakEffek(ev);
+    }
+    const sê = venster.raakEffek(ev);
+    n = venster.toe ? 1 : n + 1;
+    return sê;
+  };
   return e;
 }
 

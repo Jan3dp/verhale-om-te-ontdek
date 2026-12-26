@@ -10,6 +10,7 @@ const SLOTOOP = "M7 11V8a5 5 0 0 1 9.600-2M6 11h12v9H6zM12 14.500v2.500";
 const AF = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M5.700 5.700l12.600 12.600";
 const POTLOOD = "M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500";
 const LUIDSPREKER = "M4 9.500v5h3.500L12 19V5L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11";
+const MIKROFOON = "M12 3a3 3 0 0 1 3 3v5.500a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500M8.500 21.500h7";
 const SPELE = [["na", BOEK, "Ná die storie"], ["oop", SLOTOOP, "Altyd oop"], ["af", AF, "Af"]];
 
 const lukraak = (van, tot) => van + Math.floor(Math.random() * (tot - van + 1));
@@ -108,7 +109,10 @@ function instellings(stories, verander) {
     el("div", { class: "ouerry" }, ...[["proeflees", POTLOOD, "Teks"], ["klanke", LUIDSPREKER, "Klank"]].map(([gids, prent, woord]) =>
       el("a", { class: "ouerknop", href: `${wortel}${gids}/index.html`, "aria-label": `${woord}: merk en stuur regstellings` }, ikoon("lyn", prent), woord))));
 
-  return el("div", { class: "ouerstel" }, spele, wys, help, oor, sê, el("p", { class: "klein", text: "Dit geld net op hierdie toestel." }));
+  const voorlees = el("fieldset", { class: "ouerblok" }, el("legend", { text: "Lees self voor" }),
+    el("div", { class: "ouerry" }, el("a", { class: "ouerknop", href: `${wortel}opneem/index.html` }, ikoon("lyn", MIKROFOON), "Neem ’n storie op")));
+
+  return el("div", { class: "ouerstel" }, spele, wys, voorlees, help, oor, sê, el("p", { class: "klein", text: "Dit geld net op hierdie toestel." }));
 }
 
 /** Maak die hoekie oop. verander() laat die tuisblad dadelik nuut wys. */

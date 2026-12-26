@@ -120,11 +120,36 @@ function luisterknop(toneel) {
 }
 
 const MERKE = { // is dit seker, of word dit net vertel?
-  weet: "M5 12.500l4.500 4.500L19 7.500", vertel: "M4 5h16v11h-9l-4 4v-4H4zM8 10.500h.01M12 10.500h.01M16 10.500h.01", besluit: "M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.200-1.500 2.300M12 18.500h.01",
+  weet: "M5 12.500l4.500 4.500L19 7.500", vertel: "M4 5h16v11h-9l-4 4v-4H4zM8 10.500h.01M12 10.500h.01M16 10.500h.01", koerant: "M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-4 0M7 8.500h7M7 12h7M7 15.500h4", besluit: "M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.200-1.500 2.300M12 18.500h.01",
 };
 const merkie = ({ kind, text }) => el("p", { class: `merkie ${kind}-merk` }, ikoon("", MERKE[kind]), text);
 
-function maakToneel(toneel, bates, nommer, klanke) {
+/** “Waar is die goud nou?”: raak dit en die leidraad kom in die speurboekie. In die laaste toneel lê almal langs mekaar. */
+const leidrade = new Map();
+function leidraad({ asset_id, text, quiet }, vraag, toneel, gids) {
+  const b = el("button", { class: "leidraad", type: "button", "aria-expanded": "false" },
+    el("span", { class: "plakker" }, el("span", { class: "nog", "aria-hidden": "true", text: "?" }), el("img", { src: gids(asset_id), alt: "", loading: "lazy" })),
+    el("span", { text: vraag }));
+  const sê = el("p", { class: "leidsin", role: "status" });
+  b.addEventListener("click", () => {
+    if (!b.classList.contains("oop") && !quiet) speel([["blaai"]], { lyn: "raak", krag: 0.6 });
+    b.classList.add("oop");
+    b.setAttribute("aria-expanded", "true");
+    sê.textContent = text;
+    leidrade.get(toneel.id)?.();
+  });
+  return el("div", { class: "leidraadry" }, b, sê);
+}
+/** Al die leidrade. Wat die kind nog nie gekry het nie, is ’n “?” wat na daardie toneel toe gaan. */
+function speurboekie(tonele, naam, gids) {
+  return el("div", { class: "speurboekie", role: "group", "aria-label": naam }, ...tonele.map((t) => {
+    const a = el("a", { href: `#${t.id}`, "aria-label": `${t.title}: nog nie gekry nie` }, el("span", { class: "nog", "aria-hidden": "true", text: "?" }), el("img", { src: gids(t.clue.asset_id), alt: "", loading: "lazy" }));
+    leidrade.set(t.id, () => { a.classList.add("oop"); a.setAttribute("aria-label", `${t.title}: ${t.clue.text}`); a.title = t.clue.text; });
+    return a;
+  }));
+}
+
+function maakToneel(toneel, bates, nommer, klanke, boek) {
   const bate = bates.get(toneel.asset_id);
   const gids = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
   const raam = prent(toneel, bate, nommer === 0, gids);
@@ -135,6 +160,8 @@ function maakToneel(toneel, bates, nommer, klanke) {
     el("div", { class: "kopry" }, el("h2", { id: kopId, tabindex: "-1", text: toneel.title }), luister),
     el("p", { class: "skerm", text: toneel.screen_text }),
     vertelling(toneel.narration, { ...klanke, ...toneel.sounds }));
+  if (toneel.clue && boek) teks.append(leidraad(toneel.clue, boek.ask, toneel, gids));
+  if (toneel.clue_list && boek) teks.append(speurboekie(boek.tonele, boek.title, gids));
   const antwoord = el("p", { class: "ontdekking", "aria-live": "polite" });
   const oorneem = toneel.arrive ? vanself(raam, toneel.arrive) : null;
 
@@ -185,6 +212,7 @@ function maakToneel(toneel, bates, nommer, klanke) {
       const [naam, rus] = RAAKKLANK[toneel.effect] ?? [];
       if (naam) speel([[naam]], { lyn: "raak", rus });
       const sê = raam.raakEffek?.(ev) ?? toneel.optional_text;
+      if (sê === "") return; // nog niks gekry nie: die wenk bly staan
       const art = raak.closest("section");
       if (vanvoor) {
         art.classList.remove("wakker");
@@ -213,9 +241,9 @@ function maakToneel(toneel, bates, nommer, klanke) {
 }
 
 /** ’n Ou aflaai kan nuwe kode by ou teks kry. Wys dan net die prent en storie, eerder as om die hele verhaal te laat val. */
-function veiligToneel(toneel, bates, nommer, klanke) {
+function veiligToneel(toneel, bates, nommer, klanke, boek) {
   try {
-    return maakToneel(toneel, bates, nommer, klanke);
+    return maakToneel(toneel, bates, nommer, klanke, boek);
   } catch (fout) {
     console.warn(`Toneel ${toneel.id} wys sonder sy speletjie:`, fout);
     return maakToneel({ ...toneel, effect: null, swim: null, game: null, find: null, room: null, herd: null }, bates, nommer, klanke);
@@ -366,7 +394,8 @@ export async function bou(verhaalId, houer) {
     const d = await laai(`inhoud/${id}.json`);
     const bates = new Map(d.assets.map((a) => [a.id, a]));
     const adres = (naam) => beeldgids + bates.get(naam).files.at(-1).file;
-    const tonele = d.scenes.map((t, i) => veiligToneel(t, bates, i, d.sounds));
+    const boek = d.clue_book ? { ...d.clue_book, tonele: d.scenes.filter((t) => t.clue) } : null;
+    const tonele = d.scenes.map((t, i) => veiligToneel(t, bates, i, d.sounds, boek));
     // ’n Dinkspeletjie staan as ’n eie blok reg ná sy toneel.
     const speel = lees("ouers:speletjies") !== "af"; // ’n ouer kan speletjies afsit (js/ouers.js)
     const blokke = tonele.flatMap((t, i) => [t, speel && d.scenes[i].think ? dinkspel(d.scenes[i].think, adres, adres(d.scenes[i].think.card ?? d.scenes[i].asset_id)) : null]);

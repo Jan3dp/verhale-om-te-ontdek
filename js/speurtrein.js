@@ -1,14 +1,14 @@
-// “Die speurtrein”: ’n stoomtrein ry op drie spore. Kry die ses stukke van ’n ou kaart en pas op vir goed op die spoor.
+// “Die speurtrein”: ’n stoomtrein ry op drie spore. Kry die ses bladsye van ’n ou boekie en pas op vir goed op die spoor.
 // By elke stuk staan vlae: dit is jou kontrolepunt. Tref jy iets, kos dit ’n kans en ry jy terug na die laaste vlag, maar jy hou jou stukke.
 // Is die kanse op, het jy verloor en begin jy heel voor. Net by “Eie tyd” kan ’n mens nie verloor nie: daar wag die trein.
-// Die spoor en grond word met kode geteken; die trein, koeie, bome, tonnel en kaart is los prente wat net ewe veel groter of kleiner word.
+// Die spoor en grond word met kode geteken; die trein, koeie, bome, tonnel en bladsye is los prente wat net ewe veel groter of kleiner word.
 import { el } from "./gedeel.js";
 import { ikoonknop, stelIkoon, sterre } from "./ikone.js";
 import { klank } from "./klank.js";
 import { stoomwolk } from "./kruger.js";
 import { meter, verloor } from "./verloor.js";
 
-// tyd: sekondes tussen rye; twee: kans dat twee spore vol is; sprong: hoe ver die oop spoor mag skuif; elke: hoeveel rye per kaartstuk; kanse: hoeveel keer jy iets mag tref.
+// tyd: sekondes tussen rye; twee: kans dat twee spore vol is; sprong: hoe ver die oop spoor mag skuif; elke: hoeveel rye per bladsy; kanse: hoeveel keer jy iets mag tref.
 export const VLAKKE = {
   eie: { tyd: 1.5, twee: 0.3, sprong: 1, elke: 2, kanse: 0, wag: true },
   maklik: { tyd: 2.5, twee: 0.15, sprong: 1, elke: 2, kanse: 5 },
@@ -139,8 +139,8 @@ const PRENT = {
   os: { b: 0.8 }, koei: { b: 0.86 }, klippe: { b: 0.86 }, boom: { b: 0.96 }, trollie: { b: 0.84 }, hooiwa: { b: 0.8 },
   doringboom: { b: 2 }, gras: { b: 0.5 }, aalwyn: { b: 0.8 }, miershoop: { b: 0.75 },
   groenboom: { b: 1.9 }, koorsboom: { b: 1.9 }, piesang: { b: 1.35 }, bos: { b: 0.95 },
-  tonnel: { b: 4.9 }, stasie: { b: 3.1 }, kaartstuk: { b: 0.42 }, rooivlag: { b: 0.31, anker: 0.16 }, geelvlag: { b: 0.765, anker: 0.06 },
-  hoeveld: {}, laeveld: {}, kaart: {},
+  tonnel: { b: 4.9 }, stasie: { b: 3.1 }, bladsy: { b: 0.42 }, rooivlag: { b: 0.31, anker: 0.16 }, geelvlag: { b: 0.765, anker: 0.06 },
+  hoeveld: {}, laeveld: {}, boekie: {},
 };
 const HOEVELD = ["gras", "doringboom", "gras", "aalwyn", "gras", "miershoop"], LAEVELD = ["bos", "groenboom", "piesang", "bos", "koorsboom", "bos"];
 const SKOOR = { reguit: 0.5, links: 0.33, regs: 0.655 }; // waar die skoorsteen is
@@ -272,23 +272,12 @@ export function speurtrein({ W: T, raam, plek: onder, adres, sê }) {
     for (let i = 0; i < 9; i++) sit(i % 3 ? "bos" : "gras", x + (i - 4) * 1.25 * u, y - (4.3 - Math.abs(i - 4) * 0.55 + lot(i) * 0.3) * u, u * 1.3);
   }
   function kaartjie(x, y, k, q) { // die ses vakkies, en die stukke wat jy het
-    const m = P.kaart;
+    const m = P.boekie;
     for (let i = 0; i < STUKKE; i++) {
       const a = x + (i % 3) * k, b = y + Math.floor(i / 3) * k;
       if (i < s.stukke && m?.naturalWidth) { const d = m.naturalWidth / 3; g.drawImage(m, (i % 3) * d, Math.floor(i / 3) * d, d, d, a, b, k, k); } else { g.fillStyle = "rgb(255 255 255 / .6)"; g.fillRect(a, b, k, k); }
       if (q < 0.95) { g.strokeStyle = "#7a5a30"; g.lineWidth = 1.5; g.strokeRect(a, b, k, k); }
     }
-  }
-  function groot(teks, y, grootte) {
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.font = `bold ${grootte}px Georgia, serif`;
-    g.lineWidth = grootte * 0.16;
-    g.lineJoin = "round";
-    g.strokeStyle = "rgb(18 48 71 / .85)";
-    g.strokeText(teks, B / 2, y);
-    g.fillStyle = "#fff";
-    g.fillText(teks, B / 2, y);
   }
   function teken() {
     if (!B || !s) return;
@@ -321,7 +310,7 @@ export function speurtrein({ W: T, raam, plek: onder, adres, sê }) {
         gl.addColorStop(1, "rgb(255 226 120 / 0)");
         g.fillStyle = gl;
         g.fillRect(x - 0.5 * u, y - u + hop, u, u);
-        sit("kaartstuk", x, y - 0.23 * u + hop, u);
+        sit("bladsy", x, y - 0.23 * u + hop, u);
       });
     }
     if (s.tonnel !== null && s.z < s.tonnel) { const d = s.tonnel - s.z; by(d, () => { const u = L * diep(d); heuwel(B / 2, Y(d), u); sit("tonnel", B / 2, Y(d), u); }); }
@@ -356,15 +345,14 @@ export function speurtrein({ W: T, raam, plek: onder, adres, sê }) {
       g.textBaseline = "middle";
       g.fillText("!", x, y + 1);
     }
-    // die kaart: ses vakkies bo, en groot aan die einde
+    // die boekie: ses vakkies bo, en groot aan die einde
     const q = s.klaar ? 1 - (1 - s.kaart) ** 3 : 0, k0 = 27, k1 = (B * 0.9) / 3, k = k0 + (k1 - k0) * q;
     const x0 = (B - 3 * k0 - 12) * (1 - q) + ((B - 3 * k1) / 2) * q, y0 = 12 * (1 - q) + ((H - 2 * k1) / 2) * q;
     if (q) { g.fillStyle = `rgb(18 48 71 / ${0.6 * q})`; g.fillRect(0, 0, B, H); }
     if (!s.verloor) kaartjie(x0, y0, k, q);
-    if (q > 0.9) groot("?", H / 2, k * 0.95);
     for (const f of s.vlieg) {
       const e = f.t;
-      sit("kaartstuk", X(f.b, 0) * (1 - e) + (x0 + ((f.n % 3) + 0.5) * k) * e, (BAS - L * 0.4) * (1 - e) + (y0 + k) * e, L * (1.3 - 0.7 * e));
+      sit("bladsy", X(f.b, 0) * (1 - e) + (x0 + ((f.n % 3) + 0.5) * k) * e, (BAS - L * 0.4) * (1 - e) + (y0 + k) * e, L * (1.3 - 0.7 * e));
     }
   }
   function maat() {

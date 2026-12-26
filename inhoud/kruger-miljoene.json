@@ -25,6 +25,10 @@
   "badge_alt": "Oom Paul Kruger met sy hoed",
   "completion_label": "Klaar gedoen",
   "caregiver_note": "Hierdie storie speel in ’n oorlog af, maar niemand kry seer nie. Party dele het regtig gebeur, en party word net vertel. Die merkie by elke toneel sê watter een dit is.",
+  "clue_book": {
+    "title": "Jou speurboekie",
+    "ask": "Waar is die goud nou?"
+  },
   "narration_status": "teks gereed; geen klankopnames ingesluit nie",
   "sources_file": "redaksie/kruger-miljoene/01_BRONNE.md",
   "fact_ids": [
@@ -58,9 +62,9 @@
     "Waarheen is dit? Volgens ’n koerant van 1932 vertel Noome se notaboek van 62 kissies goudstawe wat einde Augustus 1900 na ’n handelshuis in Lourenço Marques is, vandag Maputo. Daarvoor is krediet, kos en voorrade gekry, ook 44 000 sakke meel. Party navorsers dink ’n groot deel is al vroeër Europa toe. Volgens die historikus Vincent Carruthers is die goud gebruik om die oorlog te betaal, nie begrawe nie. Ons het nie die notaboek self gesien nie.",
     "Kruger het ook geld saamgeneem toe hy die land verlaat het. Een biograaf skat dit op £150 000. Of dit reg was, is ’n goeie vraag om met ouer kinders te bespreek.",
     "Kruger se woorde by die brug en die blinding wat hy aanhoudend oplig, kom uit ’n artikel deur die historikus O.J.O. Ferreira. Kruger het nooit teruggekeer nie. Gezina is in 1901 oorlede, en hy in 1904 in Switserland. Hulle het mekaar nooit weer gesien nie. Dit staan nie in die storie nie.",
-    "Goud was ook een van die redes vir die oorlog. Die myne het rykdom gebring, maar die swart mynwerkers wat die meeste van die werk gedoen het, het min betaling gekry en kon nie stem nie. Duisende Boere- en swart burgerlikes is later in kampe dood. Ouer kinders kan daarvoor reg wees.",
-    "Die Britse soldate is nie die “slegtes” nie, en Kruger is nie sonder foute nie. Die mense by die gate en wat hulle sê, is uitgedink. Die speletjie ook: die regte trein het nie op drie spore langs mekaar gery nie, maar daar is regtig ’n ou spoortonnel op hierdie roete, by Waterval-Boven.",
-    "Moet asseblief nie gaan soek of grawe nie. Die grond behoort aan mense, en ou terreine word deur die wet beskerm. Daarom wys die kaart in die speletjie geen regte plek nie.",
+    "Goud was ook een van die redes vir die oorlog. Duisende burgerlikes is later in kampe dood. Ouer kinders kan daarvoor reg wees.",
+    "Die Britse soldate is nie die “slegtes” nie, en Kruger is nie sonder foute nie. Die mense by die gate en wat hulle sê, is uitgedink. Die speletjie en sy ses bladsye ook: ons weet nie hoe Noome se boekie gelyk het nie. Die regte trein het nie op drie spore langs mekaar gery nie, maar daar is regtig ’n ou spoortonnel op hierdie roete, by Waterval-Boven.",
+    "Moet asseblief nie gaan soek of grawe nie. Die grond behoort aan mense, en ou terreine word deur die wet beskerm. Daarom is daar geen kruisie of regte plek op ons kaart nie.",
     "Die prente is met KI gemaak. Ons weet nie presies hoe die bank, die wa of Meindert Noome gelyk het nie."
   ],
   "assets": [
@@ -204,7 +208,7 @@
       "source_filename": "08_By_die_venster.png",
       "web_filename": "08_By_die_venster.webp",
       "used_in": [
-        "nog-een-keer"
+        "die-brug"
       ],
       "note": "Die blinding is los.",
       "files": [
@@ -622,7 +626,7 @@
       "source_filename": "15_Vel_Oom_Paul.png",
       "web_filename": "15_Blinding.webp",
       "used_in": [
-        "nog-een-keer"
+        "die-brug"
       ],
       "note": "Los figuur, van die vel gesny (1_prente.py).",
       "files": [
@@ -630,6 +634,60 @@
           "file": "15_Blinding.webp",
           "width": 560,
           "height": 1036
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "ink-lok",
+      "source_filename": "12_Vel_trein.png",
+      "web_filename": "14_Ink_lok.webp",
+      "used_in": [
+        "raaisel"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Ink_lok.webp",
+          "width": 260,
+          "height": 150
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "ink-oom-paul",
+      "source_filename": "15_Vel_Oom_Paul.png",
+      "web_filename": "14_Ink_oom_paul.webp",
+      "used_in": [
+        "raaisel"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Ink_oom_paul.webp",
+          "width": 260,
+          "height": 336
+        }
+      ],
+      "temporary": false,
+      "cutout": true
+    },
+    {
+      "id": "ink-brood",
+      "source_filename": "14_Vel_speurgoed.png",
+      "web_filename": "14_Ink_brood.webp",
+      "used_in": [
+        "raaisel"
+      ],
+      "note": "Los figuur, van die vel gesny (1_prente.py).",
+      "files": [
+        {
+          "file": "14_Ink_brood.webp",
+          "width": 260,
+          "height": 207
         }
       ],
       "temporary": false,
@@ -978,18 +1036,18 @@
       "cutout": true
     },
     {
-      "id": "st-kaartstuk",
+      "id": "st-bladsy",
       "source_filename": "19_Vel_tonnel_en_stasie.png",
-      "web_filename": "19_Kaartstuk.webp",
+      "web_filename": "19_Bladsy.webp",
       "used_in": [
         "storie-groei"
       ],
-      "note": "Vir “Die speurtrein”.",
+      "note": "Vir “Die speurtrein”. Uit los figure gemaak (3_bladsye.py).",
       "files": [
         {
-          "file": "19_Kaartstuk.webp",
+          "file": "19_Bladsy.webp",
           "width": 150,
-          "height": 155
+          "height": 150
         }
       ],
       "temporary": false,
@@ -1068,16 +1126,16 @@
       "cutout": true
     },
     {
-      "id": "st-kaart",
-      "source_filename": "22_Die_kaart.png",
-      "web_filename": "22_Die_kaart-900.webp",
+      "id": "st-boekie",
+      "source_filename": "22_Boekie.png",
+      "web_filename": "22_Boekie-900.webp",
       "used_in": [
         "storie-groei"
       ],
-      "note": "Vir “Die speurtrein”.",
+      "note": "Vir “Die speurtrein”. Uit los figure gemaak (3_bladsye.py).",
       "files": [
         {
-          "file": "22_Die_kaart-900.webp",
+          "file": "22_Boekie-900.webp",
           "width": 900,
           "height": 600
         }
@@ -1113,11 +1171,11 @@
         "text": "Dit word vertel"
       },
       "screen_text": "Mense soek al meer as honderd jaar na ’n skat.",
-      "narration": "Hou jy van skatte? Dan is hierdie storie vir jou.\n\nMense vertel van ’n groot klomp goud. Dit het lank gelede weggeraak, sê hulle. Hulle noem dit die Kruger-miljoene.\n\nIs dit waar? Vandag is jy die speurder!\n\nKyk by elke prent na die merkie. Party dinge *weet ons*. Ander dinge word net *vertel*. ’n Goeie speurder ken die verskil.",
+      "narration": "Hou jy van skatte? Dan is hierdie storie vir jou.\n\nMense vertel van ’n groot klomp goud. Dit het lank gelede weggeraak, sê hulle. Hulle noem dit die Kruger-miljoene.\n\nIs dit waar? Vandag is jy die speurder!\n\nBy elke prent vra ons: waar is die goud nou? Kyk ook na die merkie. Party dinge *weet ons*. Ander dinge word net *vertel*.",
       "asset_id": "speurtafel",
-      "interaction": "’n Los vergrootglas skuif oor die kaart. Onder die glas is dieselfde prent, net groter.",
-      "hint": "Skuif die vergrootglas oor die kaart. Sien jy ’n kruisie?",
-      "optional_text": "Nee. Nog nie.",
+      "interaction": "’n Los vergrootglas skuif oor die kaart. Onder die glas is dieselfde prent, net groter, en drie ink-tekeninge wat jy nêrens anders sien nie.",
+      "hint": "Skuif die glas. Kry drie dinge!",
+      "optional_text": "Kyk mooi!",
       "fact_ids": [
         "K1"
       ],
@@ -1141,28 +1199,35 @@
           94,
           84
         ],
-        "spots": [
-          [
-            74,
-            50
-          ],
-          [
-            30,
-            64
-          ],
-          [
-            16,
-            54
-          ],
-          [
-            52,
-            72
-          ],
-          [
-            70,
-            66
-          ]
-        ]
+        "start": [
+          36,
+          54
+        ],
+        "finds": [
+          {
+            "asset_id": "ink-lok",
+            "x": 78,
+            "y": 46,
+            "w": 8.5,
+            "text": "’n Trein!"
+          },
+          {
+            "asset_id": "ink-oom-paul",
+            "x": 17,
+            "y": 63,
+            "w": 6,
+            "text": "Oom Paul!"
+          },
+          {
+            "asset_id": "ink-brood",
+            "x": 56,
+            "y": 52,
+            "w": 7.5,
+            "text": "’n Brood!"
+          }
+        ],
+        "left": "Nog {}.",
+        "done": "Al drie! ’n Trein, Oom Paul en … ’n brood? Snaaks!"
       }
     },
     {
@@ -1191,7 +1256,12 @@
         "y": 0.5,
         "zoom": 1
       },
-      "alt": "Oom Paul sit by sy vrou se bed en hou haar hand vas. Sy hoed lê op die kombers en sy tas staan reg."
+      "alt": "Oom Paul sit by sy vrou se bed en hou haar hand vas. Sy hoed lê op die kombers en sy tas staan reg.",
+      "clue": {
+        "asset_id": "sakkie-goud",
+        "text": "Nog in die bank in Pretoria.",
+        "quiet": true
+      }
     },
     {
       "id": "gee-die-goud",
@@ -1220,6 +1290,10 @@
         "zoom": 1
       },
       "alt": "Voor die bank praat die jong Jan Smuts met die baas van die bank, wat sy arms vou. Langs hulle wag twee mans by ’n leë wa.",
+      "clue": {
+        "asset_id": "kissie",
+        "text": "Op die wa, op pad na die stasie."
+      },
       "boxes": {
         "asset_id": "kissie",
         "says": [
@@ -1263,7 +1337,7 @@
         "text": "Dit weet ons"
       },
       "screen_text": "Die goud ry met ’n trein weg.",
-      "narration": "Die goud gaan ook op ’n trein. Net betyds! Die volgende dag is die Britse soldate in Pretoria.\n\n*Tjoef-tjoef, tjoef-tjoef!* Deur die donker ry die trein, al verder oos.\n\nLangs die goud sit ’n paar wagte. Sou jy kon slaap langs soveel goud?\n\nVroeg in die oggend stop die trein. Die goud is veilig. En dit het nog nie weggeraak nie!",
+      "narration": "Die goud gaan ook op ’n trein. Net betyds! Die volgende dag is die Britse soldate in Pretoria.\n\n*Tjoef-tjoef, tjoef-tjoef!* Deur die donker ry die trein, al verder oos.\n\nLangs die goud sit ’n paar wagte. Sou jy kon slaap langs soveel goud?\n\nVroeg in die oggend stop die trein. Die goud is veilig.",
       "asset_id": "spoor-nag",
       "interaction": "Die los trein ry van links na regs verby. Die wiele en stang loop saam.",
       "hint": "Raak die spoor. Wat kom daar aan?",
@@ -1281,6 +1355,10 @@
         "zoom": 1
       },
       "alt": "’n Donker veld onder die sterre en ’n halfmaan. ’n Leë spoor loop dwarsoor die veld.",
+      "clue": {
+        "asset_id": "kr-goudwa",
+        "text": "Op die trein, al verder oos."
+      },
       "train": {
         "y": 74.8,
         "w": 44,
@@ -1343,7 +1421,7 @@
         "text": "Dit weet ons"
       },
       "screen_text": "Oom Paul woon in ’n treinwa.",
-      "narration": "Weet jy waar woon Oom Paul nou? In ’n treinwa!\n\nSy regering werk by die spoor. Hulle skryf briewe en maak planne.\n\nMaar ’n oorlog kos baie geld. Mense moet betaal word. Almal moet eet.\n\nWaarmee betaal hulle? Ja! Met goud.\n\nSpeurder, skryf dit neer: ’n deel van die goud is gebruik.",
+      "narration": "Weet jy waar woon Oom Paul nou? In ’n treinwa!\n\nSy regering werk by die spoor. Hulle skryf briewe en maak planne.\n\nDie goud is ook hier. Maar kyk, speurder! Kissie vir kissie word dit minder. Waarheen gaan dit?\n\nOnthou dié vraag.",
       "asset_id": "treinhuis",
       "interaction": "Twee los prente van Oom Paul in die venster: sonder hoed, en dan met sy hoed op.",
       "hint": "Klop aan die groot venster. Wie is tuis?",
@@ -1362,6 +1440,10 @@
         "zoom": 1
       },
       "alt": "Oom Paul se treinwa staan by ’n klein stasie. Klerke skryf briewe aan ’n tafel, en een dra ’n pak briewe.",
+      "clue": {
+        "asset_id": "kr-wa",
+        "text": "By Oom Paul se trein. Maar dit word minder!"
+      },
       "window": {
         "x": 50.9,
         "y": 22.2,
@@ -1386,78 +1468,60 @@
     },
     {
       "id": "die-brug",
-      "title": "Moenie die brug breek nie",
-      "mark": {
-        "kind": "weet",
-        "text": "Dit weet ons"
-      },
-      "screen_text": "Oom Paul sê die brug moet bly staan.",
-      "narration": "Die soldate kom weer nader. Oom Paul moet oorsee gaan om hulp te vra. Hy ry met die trein tot by die grens.\n\nDaar is ’n groot brug oor ’n rivier. ’n Generaal vra vir Oom Paul:\n\n“Moet ons die brug opblaas as u oor is?”\n\nDan kan die soldate nie agterna kom nie. Wat sou jy sê?\n\n“Nee,” sê Oom Paul. “Daar is al genoeg verwoes.”\n\nEn die brug bly staan.",
-      "asset_id": "brug",
-      "interaction": "Die los trein ry oor die brug.",
-      "hint": "Raak die brug. Sal die trein veilig oorkom?",
-      "optional_text": "Tjoef-tjoef! Die trein is veilig oor.",
-      "fact_ids": [
-        "K9"
-      ],
-      "tone": "Rustig en ernstig.",
-      "audio_file": null,
-      "effect": "trein",
-      "view": {
-        "ratio": 1,
-        "x": 0.5,
-        "y": 0.5,
-        "zoom": 1
-      },
-      "alt": "’n Lang ysterbrug op klippilare oor ’n breë, stil rivier. Die son is amper weg.",
-      "train": {
-        "y": 50.9,
-        "w": 38,
-        "secs": 6.4,
-        "cars": [
-          "kr-wa",
-          "kr-wa"
-        ],
-        "says": [
-          "Tjoef-tjoef! Die trein is veilig oor."
-        ]
-      }
-    },
-    {
-      "id": "nog-een-keer",
       "title": "Net nog een keer kyk",
       "mark": {
         "kind": "weet",
         "text": "Dit weet ons"
       },
-      "screen_text": "Oom Paul wil sy land nog een keer sien.",
-      "narration": "Nou is die trein oor die grens. Dit is amper donker.\n\nOom Paul sit by die venster. Hy trek die blinding op. Hy wil nog een keer kyk.\n\n“Netnou sien iemand u!” En af gaan die blinding.\n\nMaar op gaan dit weer! Oom Paul het trane in sy oë. Hy is lief vir sy land.\n\n’n Paar weke later klim hy op ’n groot skip. En die mense wonder: waar is al die goud?",
-      "asset_id": "treinvenster",
-      "interaction": "Die los blinding skuif agter die raam af en weer op.",
-      "hint": "Raak die blinding. Op of af?",
-      "optional_text": "Op! Oom Paul kyk nog een keer.",
+      "screen_text": "Oom Paul moet sy land groet.",
+      "narration": "Die soldate kom weer nader. Oom Paul moet oorsee gaan om hulp te vra. Hy ry met die trein tot by ’n groot brug.\n\n“Moet ons die brug opblaas as u oor is?” vra ’n generaal. Dan kan die soldate nie agterna kom nie.\n\n“Nee,” sê Oom Paul. “Daar is al genoeg verwoes.”\n\nNou is hy oor die grens. Hy trek die blinding op. Hy wil nog een keer kyk.\n\n“Netnou sien iemand u!” En af gaan die blinding. Maar op gaan dit weer!\n\nOom Paul het trane in sy oë. Hy is lief vir sy land. ’n Paar weke later klim hy op ’n groot skip.",
+      "asset_id": "brug",
+      "interaction": "Die los trein ry oor die brug. Dan ruil die prent: Oom Paul by die venster, met ’n los blinding wat af en op skuif.",
+      "hint": "Raak die brug. Sal die trein veilig oorkom?",
+      "optional_text": "Tjoef-tjoef! Daar gaan Oom Paul.",
       "fact_ids": [
+        "K9",
         "K10",
         "K11"
       ],
-      "tone": "Sag en hartseer.",
+      "tone": "Rustig, en dan hartseer.",
       "audio_file": null,
-      "effect": "blinding",
+      "effect": "brugvenster",
       "view": {
         "ratio": 1,
         "x": 0.5,
         "y": 0.5,
         "zoom": 1
       },
-      "alt": "Oom Paul sit in die trein en kyk by die venster uit. Buite sak die son oor die veld.",
-      "blind": {
-        "asset_id": "blinding",
-        "x": 57.5,
-        "y": 16.6,
-        "w": 37.8,
-        "h": 34.9,
-        "down": "Af! Nou kan niemand hom sien nie.",
-        "up": "Op! Oom Paul kyk nog een keer."
+      "alt": "’n Lang ysterbrug op klippilare oor ’n breë, stil rivier. Die son is amper weg. In die volgende prent sit Oom Paul in die trein en kyk by die venster uit.",
+      "clue": {
+        "asset_id": "oom-paul-hoed",
+        "text": "Saam met Oom Paul? Party sê ja, party sê nee."
+      },
+      "train": {
+        "y": 50.9,
+        "w": 38,
+        "secs": 5.2,
+        "cars": [
+          "kr-wa",
+          "kr-wa"
+        ],
+        "says": [
+          "Tjoef-tjoef! Daar gaan Oom Paul."
+        ]
+      },
+      "then": {
+        "asset_id": "treinvenster",
+        "text": "Veilig oor! Raak nou die blinding.",
+        "blind": {
+          "asset_id": "blinding",
+          "x": 57.5,
+          "y": 16.6,
+          "w": 37.8,
+          "h": 34.9,
+          "down": "Af! Nou kan niemand hom sien nie.",
+          "up": "Op! Oom Paul kyk nog een keer."
+        }
       }
     },
     {
@@ -1468,7 +1532,7 @@
         "text": "Dit word vertel"
       },
       "screen_text": "Elke keer as iemand vertel, word die skat groter.",
-      "narration": "“Oom Paul het goud weggesteek!” fluister een.\n\n“’n Hele wa vol!” sê die volgende een.\n\n“Nee, ’n hele trein vol!” roep nog een.\n\nSo word die storie al groter. Mense vat hulle grawe en begin soek. Hulle grawe hier. Hulle grawe daar.\n\nEn wat kry hulle? Gate!\n\nKom ons soek slimmer. Klim op die speurtrein!",
+      "narration": "Oom Paul is weg. En die mense wonder: waar is al die goud?\n\n“Oom Paul het goud weggesteek!” fluister een.\n\n“’n Hele wa vol!” sê die volgende een.\n\n“Nee, ’n hele trein vol!” roep nog een.\n\nSo word die storie al groter. Mense vat hulle grawe en begin soek. Hulle grawe hier. Hulle grawe daar.\n\nEn wat kry hulle? Gate!\n\nKom ons soek slimmer, in ’n ou boekie. Klim op die speurtrein!",
       "asset_id": "gate",
       "interaction": "Raak die mense een vir een: elke keer word die skat groter. Onder die teks is die speletjie.",
       "hint": "Raak die mense. Wat vertel elkeen?",
@@ -1486,6 +1550,10 @@
         "zoom": 1
       },
       "alt": "Drie mense staan tussen ’n klomp gate in die rooi grond en krap kop. Daar is niks in die gate nie.",
+      "clue": {
+        "asset_id": "glas",
+        "text": "In ’n gat? Nee, daar is niks."
+      },
       "grow": {
         "done": "Elke keer word die skat groter! Maar in die gate is niks.",
         "spots": [
@@ -1518,12 +1586,12 @@
       "think": {
         "kind": "speurtrein",
         "title": "Die speurtrein",
-        "text": "Kry die ses kaartstukke. Pas op vir koeie!",
+        "text": "Kry die ses bladsye van die ou boekie. Pas op vir koeie!",
         "label": "Speletjie",
         "safety": null,
         "card": "speurtrein-kaart",
         "words": {
-          "board": "’n Stoomtrein ry op drie spore. Gebruik die pyltjies links en regs. Kies ’n oop spoor en kry ses stukke van ’n ou kaart.",
+          "board": "’n Stoomtrein ry op drie spore. Gebruik die pyltjies links en regs. Kies ’n oop spoor en kry die ses bladsye van ’n ou boekie.",
           "levels": {
             "eie": "Eie tyd",
             "maklik": "Maklik",
@@ -1531,12 +1599,12 @@
             "moeilik": "Moeilik"
           },
           "pick": "Hoe moeilik?",
-          "start": "Kry die ses kaartstukke. Pas op!",
+          "start": "Kry die ses bladsye. Pas op!",
           "starts": {
             "eie": "Kies ’n oop spoor. Die trein wag."
           },
-          "piece": "’n Kaartstuk! Nog {}.",
-          "piece1": "’n Kaartstuk! Nog een.",
+          "piece": "’n Bladsy! Nog {}.",
+          "piece1": "’n Bladsy! Nog een.",
           "hits": {
             "os": "’n Os! Toet-toet!",
             "koei": "’n Koei! Toet-toet!",
@@ -1555,12 +1623,12 @@
             "alses": "Al ses! Stasie toe!",
             "tonnel": "’n Donker tonnel!",
             "laeveld": "Die groen Laeveld!",
-            "klaar": "Die kaart is heel! Maar waar is die kruisie?"
+            "klaar": "Die boekie is heel! Wat staan daarin?"
           },
           "chance": "Nog {} kanse.",
           "chance1": "Laaste kans!",
           "chances": "Kanse oor: {}",
-          "lost": "Verloor! Jy het {} van {} stukke.",
+          "lost": "Verloor! Jy het {} van {} bladsye.",
           "retry": "Probeer weer",
           "left": "Links",
           "right": "Regs",
@@ -1577,11 +1645,11 @@
       "id": "goud-word-brood",
       "title": "Goud word brood",
       "mark": {
-        "kind": "weet",
-        "text": "Dit weet ons"
+        "kind": "koerant",
+        "text": "Dit staan in ’n ou koerant"
       },
-      "screen_text": "Party van die goud is vir geld en kos verkoop.",
-      "narration": "Kyk wat het ons speurders gekry! ’n Man met die naam Meindert Noome moes die goud oppas. Hy het alles in ’n boekie geskryf.\n\nDaar staan van twee-en-sestig kissies goud. Dit is met die trein na die see toe gestuur en daar verkoop.\n\nEn wat het hulle vir die goud gekry? Geld om mee te koop, en kos. Ook vier-en-veertig duisend sakke meel!\n\nWeet jy wat maak ’n mens met meel? Brood!\n\nParty van die skat is dalk net … opgeëet. *Njam!*",
+      "screen_text": "’n Ou boekie vertel van goud en meel.",
+      "narration": "Kyk, die ou boekie! Meindert Noome het dit geskryf. Hy moes die goud oppas, toe Oom Paul nog in sy treinwa gewoon het. Jare later het ’n koerant daaroor vertel.\n\nDaar staan van twee-en-sestig kissies goud. Dit is met die trein see toe, en daar verkoop.\n\nEn wat kry hulle daarvoor? Geld en kos. Ook vier-en-veertig duisend sakke meel!\n\nWat maak ’n mens met meel? Brood! Nou weet jy hoekom daar ’n brood onder jou vergrootglas was.\n\nParty van die skat is dalk net … opgeëet. *Njam!*",
       "asset_id": "boekie",
       "interaction": "Een ding op die tafel ruil: ’n kissie goud, ’n sak meel, ’n brood.",
       "hint": "Raak die goud. Wat word dit?",
@@ -1600,6 +1668,10 @@
         "zoom": 1
       },
       "alt": "’n Man skryf in ’n boekie by ’n hawe. Agter hom lê hope sakke meel. Voor hom is ’n tafel.",
+      "clue": {
+        "asset_id": "brood",
+        "text": "Party is dalk opgeëet!"
+      },
       "become": {
         "x": 62,
         "y": 76.5,
@@ -1630,7 +1702,7 @@
         "text": "Jy besluit"
       },
       "screen_text": "Niemand weet alles nie. Wat glo jy?",
-      "narration": "So, speurder, waar is die Kruger-miljoene?\n\nOns weet daar was goud. Ons weet baie daarvan is gebruik. Maar niemand kan sê waar elke stukkie heen is nie.\n\nEn nog niemand kon wys dat hy die groot skat gekry het nie.\n\nMoenie gaan grawe nie! Die grond is iemand s’n. ’n Goeie speurder grawe in boeke.",
+      "narration": "So, speurder, kyk in jou boekie. Waar is die Kruger-miljoene?\n\nDaar was regtig goud. Baie daarvan is gebruik. Maar niemand kan sê waar elke stukkie heen is nie.\n\nEn nog niemand kon wys dat hy die groot skat gekry het nie.\n\nMoenie gaan grawe nie! Die grond is iemand s’n. ’n Goeie speurder grawe in boeke.",
       "asset_id": "wat-dink",
       "interaction": "Drie goeie keuses; geen verkeerde een nie.",
       "hint": "Wat glo jy?",
@@ -1648,6 +1720,7 @@
         "zoom": 1
       },
       "alt": "’n Meisie met ’n vergrootglas en ’n seun met ’n boekie sit op ’n klip en kyk oor die groen Laeveld. Ver onder loop ’n spoor.",
+      "clue_list": true,
       "choices": [
         {
           "id": "goud",
@@ -1696,7 +1769,7 @@
       {
         "asset_id": "brug",
         "label": "’n Lang brug oor ’n rivier",
-        "text": "Die brug bly staan."
+        "text": "Oom Paul ry oor die brug."
       },
       {
         "asset_id": "gate",
@@ -1706,7 +1779,7 @@
       {
         "asset_id": "boekie",
         "label": "’n Man skryf in ’n boekie by sakke meel",
-        "text": "Party van die goud word meel."
+        "text": "’n Ou boekie vertel van goud en meel."
       }
     ]
   }

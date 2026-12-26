@@ -92,6 +92,7 @@ async function tuis(ek) {
       merk(klaar)));
   }));
   wys([
+    balk("Tuisblad", () => { location.href = "../index.html"; }),
     el("h1", { tabindex: "-1", teks: "Lees vir ons ’n storie" }),
     el("p", { class: "inleiding", teks: "Kies ’n storie. Jy lees een kort stukkie op ’n slag, en jy kan enige tyd ophou en later aangaan." }),
     lys,

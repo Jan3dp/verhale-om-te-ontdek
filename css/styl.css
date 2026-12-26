@@ -919,7 +919,7 @@ html.speloop { overflow: hidden; }
 /* Die Kruger-miljoene: die merkie by elke toneel, en los figure bo-oor die prente (js/kruger.js) */
 .merkie { display: inline-flex; align-items: center; gap: .45rem; justify-self: start; margin: 0; padding: .15rem .95rem .15rem .6rem; border-radius: 2rem; background: var(--see); color: #fff; font-size: 1.05rem; font-weight: 700; }
 .merkie svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.merkie.vertel-merk { background: #fff3d6; color: #7a4a10; box-shadow: inset 0 0 0 2px #c98f1d; }
+.merkie.vertel-merk, .merkie.koerant-merk { background: #fff3d6; color: #7a4a10; box-shadow: inset 0 0 0 2px #c98f1d; }
 .merkie.besluit-merk { background: var(--vloot); }
 .effek.kruger { opacity: 1; overflow: hidden; }
 .effek.kruger .staan { position: absolute; translate: -50% -100%; opacity: 0; }
@@ -930,6 +930,16 @@ html.speloop { overflow: hidden; }
 .vergrootglas .lens.vas { cursor: grabbing; }
 .vergrootglas .ruit { position: absolute; left: 4%; top: 2.2%; width: 92%; aspect-ratio: 1; border-radius: 50%; background-repeat: no-repeat; }
 .laag .effek.vergrootglas .lens img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.effek.vergrootglas .ruit { overflow: hidden; }
+.laag .effek.vergrootglas .ruit img { inset: auto; height: auto; translate: -50% -50%; mix-blend-mode: multiply; }
+.effek.vergrootglas .vondse { position: absolute; top: 3%; right: 3%; display: flex; gap: .4rem; }
+.effek.vergrootglas .vondse span { display: grid; place-items: center; width: clamp(48px, 13vw, 68px); aspect-ratio: 1; border: 3px dashed #fff3d6; border-radius: 50%; background: rgb(30 18 8 / .6); color: #fff3d6; font-size: 1.5rem; font-weight: 700; }
+.effek.vergrootglas .vondse span.wys { border: 3px solid #c98f1d; background: #fff3d6; }
+.laag .effek.vergrootglas .vondse img { position: static; width: 78%; height: 78%; object-fit: contain; }
+.effek.brugvenster .kamer { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+.effek.brugvenster .kamer.wys { opacity: 1; visibility: visible; }
+.laag .effek.brugvenster .agter { inset: 0; width: 100%; height: 100%; }
+[data-beweging="aan"] .effek.brugvenster .kamer { transition: opacity .8s, visibility .8s; }
 .effek.kruger .gat { position: absolute; overflow: hidden; }
 .effek.venster .gat { background: radial-gradient(circle at 50% 60%, #4a2c18, #120a06 85%); }
 .laag .effek.venster .gat img { left: 50%; transform: translate(-50%, 0); opacity: 0; }
@@ -938,6 +948,24 @@ html.speloop { overflow: hidden; }
 .laag .effek.blinding .gat.toe img { transform: translateY(10%); }
 .raaisel .wenkplek { z-index: 2; }
 [data-beweging="aan"] .effek.blinding .gat img { transition: transform .75s cubic-bezier(.35, 0, .3, 1); }
+
+/* Die speurboekie: “Waar is die goud nou?” by elke toneel, en almal saam aan die einde */
+.leidraadry { display: grid; gap: .5rem; justify-items: start; }
+.leidraad { display: inline-flex; align-items: center; gap: .8rem; min-height: 60px; padding: .3rem 1.2rem .3rem .4rem; border: 3px solid var(--vloot); border-radius: 2.4rem; background: #ffd766; color: var(--vloot); font: inherit; font-size: 1.15rem; font-weight: 700; text-align: left; box-shadow: 0 3px 0 rgb(18 48 71 / .35); cursor: pointer; }
+.leidraad:active { translate: 0 3px; box-shadow: none; }
+.plakker, .speurboekie a { position: relative; display: grid; place-items: center; flex: none; width: 64px; aspect-ratio: 1; border: 2px dashed #8a6420; border-radius: 1rem; background: #fff3d6; color: #7a4a10; }
+.plakker { border-radius: 50%; }
+.plakker .nog, .speurboekie .nog { font-size: 1.7rem; font-weight: 700; }
+.plakker img, .speurboekie img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; opacity: 0; }
+.oop .plakker, .speurboekie a.oop { border-style: solid; }
+.oop > .plakker img, .speurboekie a.oop img { opacity: 1; }
+.oop .nog { visibility: hidden; }
+.leidsin { margin: 0; padding: .5rem 1rem; border-radius: 1rem; background: #fff3d6; color: #4a2c12; font-weight: 700; }
+.leidsin:empty { display: none; }
+.speurboekie { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; padding: .8rem; border-radius: 1.2rem; background: #5c3a24; }
+.speurboekie a { text-decoration: none; }
+[data-beweging="aan"] .oop > .plakker img { animation: plakin .45s ease-out; }
+@keyframes plakin { from { transform: scale(1.9) rotate(-14deg); opacity: 0; } 70% { transform: scale(.92); opacity: 1; } to { transform: none; } }
 
 /* “Die speurtrein” (js/speurtrein.js): dieselfde raam as “Verby die soldate” */
 .dink-speurtrein .raam { background: #d2a35a; }
