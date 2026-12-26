@@ -455,7 +455,7 @@
         "F3"
       ],
       "tone": "Spanning sonder skrik.",
-      "audio_file": null,
+      "audio_file": "storm.mp3",
       "effect": "wind",
       "view": {
         "ratio": 0.8,
@@ -480,7 +480,7 @@
         "F7"
       ],
       "tone": "Geen gillende gesigte of mense wat ondergaan nie.",
-      "audio_file": null,
+      "audio_file": "skip.mp3",
       "effect": null,
       "view": {
         "ratio": 1,
@@ -622,7 +622,7 @@
         "F12"
       ],
       "tone": "Warmte en deernis; geen superheldpose nie.",
-      "audio_file": null,
+      "audio_file": "wolraad.mp3",
       "effect": "streel",
       "view": {
         "ratio": 0.8,
@@ -647,7 +647,7 @@
         "F9"
       ],
       "tone": "Waarneem, nie self ’n gevaarlike missie uitvoer nie.",
-      "audio_file": null,
+      "audio_file": "redding.mp3",
       "effect": null,
       "view": {
         "ratio": 1,
@@ -707,7 +707,7 @@
         "F5"
       ],
       "tone": "Geen tydhouer, druk of verpligte taak nie.",
-      "audio_file": null,
+      "audio_file": "weer.mp3",
       "effect": "reddingspel",
       "view": {
         "ratio": 1.12,
@@ -864,7 +864,7 @@
         "F5"
       ],
       "tone": "Verligting sonder konfetti of kompetisie.",
-      "audio_file": null,
+      "audio_file": "veertien.mp3",
       "effect": "lig",
       "view": {
         "ratio": 1,
@@ -888,7 +888,7 @@
         "F11"
       ],
       "tone": "Sag, duidelik en eerlik; geen doodstoneel in die prent nie.",
-      "audio_file": null,
+      "audio_file": "hartseer.mp3",
       "effect": "lantern",
       "view": {
         "ratio": 0.8,
@@ -920,7 +920,7 @@
         "F10"
       ],
       "tone": "Refleksie en huidige veiligheidsboodskap, nie ’n historiese aanhaling nie.",
-      "audio_file": null,
+      "audio_file": "onthou.mp3",
       "effect": "keuses",
       "view": {
         "ratio": 1.25,
